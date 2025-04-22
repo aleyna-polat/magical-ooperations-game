@@ -12,13 +12,12 @@
 	        - `getManaCost()`
 	        - `printCard()`
 	        - `getInfo()`
-
-A Card can be a creature, these can be places on the board and later used in battle.
-A Creature costs Mana (Base class)
-A Creature has Health and Attack
-Creatures have Traits
-Health, Attack, Traits have a current and a base version
-When a creature enters a player's hand (e.g. through drawing a card, or through a spell) or the board (e.g. through a `creature` command, or through a spell), its current health is set to its base health.
+*A Card can be a creature, these can be places on the board and later used in battle.*
+*A Creature costs Mana (Base class)*
+*A Creature has Health and Attack*
+*Creatures have Traits*
+*Health, Attack, Traits have a current and a base version*
+*When a creature enters a player's hand (e.g. through drawing a card, or through a spell) or the board (e.g. through a `creature` command, or through a spell), its current health is set* to its base health.
 - **`Creature`** (Inherits from `Card`):
     - **Purpose**: Represents a creature card. With health, attack, and Traits.
     - **Key Members**:
@@ -46,3 +45,113 @@ When a creature enters a player's hand (e.g. through drawing a card, or throu
 	        - `Effect effectFunction` (or similar mechanism)
         - Methods: 
 	        - `cast(Game* game, Player* caster, ...)`
+- **`Deck`**:
+	- **Purpose**: Represents the draw pile of a Player
+	- **Key Members**:
+	    - Variables: 
+		    -`std::vector<Card*> cards`
+	    - Methods: 
+			- `shuffle()`
+			- `draw()`
+			- `isEmpty()`
+- **`Board`**:
+	- **Purpose**: Represents the game board, containing the Field Zones and Battle Zones for both players. Manages card placement and movement between zones.
+	- **Key Members**:
+	    - Variables: 
+		    - `std::vector<Creature*> player1FieldZone`
+		    - `std::vector<Creature*> player2FieldZone`
+		    - `std::vector<Creature*> player1BattleZone`
+		    - `std::vector<Creature*> player2BattleZone` 
+	    - Methods: 
+		    - `placeCreature(Player* player, Creature* creature, int fieldSlot)`
+		    - `moveCreatureToBattle(Player* player, int fieldSlot, int battleSlot)`
+		    - `getCreatureAt(Player* player, ZoneType zone, int slot)`
+		    - `clearBattleZones()`
+		    - `removeTemporaryCreatures()`
+		    - `returnCreaturesToField()`
+- **`Hand`**:
+	- **Purpose**: Represents the Cards currently held by a Player.
+	- **Key Members**:
+	    - Variables: 
+		    - `std::vector<Card*> cards`
+	    - Methods: 
+			- `addCard(Card* card)` 
+			- `removeCard(Card* card)`
+			- `getCard(std::string cardId)`
+			- `getCards()`
+			- `printHand()`
+- **`Graveyard`**:
+	- **Purpose**: Represents the dead Creatures of a Player
+	- **Key Members**:
+	    - Variables: 
+		    - `std::vector<Creature*> cards`
+		- Methods: 
+			- `addCard(Creature* card)`
+			- `getCard(std::string cardId)`
+			- `removeCard(Creature* card)`
+			- `getCards()`
+			- `printGraveyard()`
+- **`Player`**:
+	- **Purpose**: Represents a Player in the Game, the class holds all relevant data. Like Health, Mana, Draw pile, Graveyard, Hand...
+	- **Key Members**:
+	    - Variables: 
+		    - `int health`
+		    - `int currentMana`
+		    - `int manaPoolSize`
+		    - `Deck deck`
+		    - `Hand hand`
+		    - `Graveyard graveyard`
+		    - `bool redrawDisabled`
+	    - Methods: 
+		    - `drawCard()`
+		    - `playCreature(Card* card, int slot)`
+		    - `playSpell(Card* card, ...)`
+		    - `takeDamage(int amount)`
+		    - `addMana(int amount)`
+		    - `heal(int amount)`
+		    - `canRedraw()`
+		    - `disableRedraw()`
+		    - `addToGraveyard(Creature* creature)`
+- **`Game`**:
+	- **Purpose**: Manages the overall game flow, including rounds, turns, players, and the game state. It coordinates interactions between different game components.
+	- **Key Members**:
+	    - Variables: 
+		    - `Player player1`
+		    - `Player player2`
+		    - `Board board`
+		    - `int currentRound`
+		    - `Player* attacker`
+		    - `Player* defender`
+		    - `bool isGameOver`
+		    - `Config gameConfig`
+		    - `MessageConfig messageConfig`
+	    - Methods: 
+		    - `runGame()`
+		    - `startGame()`
+		    - `nextRound()`
+		    - `switchRoles()`
+		    - `handleTurn(Player* currentPlayer)`
+		    - `startBattlePhase()`
+		    - `checkGameOver()`
+		    - `printBoard()`
+		    - `loadConfigs()`
+- **`Config`**:
+	- **Purpose**: Handles parsing the game configuration file (`GAME`) and loading card definitions.
+	- **Key Members**:
+	    - Variables: 
+		    - `int initialHealth`,
+		    - `int maxRounds`, 
+		    - `int deckSize`, 
+		    - `int initialMana`
+	    - Methods: 
+		    - `loadGameConfig(const std::string& filePath)`
+		    - `loadDeck(const std::string& deckString)`
+
+
+### Enums
+```cpp
+enum class ZoneType {
+    FIELD,
+    BATTLE
+};
+```
