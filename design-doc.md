@@ -1,4 +1,24 @@
 
+- What is the overall class structure? How do the objects interact with each other?
+- How are the players, board and cards represented?
+- How is the round structured?
+- How are the messages stored internally?
+- How are the card decks stored internally?
+- How are the hand cards stored internally?
+- How are commands read in and handled?
+
+### What is the overall class structure? How do the objects interact with each other?
+There is a central `Game` class that manages the game.
+The `Game` class stores the 2 `Player` classes and the `Board` class.
+The `Game` class also stores a `Config` class that handles the config file and the `MessageConfig` class that handles the configuration for the messages.
+Through an `InputParser` class the `Game` class modifies the `Board` and `Player` states.
+Each `Player` handles their own `Deck`, `Hand`, and `Graveyard`.
+The `Board` class handles the placement of creatures.
+The abstract `Card` class lets `Creature` and `Spell` inherit from.
+### How are players, board, and cards represented?
+
+
+### Classes
 - **`Card`** (Abstract Base Class):
     - **Purpose**: Base class that represents all cards. 
     - **Key Members**:
@@ -146,7 +166,8 @@
 	    - Methods: 
 		    - `loadGameConfig(const std::string& filePath)`
 		    - `loadDeck(const std::string& deckString)`
-
+- **`MessageConfig`**:
+- **`InputParser`**:
 
 ### Enums
 ```cpp
