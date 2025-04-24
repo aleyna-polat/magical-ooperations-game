@@ -6,7 +6,6 @@
 - How are the card decks stored internally?
 - How are the hand cards stored internally?
 - How are commands read in and handled?
-
 ### What is the overall class structure? How do the objects interact with each other?
 There is a central `Game` class that manages the game.
 The `Game` class stores the 2 `Player` classes and the `Board` class.
@@ -16,7 +15,33 @@ Each `Player` handles their own `Deck`, `Hand`, and `Graveyard`.
 The `Board` class handles the placement of creatures.
 The abstract `Card` class lets `Creature` and `Spell` inherit from.
 ### How are players, board, and cards represented?
+The `Player` class handles player Health and Mana as values. And has a `Deck`, `Graveyard`, and `Hand` class. 
+The `Board` class has collections of vectors, they represent the 7 slots and 4 fields of the playing field. These slots hold pointers to a `Creature`.
+### How is the round structured?
+At the start of the round it should be checked if the number of rounds has not exceeded the `maxRounds` variable that has been loaded from the config file. If the number of rounds is odd then the defender and attacker should be switched. After that the `Deck` is checked if it is empty `isEmpty()`. Then every `Player` draws a `Card`.
+The first Phase is the **Setup Phase**. Here the `Player` can use commands to get information and alter the `Board` state. First the Attacker until they are `done`, and the the Defender. 
+There are also `Traits` that get handled during this Phase. Like:
 
+Regenerate. Whenever its owner ends their turn in a round where the round counter is odd, if this creature is on the board and has less current health than base health, its current health is set to its base health.
+or
+Poisoned. If this creature is on the board, it loses 1 current health at the end of its owner's turn.
+
+After the Defender has ended their turn with `done` the next phase, **Battle Phase** starts.
+During the Battle Phase the attackers slots are evaluated in ascending order, if the slot is empty nothing happens. If there is a `Creature` on the slot the fight is resolved.
+After all slots are evaluated the temporary `Creatures` are removed from the `Board`, `removeTemporaryCreatures()`. Then all the `Creatures` return to their respective field zones. Then all `Creatures` with the undying trait in the `Graveyard` are returned to the `Board`. 
+## How are the messages stored internally?
+During the initialization the messages are loaded from the `messages_config.txt` file. Then the `MessageConfig` class parses the file. 
+The messages are stored in a `std::map<std::string, std::string>`. This seems like a good idea since in the config file, the messages already have a key assigned to them. Maybe a method like `getMessage(key)` would be good to retrieve the text associated to a key. 
+## How are the card decks stored internally?
+First of all, each `Player` has a `Deck` object.
+This object has either a `std::vector<Card*>` or even a `std::deque<Card*>` since we only really need to access the first of last `Card` of the `Deck`. 
+`Cards` are loaded into the `Deck` from the `game_config.txt` file. The order here is important, the first id is the top `Card` of the `Deck`. 
+It would probably be best to use smart pointers to keep track of the lifetime of the `Card` pointers.
+## How are the hand cards stored internally?
+When a `Player` draws a `Card` from the `Deck` the pointer to that `Card` gets removed from `Deck` and added to `Hand`. If a `Card` is played, it gets removed from the `Hand` and either destroyed if it is a `Spell`, or added to the `Graveyard` if it is a `Creature`.
+## How are commands read in and handled?
+
+## Resolving a fight
 
 ### Classes
 - **`Card`** (Abstract Base Class):
@@ -130,7 +155,7 @@ The abstract `Card` class lets `Creature` and `Spell` inherit from.
 		    - `addMana(int amount)`
 		    - `heal(int amount)`
 		    - `canRedraw()`
-		    - `disableRedraw()`
+		    - `toggle Redraw()`
 		    - `addToGraveyard(Creature* creature)`
 - **`Game`**:
 	- **Purpose**: Manages the overall game flow, including rounds, turns, players, and the game state. It coordinates interactions between different game components.
