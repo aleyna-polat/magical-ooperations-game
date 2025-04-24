@@ -214,7 +214,30 @@ Lastly, if everything is in order, the Command should be executed.
 		    - `loadGameConfig(const std::string& filePath)`
 		    - `loadDeck(const std::string& deckString)`
 - **`MessageConfig`**:
-- **`InputParser`**:
+	- **Purpose:** Loads the messages and keys from the config file and stores them in a map for further use.
+	- **Key Members:**
+		- Variables
+			- `std::map<std::string KEY, std::string MESSAGE> messages`
+		- Methods:
+			- `loadMessageConfig(const std::string& filepath)`
+			- `getMessageFromKey(std::string&)`
+- **`CommandLine`**:
+	- **Purpose:** Reads from `std::cin` and makes the user input usable
+	- **Key Members:**
+		- Variables
+			- 
+		- Methods
+			- `readFromLine()`
+			- `paseLine(std::string) : std::vector<std::string>`
+- **`Command`**:
+	- **Purpose:**
+	- **Key Members:**
+		- Variables
+			- `std::string type`
+			- `std::string parameters`
+		- Methods
+			- `bool isQuit()`
+			- `paseLine(std::string) : std::vector<std::string>`
 
 ## Enums
 ```cpp
@@ -222,4 +245,44 @@ enum class ZoneType {
     FIELD,
     BATTLE
 };
+
+enum PlayerRole {
+  ATTACKER
+  DEFENDER
+};
+
+enum CardType {
+  CREATURE
+  SPELL
+};
+
+enum SpellType {
+  GENERAL
+  TARGET
+  GRAVEYARD
+};
+
+enum Trait {
+  BRUTAL
+  CHALLENGER
+  FIRST_STRIKE
+  HASTE
+  LIFESTEAL
+  POISONED
+  REGENERATE
+  TEMPORARY
+  UNDYING
+  VENOMOUS
+};
+
+enum ZoneType {
+  FIELD
+  BATTLE
+};
+
+enum MessagePrefix {
+  INFO
+  ERROR
+  NONE
+}
 ```
