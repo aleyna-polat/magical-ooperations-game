@@ -1,0 +1,74 @@
+# .clang-format generated based on user requirements
+# Base language
+Language: Cpp
+
+# We'll define settings explicitly rather than inheriting all from a base style,
+# but starting with LLVM gives reasonable defaults for unspecified options.
+BasedOnStyle: LLVM
+
+# Requirement 1: Spaces between operands and parameters
+# -----------------------------------------------------
+# Ensure spaces around most binary operators (included in LLVM style by default).
+# Example: a + b, c = d, e == f
+# We rely on the Base Style (LLVM) for detailed operator spacing, which generally does this.
+# Put space before parentheses in control statements (if, for, while...).
+SpaceBeforeParens: ControlStatements
+# No extra spaces inside parentheses, brackets, etc. (e.g., '( int x )' vs '(int x)')
+SpacesInParentheses: false
+SpacesInSquareBrackets: false
+SpacesInAngles: false # For template arguments < T > vs <T>
+
+# Requirement 2: Each command is in a separate line
+# -------------------------------------------------
+# Disallow merging short blocks onto a single line.
+AllowShortBlocksOnASingleLine: false
+# Disallow merging short case labels onto a single line.
+AllowShortCaseLabelsOnASingleLine: false
+# Disallow merging short functions onto a single line.
+AllowShortFunctionsOnASingleLine: None
+# Disallow merging short if statements onto a single line.
+AllowShortIfStatementsOnASingleLine: Never
+# Disallow merging short loops onto a single line.
+AllowShortLoopsOnASingleLine: false
+
+# Requirement 3: Block brackets are in their own lines (Allman style)
+# ------------------------------------------------------------------
+BreakBeforeBraces: Allman
+
+# Requirement 4: Each block must be indented with two spaces
+# ----------------------------------------------------------
+# Set the main indentation width to 2 spaces.
+IndentWidth: 2
+# Use spaces, not tabs.
+UseTab: Never
+# Indentation width for lines that continue from a previous line.
+# Often set to 2 * IndentWidth. Setting to 4 here for readability,
+# but you can change this to 2 if *all* indentation must be 2 spaces.
+ContinuationIndentWidth: 4
+# Ensure case labels are not indented relative to the switch statement.
+# Set to 'true' if you want case labels indented further.
+IndentCaseLabels: false
+
+# Requirement 5: The length of a code line must not exceed 120 characters
+# -----------------------------------------------------------------------
+ColumnLimit: 120
+
+#----------------------------------------------------------------------------
+# Other potentially relevant settings (using LLVM defaults where reasonable)
+#----------------------------------------------------------------------------
+
+# How to align pointers and references (Right means * p, Left means *p)
+PointerAlignment: Right
+
+# Sort include directives
+SortIncludes: true
+
+# Indentation style for namespaces (None keeps them at the outer level)
+NamespaceIndentation: None
+
+# Penalty for exceeding the column limit (higher means stronger avoidance)
+PenaltyExcessCharacter: 1000000
+
+#----------------------------------------------------------------------------
+# Find all options here: https://clang.llvm.org/docs/ClangFormatStyleOptions.html
+#----------------------------------------------------------------------------
