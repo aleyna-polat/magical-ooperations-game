@@ -51,8 +51,29 @@ Then the command is validated against the known commands and their parameters.
 If these conditions are not met the corresponding error message should be printed, and the User should be prompted again. 
 Lastly, if everything is in order, the Command should be executed. 
 ## Resolving a fight
-
-### Classes
+`Creatures` in the Field zone are never part of a fight.
+1. print `<I_FIGHT>`
+2. determine the order of attack 
+	1. the **First Strike** trait determines if a `Creature` can attack without retaliation. 
+		1. If one `Creature` has **First Strike** it attacks first. Then the associated traits are resolved like **Brutal**, **Lifesteal**, and **Venomous**. If the receiving `Creature`'s life is <= 0, then it wont counter-attack, and the board gets cleaned up
+		2. If both or no `Creature` has **First Strike** then the battle happens as normal.
+3. execute attacks
+	1. print `<D_ATTACK_1>` 
+	2. the attackers `Creature` attacks first and reduces the defending `Creature`'s health by its `currentAttack` 
+	3. the attacking `Creature`'s traits get applied
+		1. **Brutal** (check wehter the defending `Creature`'s life is below 0, if yes, deal the abs of the `Creature`'s life as damage to the other defending player)
+		   print `<I_BRUTAL>`
+		2. **Lifesteal** (increase the attacking `Creature`'s `currentHealth` by 2)
+		   print `<I_LIFESTEAL>`
+		3. **Venomous** (apply the **Poisoned** trait to the defending creature)
+		   print `<I_VENOMOUS>`
+	4. print `<D_ATTACK_2>`
+	5. repeat step 2 and 3, but with the roles reversed. (The defending creature still attacks, even if it was killed in the first attack)
+	6. check both `Creature`s and move the ones with 0 or less health to the `Graveyard`
+	7. check if one of the `Player`s is at 0 or less health. 
+		1. if one is, the other wins
+		2. if both are, the game ends in a tie.
+## Classes
 - **`Card`** (Abstract Base Class):
     - **Purpose**: Base class that represents all cards. 
     - **Key Members**:
@@ -203,7 +224,7 @@ Lastly, if everything is in order, the Command should be executed.
 - **`MessageConfig`**:
 - **`InputParser`**:
 
-### Enums
+## Enums
 ```cpp
 enum class ZoneType {
     FIELD,
