@@ -1,0 +1,78 @@
+@startuml
+
+enum PlayerRole {
+  ATTACKER
+  DEFENDER
+}
+
+enum CardType {
+  CREATURE
+  SPELL
+}
+
+enum SpellType {
+  GENERAL
+  TARGET
+  GRAVEYARD
+}
+
+enum Trait {
+  BRUTAL
+  CHALLENGER
+  FIRST_STRIKE
+  HASTE
+  LIFESTEAL
+  POISONED
+  REGENERATE
+  TEMPORARY
+  UNDYING
+  VENOMOUS
+}
+
+enum ZoneType {
+  FIELD
+  BATTLE
+}
+
+abstract class Card {
+  # cardID : string
+  # cardName : string
+  # manaCost : int
+  + {abstract} getCardID()
+  + {abstract} getCardName()
+  + {abstract} getManaCost()
+  + {abstract} printCard()
+  + {abstract} getInfo()
+}
+
+class Creature {
+  - baseAttack : int
+  - currentAttack : int
+  - baseHealth : int
+  - currentHealth : int
+  - baseTraits : set<Trait>
+  - currentTraits : set<Trait>
+  + attack(Creature*)
+  + takeDamage(int)
+  + heal(int)
+  + addTrait(Trait)
+  + hasTrait(Trait)
+}
+
+class Spell {
+  - type : SpellType
+  + cast()
+}
+
+class Deck {
+  - cards : deque<Card*>
+  + draw()
+  + addCardToBottom(Card*)
+  + isEmpty()
+}
+
+class Board {
+  
+}
+
+@enduml
