@@ -40,7 +40,16 @@ It would probably be best to use smart pointers to keep track of the lifetime of
 ## How are the hand cards stored internally?
 When a `Player` draws a `Card` from the `Deck` the pointer to that `Card` gets removed from `Deck` and added to `Hand`. If a `Card` is played, it gets removed from the `Hand` and either destroyed if it is a `Spell`, or added to the `Graveyard` if it is a `Creature`.
 ## How are commands read in and handled?
-
+The command is read though `std::cin`. An input class like `InputHandler`, or something like in A1 with `Command` and `CommandLine` parses it (trims white-spaces, converts it to lower, or uppercase so comparisons can be made, etc). 
+It splits the command into the name and parameters (using `std::istreamstream` and `std::readLine`, or similar).
+Then the command is validated against the known commands and their parameters. 
+- does the command name exist?
+- does it have the right number of parameters?
+- do the parameters have the right data type?
+- is the range of the parameters valid?
+- is the command allowed with the current board-state (enough mana, creature in that slot, etc)
+If these conditions are not met the corresponding error message should be printed, and the User should be prompted again. 
+Lastly, if everything is in order, the Command should be executed. 
 ## Resolving a fight
 
 ### Classes
@@ -155,7 +164,7 @@ When a `Player` draws a `Card` from the `Deck` the pointer to that `Card` gets r
 		    - `addMana(int amount)`
 		    - `heal(int amount)`
 		    - `canRedraw()`
-		    - `toggle Redraw()`
+		    - `toggleRedraw()`
 		    - `addToGraveyard(Creature* creature)`
 - **`Game`**:
 	- **Purpose**: Manages the overall game flow, including rounds, turns, players, and the game state. It coordinates interactions between different game components.
