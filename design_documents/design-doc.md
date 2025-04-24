@@ -138,7 +138,6 @@ Lastly, if everything is in order, the Command should be executed.
 		    - `moveCreatureToBattle(Player* player, int fieldSlot, int battleSlot)`
 		    - `getCreatureAt(Player* player, ZoneType zone, int slot)`
 		    - `clearBattleZones()`
-		    - `removeTemporaryCreatures()`
 		    - `returnCreaturesToField()`
 - **`Hand`**:
 	- **Purpose**: Represents the Cards currently held by a Player.
@@ -149,7 +148,6 @@ Lastly, if everything is in order, the Command should be executed.
 			- `addCard(Card* card)` 
 			- `removeCard(Card* card)`
 			- `getCard(std::string cardId)`
-			- `getCards()`
 			- `printHand()`
 - **`Graveyard`**:
 	- **Purpose**: Represents the dead Creatures of a Player
@@ -160,7 +158,6 @@ Lastly, if everything is in order, the Command should be executed.
 			- `addCard(Creature* card)`
 			- `getCard(std::string cardId)`
 			- `removeCard(Creature* card)`
-			- `getCards()`
 			- `printGraveyard()`
 - **`Player`**:
 	- **Purpose**: Represents a Player in the Game, the class holds all relevant data. Like Health, Mana, Draw pile, Graveyard, Hand...
@@ -178,7 +175,6 @@ Lastly, if everything is in order, the Command should be executed.
 		    - `playCreature(Card* card, int slot)`
 		    - `playSpell(Card* card, ...)`
 		    - `takeDamage(int amount)`
-		    - `addMana(int amount)`
 		    - `heal(int amount)`
 		    - `canRedraw()`
 		    - `toggleRedraw()`

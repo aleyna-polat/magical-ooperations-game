@@ -38,6 +38,7 @@ abstract class Card {
   # cardID : string
   # cardName : string
   # manaCost : int
+
   + {abstract} getCardID()
   + {abstract} getCardName()
   + {abstract} getManaCost()
@@ -52,6 +53,7 @@ class Creature {
   - currentHealth : int
   - baseTraits : set<Trait>
   - currentTraits : set<Trait>
+
   + attack(Creature*)
   + takeDamage(int)
   + heal(int)
@@ -61,18 +63,132 @@ class Creature {
 
 class Spell {
   - type : SpellType
+
   + cast()
 }
 
 class Deck {
   - cards : deque<Card*>
+
   + draw()
   + addCardToBottom(Card*)
   + isEmpty()
 }
 
 class Board {
-  
+  - player1FieldZone : vector<Creature*>
+  - player2FieldZone : vector<Creature*>
+  - player1BattleZone : vector<Creature*>
+  - player2BattleZone : vector<Creature*>
+
+  + placeCreature(Player*, Creature*, int)
+  + moveCreatureToBattle(Player*, int, int)
+  + getCreatureAt(Player*, ZoneType, int) : Creature*
+  + clearBattleZones()
+  + returnCreaturesToField()
 }
+
+class Hand {
+  - cards : vector<Card*>
+
+  + addCard(Card*)
+  + removeCard(Card*)
+  + getCard(string) : Card*
+  + printHand()
+}
+
+class Graveyard {
+  - cards : vector<Creature*>
+
+  + addCard(Creature*)
+  + getCard(string) : Creature*
+  + removeCard(Creature*)
+  + printGraveyard()
+}
+
+class Player {
+  - health : int
+  - currentMana : int
+  - manaPoolSize : int
+  - deck : Deck
+  - hand : Hand
+  - graveyard : Graveyard
+  - redrawDisabled : bool
+
+  + drawCard()
+  + playCreature(Card*, int)
+  + playSpell(i dont know how to do this one)
+  + takeDamage(int)
+  + heal()
+  + canRedraw() : bool
+  + toggleRedraw()
+  + addToGraveyard(Creature*)
+}
+
+class Game {
+  - player1 : Player
+  - player2 : Player
+  - board : Board
+  - currentRound : int
+  - attacker : Player*
+  - defender : Player*
+  - isGameOver : bool
+  - gameConfig : Config
+  - messageConfig : MessageConfig
+
+  + runGame()
+  + startGame()
+  + nextRound()
+  + swtichRoles()
+  + handleTurn(Player*)
+  + startBattlePhase()
+  + checkGameOver() : GameResult
+  + printBoard()
+  + loadConfigs()
+}
+
+class Config {
+  - initialHealth : int
+  - maxRounds : int
+  - deckSize : int
+  - initialMana : int
+
+  + loadGameConfig(string)
+  + loadDeck(string) : Deck
+}
+
+class MessageConfig {
+  - messages : map<string, string>
+}
+
+class InputHandler {
+}
+
+Game "1" *-- "2" Player : contains
+Game "1" *-- "1" Board : contains
+Game "1" *-- "1" Config : uses
+Game "1" *-- "1" MessageConfig : uses
+Game ..> InputHandler : uses
+
+Player "1" *-- "1" Deck : owns
+Player "1" *-- "1" Hand : owns
+Player "1" *-- "1" Graveyard : owns
+
+Board o-- "*" Creature : contains > ' Aggregation: Board contains Creatures
+
+Card <|-- Creature
+Card <|-- Spell
+
+Deck o-- "*" Card : contains >
+Hand o-- "*" Card : contains >
+Graveyard o-- "*" Creature : contains >
+
+Player ..> Card : uses
+Creature ..> Trait : uses
+Spell ..> SpellType : uses
+Game ..> PlayerRole : uses
+Game ..> GameResult : uses
+Board ..> ZoneType : uses
+
 
 @enduml
