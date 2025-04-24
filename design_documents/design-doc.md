@@ -78,7 +78,7 @@ Lastly, if everything is in order, the Command should be executed.
     - **Purpose**: Base class that represents all cards. 
     - **Key Members**:
         - Variables: 
-	        - `const std::string cardId`, 
+	        - `const std::string cardId`
 	        - `const std::string cardName` 
 	        - `int manaCost` (maybe different for variable mana cost)
         - Methods: 
@@ -104,30 +104,26 @@ Lastly, if everything is in order, the Command should be executed.
 			- `const std::set<Trait> baseTraits`
 			- `std::set<Trait> currentTraits`
         - Methods: 
-	        - `attack(Creature* target)`, 
-		    - `attackPlayer(Player* target)`
+	        - `attack(Creature* target)`
 		    - `takeDamage(int amount)`
+		    - `heal(int amount)`
 			- `addTrait(Trait trait)`
-			- `removeTrait(Trait trait)`
 			- `hasTrait(Trait trait)`
-			- `resetTo baseHP/Attack/Traits()`
-			- `heal(int amount)`
 - **`Spell`** (Inherits from `Card`):
     - **Purpose**: Represents a spell card with an effect. 
     - **Key Members**:
         - Variables: 
 	        - `SpellType type` (General, Target, Graveyard)
-	        - `Effect effectFunction` (or similar mechanism)
         - Methods: 
 	        - `cast(Game* game, Player* caster, ...)`
 - **`Deck`**:
 	- **Purpose**: Represents the draw pile of a Player
 	- **Key Members**:
 	    - Variables: 
-		    -`std::vector<Card*> cards`
+		    -`std::deque<Card*> cards`
 	    - Methods: 
-			- `shuffle()`
 			- `draw()`
+			- `addCardToBottom(Card*)`
 			- `isEmpty()`
 - **`Board`**:
 	- **Purpose**: Represents the game board, containing the Field Zones and Battle Zones for both players. Manages card placement and movement between zones.
@@ -214,9 +210,9 @@ Lastly, if everything is in order, the Command should be executed.
 	- **Purpose**: Handles parsing the game configuration file (`GAME`) and loading card definitions.
 	- **Key Members**:
 	    - Variables: 
-		    - `int initialHealth`,
-		    - `int maxRounds`, 
-		    - `int deckSize`, 
+		    - `int initialHealth`
+		    - `int maxRounds`
+		    - `int deckSize`
 		    - `int initialMana`
 	    - Methods: 
 		    - `loadGameConfig(const std::string& filePath)`
