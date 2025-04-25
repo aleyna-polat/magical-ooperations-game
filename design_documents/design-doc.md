@@ -222,22 +222,29 @@ Lastly, if everything is in order, the Command should be executed.
 			- `loadMessageConfig(const std::string& filepath)`
 			- `getMessageFromKey(std::string&)`
 - **`CommandLine`**:
-	- **Purpose:** Reads from `std::cin` and makes the user input usable
+	- **Purpose:** Makes the user input usable (tokenizes it) and makes a command object for later use (repurposed - a1)
 	- **Key Members:**
 		- Variables
 			- 
 		- Methods
-			- `readFromLine()`
-			- `paseLine(std::string) : std::vector<std::string>`
+			- `Command readCommand()`
+			- `void removeLeadingWhitespace(std::string &s)`			
+			- `void removeTrailingWhitespaces(std::string &s)`
+			- `void removeWhitespacesAtEnds(std::string &s)`
+			- `void stringToVector(const std::string &s, std::vector<std::string> &out, char delimiter)`
 - **`Command`**:
-	- **Purpose:**
+	- **Purpose:** Command Objects are used to work with user input suhc as accessing parameters for the specified command
 	- **Key Members:**
 		- Variables
 			- `std::string type`
 			- `std::string parameters`
 		- Methods
+			- `Command(std::vector<std::string>& tokens)`	
+			- `Command(CommandType type)`
+			- `CommandType getType`
 			- `bool isQuit()`
-			- `paseLine(std::string) : std::vector<std::string>`
+			- `std::vector<std::string>& getParameters()`
+			- `void setType(CommandType t)`
 
 ## Enums
 ```cpp
@@ -284,5 +291,21 @@ enum MessagePrefix {
   INFO
   ERROR
   NONE
-}
+};
+
+enum CommandType {
+  QUIT_EOF
+  HELP
+  GRAVEYARD
+  BOARD
+  HAND
+  INFO
+  REDRAW
+  STATUS
+  DONE
+  BATTLE
+  CREATURE
+  SPELL 
+};
+
 ```
