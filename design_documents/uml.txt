@@ -34,6 +34,21 @@ enum ZoneType {
   BATTLE
 }
 
+enum CommandType {
+  QUIT_EOF
+  HELP
+  GRAVEYARD
+  BOARD
+  HAND
+  INFO
+  REDRAW
+  STATUS
+  DONE
+  BATTLE
+  CREATURE
+  SPELL 
+}
+
 abstract class Card {
   # cardID : string
   # cardName : string
@@ -117,7 +132,7 @@ class Player {
 
   + drawCard()
   + playCreature(Card*, int)
-  + playSpell(i dont know how to do this one)
+  + playSpell()
   + takeDamage(int)
   + heal()
   + canRedraw() : bool
@@ -139,7 +154,7 @@ class Game {
   + runGame()
   + startGame()
   + nextRound()
-  + swtichRoles()
+  + switchRoles()
   + handleTurn(Player*)
   + startBattlePhase()
   + checkGameOver() : GameResult
@@ -159,16 +174,38 @@ class Config {
 
 class MessageConfig {
   - messages : map<string, string>
+
+  + loadMessageConfig(string)
+  + getMessageFromKey(string)
 }
 
-class InputHandler {
+class CommandLine {
+
+  + readCommand() : Command*
+  + removeLeadingWhitespace(string)
+  + removeTrailingWhitespaces(string)
+  + removeWhitespacesAtEnds(string)
+  + stringToVector(const string, vector<string>, char)
+
+}
+
+class Command {
+  - type : CommandType
+  - parameters_ : vector<string>
+
+  + Command(vector<string>)
+  + Command(CommandType type)
+  + getType() : CommandType
+  + isQuit()
+  + getParameters()
+  + setType(CommandType t)
 }
 
 Game "1" *-- "2" Player : contains
 Game "1" *-- "1" Board : contains
 Game "1" *-- "1" Config : uses
 Game "1" *-- "1" MessageConfig : uses
-Game ..> InputHandler : uses
+
 
 Player "1" *-- "1" Deck : owns
 Player "1" *-- "1" Hand : owns
@@ -187,8 +224,10 @@ Player ..> Card : uses
 Creature ..> Trait : uses
 Spell ..> SpellType : uses
 Game ..> PlayerRole : uses
-Game ..> GameResult : uses
 Board ..> ZoneType : uses
+Card ..> CardType : uses
 
-
+CommandLine --> Command : creates
+Command ..> CommandType : uses
+Game ..> CommandLine : reads input
 @enduml
