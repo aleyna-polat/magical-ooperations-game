@@ -78,9 +78,9 @@ Lastly, if everything is in order, the Command should be executed.
     - **Purpose**: Base class that represents all cards. 
     - **Key Members**:
         - Variables: 
-	        - `const std::string cardId`
-	        - `const std::string cardName` 
-	        - `int manaCost` (maybe different for variable mana cost)
+	        - `const std::string cardId_`
+	        - `const std::string cardName_` 
+	        - `int manaCost_` (maybe different for variable mana cost)
         - Methods: 
 	        - `getCardId()`
 	        - `getCardName()`
@@ -120,7 +120,7 @@ Lastly, if everything is in order, the Command should be executed.
 	- **Purpose**: Represents the draw pile of a Player
 	- **Key Members**:
 	    - Variables: 
-		    -`std::deque<Card*> cards`
+		    -`std::deque<Card*> cards_`
 	    - Methods: 
 			- `draw()`
 			- `addCardToBottom(Card*)`
@@ -129,11 +129,9 @@ Lastly, if everything is in order, the Command should be executed.
 	- **Purpose**: Represents the game board, containing the Field Zones and Battle Zones for both players. Manages card placement and movement between zones.
 	- **Key Members**:
 	    - Variables: 
-		    - `std::vector<Creature*> player1FieldZone`
-		    - `std::vector<Creature*> player2FieldZone`
-		    - `std::vector<Creature*> player1BattleZone`
-		    - `std::vector<Creature*> player2BattleZone` 
+					//field and battle zone moved to player 
 	    - Methods: 
+					//i think these methods should also be moved to player
 		    - `placeCreature(Player* player, Creature* creature, int fieldSlot)`
 		    - `moveCreatureToBattle(Player* player, int fieldSlot, int battleSlot)`
 		    - `getCreatureAt(Player* player, ZoneType zone, int slot)`
@@ -143,33 +141,37 @@ Lastly, if everything is in order, the Command should be executed.
 	- **Purpose**: Represents the Cards currently held by a Player.
 	- **Key Members**:
 	    - Variables: 
-		    - `std::vector<Card*> cards`
+		    - `std::vector<Card*> cards_`
 	    - Methods: 
 			- `addCard(Card* card)` 
 			- `removeCard(Card* card)`
 			- `getCard(std::string cardId)`
 			- `printHand()`
+			- `isEmpty()`
 - **`Graveyard`**:
 	- **Purpose**: Represents the dead Creatures of a Player
 	- **Key Members**:
 	    - Variables: 
-		    - `std::vector<Creature*> cards`
+		    - `std::vector<Creature*> cards_`
 		- Methods: 
 			- `addCard(Creature* card)`
 			- `getCard(std::string cardId)`
 			- `removeCard(Creature* card)`
 			- `printGraveyard()`
+			- `isEmpty()`
 - **`Player`**:
 	- **Purpose**: Represents a Player in the Game, the class holds all relevant data. Like Health, Mana, Draw pile, Graveyard, Hand...
 	- **Key Members**:
 	    - Variables: 
-		    - `int health`
-		    - `int currentMana`
-		    - `int manaPoolSize`
-		    - `Deck deck`
-		    - `Hand hand`
-		    - `Graveyard graveyard`
-		    - `bool redrawDisabled`
+		    - `int health_`
+		    - `int currentMana_`
+		    - `int manaPoolSize_`
+		    - `Deck deck_`
+		    - `Hand hand_`
+		    - `Graveyard graveyard_`
+		    - `bool redrawDisabled_`
+				- `std::vector<Creature*> fieldZone_`
+		    - `std::vector<Creature*> battleZone_`
 	    - Methods: 
 		    - `drawCard()`
 		    - `playCreature(Card* card, int slot)`
