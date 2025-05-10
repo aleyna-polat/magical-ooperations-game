@@ -1,4 +1,5 @@
 #include "Config.hpp"
+#include "ConfigExceptions.hpp"
 #include <cstddef>
 #include <fstream>
 #include <sstream>
@@ -41,7 +42,7 @@ void Config::loadGameConfig(const std::string &filePath)
   std::ifstream config_file(game_config_file_path_);
   if (!config_file.is_open())
   {
-    // TODO throw config_fileOpenException(game_config_file_path_);
+    throw ConfigFileOpenException(game_config_file_path_);
   }
 
   std::string line;
@@ -49,7 +50,7 @@ void Config::loadGameConfig(const std::string &filePath)
   if (!std::getline(config_file, line) || line != "GAME")
   {
     config_file.close();
-    // TODO throw ConfigMagicNumberExcpetion(game_config_file_path_);
+    throw ConfigMagicNumberException(game_config_file_path_);
   }
 
   //<PLAYER_HEALTH>
@@ -109,7 +110,7 @@ void Config::loadMessageConfig(const std::string &filePath)
   std::ifstream config_file(message_config_file_path_);
   if (!config_file.is_open())
   {
-    // TODO throw config_fileOpenException(message_config_file_path_)
+    throw ConfigFileOpenException(message_config_file_path_);
   }
 
   std::string line;
@@ -117,7 +118,7 @@ void Config::loadMessageConfig(const std::string &filePath)
   if (!std::getline(config_file, line) || line != "MESSAGE")
   {
     config_file.close();
-    // TODO throw ConfigMagicNumberExcpetion(message_config_file_path_);
+    throw ConfigMagicNumberException(message_config_file_path_);
   }
 
   messages_.clear();
@@ -139,7 +140,7 @@ void Config::loadMessageConfig(const std::string &filePath)
   config_file.close();
 }
 
-std::string Config::getMessage(const std::string &key)
+std::string Config::getMessage(const std::string &key) const
 {
   auto iterator = messages_.find(key);
   if (iterator != messages_.end())
@@ -147,7 +148,7 @@ std::string Config::getMessage(const std::string &key)
     return iterator->second;
   }
 
-  // TODO throw MessageNotFoundExcpetion(key, message_config_file_path_);
+  throw MessageNotFoundException(key, message_config_file_path_);
 }
 
 bool Config::hasMessage(const std::string &key) const

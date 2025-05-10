@@ -20,7 +20,7 @@ public:
   const std::vector<std::string> &getPlayer1DeckCardIDs() const;
   const std::vector<std::string> &getPlayer2DeckCardIDs() const;
 
-  std::string getMessage(const std::string &key);
+  std::string getMessage(const std::string &key) const;
   bool hasMessage(const std::string &key) const;
 
 private:
