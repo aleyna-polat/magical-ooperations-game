@@ -5,51 +5,51 @@
 #include <string>
 #include <vector>
 
-Config::Config() : initMaxHealth_(0), maxRounds_(0), deckSize_(0), initialMana_(0)
+Config::Config() : init_max_health_(0), max_rounds_(0), deck_size_(0), init_mana_(0)
 {
   // i think the rest is default initialized empty
 }
 
 int Config::getInitialHealth() const
 {
-  return initMaxHealth_;
+  return init_max_health_;
 }
 int Config::getMaxRounds() const
 {
-  return maxRounds_;
+  return max_rounds_;
 }
 int Config::getDeckSize() const
 {
-  return deckSize_;
+  return deck_size_;
 }
 int Config::getInitialMana() const
 {
-  return initialMana_;
+  return init_mana_;
 }
 const std::vector<std::string> &Config::getPlayer1DeckCardIDs() const
 {
-  return player1DeckCardIDs_;
+  return player_1_deck_cards_IDs_;
 }
 const std::vector<std::string> &Config::getPlayer2DeckCardIDs() const
 {
-  return player2DeckCardIDs_;
+  return player_2_deck_cards_IDs_;
 }
 
 void Config::loadConfig(const std::string &filePath)
 {
-  gameConfigFilePath_ = filePath;
-  std::ifstream configFile(filePath);
-  if (!configFile.is_open())
+  game_config_file_path_ = filePath;
+  std::ifstream config_file(game_config_file_path_);
+  if (!config_file.is_open())
   {
-    // TODO throw ConfigFileOpenException(filePath);
+    // TODO throw config_fileOpenException(game_config_file_path_);
   }
 
   std::string line;
 
-  if (!std::getline(configFile, line) || line != "GAME")
+  if (!std::getline(config_file, line) || line != "GAME")
   {
-    configFile.close();
-    // TODO throw ConfigMagicNumberExcpetion(filePath);
+    config_file.close();
+    // TODO throw ConfigMagicNumberExcpetion(game_config_file_path_);
   }
 
   //<PLAYER_HEALTH>
@@ -57,72 +57,72 @@ void Config::loadConfig(const std::string &filePath)
   //<DECK_SIZE>
   //<MANA_POOL_SIZE>
 
-  player1DeckCardIDs_.clear();
-  player2DeckCardIDs_.clear();
+  player_1_deck_cards_IDs_.clear();
+  player_2_deck_cards_IDs_.clear();
 
-  std::getline(configFile, line);
-  initMaxHealth_ = std::stoi(line);
+  std::getline(config_file, line);
+  init_max_health_ = std::stoi(line);
 
-  std::getline(configFile, line);
-  maxRounds_ = std::stoi(line);
+  std::getline(config_file, line);
+  max_rounds_ = std::stoi(line);
 
-  std::getline(configFile, line);
-  deckSize_ = std::stoi(line);
+  std::getline(config_file, line);
+  deck_size_ = std::stoi(line);
 
-  std::getline(configFile, line);
-  initialMana_ = std::stoi(line);
+  std::getline(config_file, line);
+  init_mana_ = std::stoi(line);
 
-  std::getline(configFile, line);
+  std::getline(config_file, line);
 
-  std::getline(configFile, line);
-  player1DeckCardIDs_ = parseDeckString(line);
+  std::getline(config_file, line);
+  player_1_deck_cards_IDs_ = parseDeckString(line);
 
-  std::getline(configFile, line);
-  player2DeckCardIDs_ = parseDeckString(line);
+  std::getline(config_file, line);
+  player_2_deck_cards_IDs_ = parseDeckString(line);
 
-  configFile.close();
+  config_file.close();
 }
 
 std::vector<std::string> Config::parseDeckString(const std::string &line)
 {
-  std::vector<std::string> cardIDs;
+  std::vector<std::string> card_IDs;
   if (line.empty())
   {
-    return cardIDs;
+    return card_IDs;
   }
 
   std::istringstream stream(line);
-  std::string currentID;
-  while (std::getline(stream, currentID, ';'))
+  std::string current_ID;
+  while (std::getline(stream, current_ID, ';'))
   {
-    if (!currentID.empty())
+    if (!current_ID.empty())
     {
-      cardIDs.push_back(currentID);
+      card_IDs.push_back(current_ID);
     }
   }
-  return cardIDs;
+  return card_IDs;
 }
 
 void Config::loadMessageConfig(const std::string &filePath)
 {
-  messageConfigFilePath_ = filePath;
-  std::ifstream configFile(filePath);
-  if (!configFile.is_open())
+  message_config_file_path_ = filePath;
+  std::ifstream config_file(message_config_file_path_);
+  if (!config_file.is_open())
   {
-    // TODO throw ConfigFileOpenException(filePath)
+    // TODO throw config_fileOpenException(message_config_file_path_)
   }
 
   std::string line;
 
-  if (!std::getline(configFile, line) || line != "MESSAGE")
+  if (!std::getline(config_file, line) || line != "MESSAGE")
   {
-    configFile.close();
-    // TODO throw ConfigMagicNumberExcpetion(filePath);
+    config_file.close();
+    // TODO throw ConfigMagicNumberExcpetion(message_config_file_path_);
   }
 
   messages_.clear();
 
-  while (std::getline(configFile, line))
+  while (std::getline(config_file, line))
   {
     if (line.empty())
     {
@@ -136,7 +136,7 @@ void Config::loadMessageConfig(const std::string &filePath)
     messages_[message_key] = message_value;
   }
 
-  configFile.close();
+  config_file.close();
 }
 
 std::string Config::getMessage(const std::string &key)
@@ -147,7 +147,7 @@ std::string Config::getMessage(const std::string &key)
     return iterator->second;
   }
 
-  // TODO throw MessageNotFoundExcpetion(key, messageConfigFilePath_);
+  // TODO throw MessageNotFoundExcpetion(key, message_config_file_path_);
 }
 
 bool Config::hasMessage(const std::string &key) const
