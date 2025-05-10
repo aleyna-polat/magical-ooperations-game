@@ -4,8 +4,8 @@
 //
 //---------------------------------------------------------------------------------------------------------------------
 
-#ifndef HAND_CPP
-#define HAND_CPP
+#ifndef HAND_HPP
+#define HAND_HPP
 #include "Card.hpp"
 #include <string>
 #include <vector>
@@ -59,4 +59,4 @@ public:
   bool isEmpty() const;
 };
 
-#endif
+#endif // HAND_HPP

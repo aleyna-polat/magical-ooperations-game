@@ -38,7 +38,7 @@ public:
   void heal(int amount);
   void canRedraw();
   void toggleRedraw();
-  void addToGraveyard(Creature *creature),
+  void addToGraveyard(Creature *creature);
 };
 
 #endif

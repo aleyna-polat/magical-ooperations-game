@@ -10,7 +10,7 @@ Graveyard::~Graveyard()
   {
     delete card;
   }
-  cards.clear();
+  cards_.clear();
 }
 
 void Graveyard::addCard(Creature *card)
@@ -18,11 +18,11 @@ void Graveyard::addCard(Creature *card)
   cards_.push_back(card);
 }
 
-Card *Graveyard::getCard(const std::string cardId) const
+Creature *Graveyard::getCard(const std::string &cardID) const
 {
   for (Creature *card : cards_)
   {
-    if (card->getCardID() == cardId)
+    if (card->getCardID() == cardID)
     {
       return card;
     }
@@ -43,7 +43,7 @@ bool Graveyard::removeCard(Creature *card)
   return false;
 }
 
-void printGraveyard() const
+void Graveyard::printGraveyard() const
 {
   for (Creature *card : cards_)
   {
