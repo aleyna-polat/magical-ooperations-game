@@ -6,18 +6,22 @@
 
 class OOPException : public std::exception
 {
-protected:
-  std::string errorMessage_;
-
 public:
-  explicit OOPException(const std::string &message) : errorMessage_(message)
-  {
-  }
+  [[nodiscard]] const char *what() const noexcept final;
+  [[nodiscard]] int exit_code() const noexcept;
 
-  const char *what() const noexcept override
-  {
-    return errorMessage_.c_str();
-  }
+protected:
+  OOPException(std::string message, int exit_code);
+
+private:
+  std::string error_message_;
+  const int exit_code_;
+};
+
+class ConfigException : public OOPException
+{
+public:
+  explicit ConfigException(const std::string &file_path);
 };
 
 #endif // !OOP_EXCEPTION_HPP

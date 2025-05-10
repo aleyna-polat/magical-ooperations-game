@@ -1,5 +1,5 @@
 #include "Config.hpp"
-#include "ConfigExceptions.hpp"
+#include "OOPException.hpp"
 #include <cstddef>
 #include <fstream>
 #include <sstream>
@@ -42,7 +42,7 @@ void Config::loadGameConfig(const std::string &filePath)
   std::ifstream config_file(game_config_file_path_);
   if (!config_file.is_open())
   {
-    throw ConfigFileOpenException(game_config_file_path_);
+    throw ConfigException(game_config_file_path_);
   }
 
   std::string line;
@@ -50,7 +50,7 @@ void Config::loadGameConfig(const std::string &filePath)
   if (!std::getline(config_file, line) || line != "GAME")
   {
     config_file.close();
-    throw ConfigMagicNumberException(game_config_file_path_);
+    throw ConfigException(game_config_file_path_);
   }
 
   //<PLAYER_HEALTH>
@@ -110,7 +110,7 @@ void Config::loadMessageConfig(const std::string &filePath)
   std::ifstream config_file(message_config_file_path_);
   if (!config_file.is_open())
   {
-    throw ConfigFileOpenException(message_config_file_path_);
+    throw ConfigException(message_config_file_path_);
   }
 
   std::string line;
@@ -118,7 +118,7 @@ void Config::loadMessageConfig(const std::string &filePath)
   if (!std::getline(config_file, line) || line != "MESSAGE")
   {
     config_file.close();
-    throw ConfigMagicNumberException(message_config_file_path_);
+    throw ConfigException(message_config_file_path_);
   }
 
   messages_.clear();
@@ -148,7 +148,7 @@ std::string Config::getMessage(const std::string &key) const
     return iterator->second;
   }
 
-  throw MessageNotFoundException(key, message_config_file_path_);
+  throw ConfigException(message_config_file_path_);
 }
 
 bool Config::hasMessage(const std::string &key) const

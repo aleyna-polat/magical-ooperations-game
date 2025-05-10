@@ -1,5 +1,4 @@
 #include "Config.hpp"
-#include "ConfigExceptions.hpp"
 #include "OOPException.hpp"
 #include "Utils.hpp"
 #include <iostream>
@@ -61,42 +60,10 @@ int main(int argc, char *argv[])
 
 #endif // TEST
   }
-  catch (const ConfigFileOpenException &e)
-  {
-    std::cout << e.getFormattedErrorMessage();
-    return 3;
-  }
-  catch (const ConfigMagicNumberException &e)
-  {
-    std::cout << e.getFormattedErrorMessage();
-    return 3;
-  }
-  catch (const MessageNotFoundException &e)
-  {
-    // This catch block handles if appConfig.getMessage() fails for a critical message
-    std::cout << e.getFormattedErrorMessage();
-    return 3;
-  }
-  catch (const ConfigFileFormatException &e)
-  {
-    std::cout << e.getFormattedErrorMessage();
-    return 3;
-  }
   catch (const OOPException &e)
   {
-    std::cout << "[ERROR] Project Exception: " << e.what() << "\n";
-    return 1;
+    std::cout << e.what();
+    return e.exit_code();
   }
-  catch (const std::exception &e)
-  {
-    std::cout << "[ERROR] An unexpected standard error occurred: " << e.what() << "\n";
-    return 1;
-  }
-  catch (...)
-  {
-    std::cout << "[ERROR] An unknown error occurred.\n";
-    return 1;
-  }
-
   return 0;
 }
