@@ -35,7 +35,7 @@ const std::vector<std::string> &Config::getPlayer2DeckCardIDs() const
   return player_2_deck_cards_IDs_;
 }
 
-void Config::loadConfig(const std::string &filePath)
+void Config::loadGameConfig(const std::string &filePath)
 {
   game_config_file_path_ = filePath;
   std::ifstream config_file(game_config_file_path_);

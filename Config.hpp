@@ -9,7 +9,7 @@ class Config
 {
 public:
   Config();
-  void loadConfig(const std::string &filePath);
+  void loadGameConfig(const std::string &filePath);
   void loadMessageConfig(const std::string &filePath);
 
   int getInitialHealth() const;
