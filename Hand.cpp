@@ -32,11 +32,11 @@ bool Hand::removeCard(Card *card)
   return false;
 }
 
-Card *Hand::getCard(const std::string &cardId) const
+Card *Hand::getCard(const std::string &cardID) const
 {
   for (Card *card : cards_)
   {
-    if (card->getCardId() == cardId)
+    if (card->getCardID() == cardID)
     {
       return card;
     }

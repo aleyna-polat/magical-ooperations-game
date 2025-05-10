@@ -36,7 +36,7 @@ public:
   // @param cardId - ID of the creature to find
   // @return pointer to the found creature, nullptr if not found
   //
-  Creature *getCard(std::string &cardId) const;
+  Creature *getCard(const std::string &cardID) const;
 
   //------------------------------------------------------------------------------------------------------------------
   // This function removes a creature from the graveyard
