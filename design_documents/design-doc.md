@@ -131,12 +131,10 @@ Lastly, if everything is in order, the Command should be executed.
 	    - Variables: 
 					//field and battle zone moved to player 
 	    - Methods: 
-					//i think these methods should also be moved to player
-		    - `placeCreature(Player* player, Creature* creature, int fieldSlot)`
-		    - `moveCreatureToBattle(Player* player, int fieldSlot, int battleSlot)`
+					//some methods moved to player
 		    - `getCreatureAt(Player* player, ZoneType zone, int slot)`
 		    - `clearBattleZones()`
-		    - `returnCreaturesToField()`
+
 - **`Hand`**:
 	- **Purpose**: Represents the Cards currently held by a Player.
 	- **Key Members**:
@@ -181,6 +179,10 @@ Lastly, if everything is in order, the Command should be executed.
 		    - `canRedraw()`
 		    - `toggleRedraw()`
 		    - `addToGraveyard(Creature* creature)`
+
+				- `placeCreatureToField(Creature* creature, int fieldSlot)`
+		    - `moveCreatureToBattle(int fieldSlot, int battleSlot)`
+		    - `returnCreaturesToField()`
 - **`Game`**:
 	- **Purpose**: Manages the overall game flow, including rounds, turns, players, and the game state. It coordinates interactions between different game components.
 	- **Key Members**:
