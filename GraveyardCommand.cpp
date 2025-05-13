@@ -1,7 +1,9 @@
 #include "GraveyardCommand.hpp"
 #include "Command.hpp"
+#include "Creature.hpp"
 #include "Game.hpp"
 #include "Player.hpp"
+#include <iostream>
 #include <string>
 #include <vector>
 
@@ -25,6 +27,15 @@ bool GraveyardCommand::execute(Game &game, Player &player)
   {
     game.printMessage("<D_BORDER_D>");
     return false;
+  }
+
+  for (auto iterator = creatures_in_graveyard.rbegin(); iterator != creatures_in_graveyard.rend(); ++iterator)
+  {
+    const Creature *current_creature = *iterator;
+    const std::string id = current_creature->getCardID();
+    const std::string name = current_creature->getCardName();
+
+    std::cout << id << " | " << name << std::endl;
   }
 
   game.printMessage("<D_BORDER_D>");
