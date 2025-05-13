@@ -5,12 +5,12 @@
 class Card
 {
 protected:
-  const std::string cardID_;
-  const std::string cardName_;
-  int manaCost_;
+  const std::string card_ID_;
+  const std::string card_name_;
+  int mana_cost_;
 
 public:
-  Card(const std::string &cardId, const std::string &cardName, int manaCost);
+  Card(const std::string &card_ID, const std::string &card_name, int mane_cost);
   virtual ~Card();
 
   std::string getCardID() const;
