@@ -9,11 +9,17 @@
 class Game;
 class Player;
 
-class Command
+class Command // abstract
 {
   virtual ~Command() = default;
+  virtual bool execute(Game &game, Player &player) = 0;
 
-  virtual bool execute(Game &game, Player &player, const std::vector<std::string> &params) = 0;
+  explicit Command(const std::vector<std::string> &params) : params_(params)
+  {
+  }
+
+protected:
+  std::vector<std::string> params_;
 };
 
 using Command_ptr = std::unique_ptr<Command>;
