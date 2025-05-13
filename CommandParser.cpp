@@ -1,6 +1,7 @@
 #include "CommandParser.hpp"
 #include "Command.hpp"
 #include <algorithm>
+#include <iostream>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -29,40 +30,63 @@ Command_ptr CommandParser::parse(const std::string &raw_userinput)
 
   if (command_type == "quit")
   {
+    std::cout << "quit" << std::endl;
     // return quit command pointer
   }
   else if (command_type == "help")
   {
+
+    std::cout << "help" << std::endl;
   }
   else if (command_type == "graveyard")
   {
+
+    std::cout << "graveyard" << std::endl;
   }
   else if (command_type == "board")
   {
+
+    std::cout << "board" << std::endl;
   }
   else if (command_type == "hand")
   {
+
+    std::cout << "hand" << std::endl;
   }
   else if (command_type == "info")
   {
+
+    std::cout << "info" << std::endl;
   }
   else if (command_type == "redraw")
   {
+
+    std::cout << "redraw" << std::endl;
   }
   else if (command_type == "status")
   {
+
+    std::cout << "status" << std::endl;
   }
   else if (command_type == "done")
   {
+
+    std::cout << "done" << std::endl;
   }
   else if (command_type == "battle")
   {
+
+    std::cout << "battle" << std::endl;
   }
   else if (command_type == "creature")
   {
+
+    std::cout << "creature" << std::endl;
   }
   else if (command_type == "spell")
   {
+
+    std::cout << "spell" << std::endl;
   }
 
   return chosen_command;

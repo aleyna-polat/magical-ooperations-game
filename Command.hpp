@@ -11,6 +11,7 @@ class Player;
 
 class Command // abstract
 {
+public:
   virtual ~Command() = default;
   virtual bool execute(Game &game, Player &player) = 0;
 

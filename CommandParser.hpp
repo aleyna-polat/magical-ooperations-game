@@ -5,6 +5,7 @@
 #include <string>
 class CommandParser
 {
+public:
   static Command_ptr parse(const std::string &raw_userinput);
 };
 
