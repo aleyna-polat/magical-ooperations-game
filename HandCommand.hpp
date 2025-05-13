@@ -7,6 +7,7 @@
 #include <vector>
 class HandCommand : public Command
 {
+public:
   explicit HandCommand(const std::vector<std::string> &params);
   bool execute(Game &game, Player &player) override;
 };

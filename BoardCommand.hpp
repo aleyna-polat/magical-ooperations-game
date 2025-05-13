@@ -6,7 +6,7 @@
 #include "Player.hpp"
 #include <string>
 #include <vector>
-class BoardCommand : Command
+class BoardCommand : public Command
 {
 public:
   explicit BoardCommand(const std::vector<std::string> &params);

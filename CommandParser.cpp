@@ -1,5 +1,10 @@
 #include "CommandParser.hpp"
+#include "BoardCommand.hpp"
 #include "Command.hpp"
+#include "GraveyardCommand.hpp"
+#include "HandCommand.hpp"
+#include "HelpCommand.hpp"
+#include "InfoCommand.hpp"
 #include "QuitCommand.hpp"
 #include <algorithm>
 #include <iostream>
@@ -36,27 +41,23 @@ Command_ptr CommandParser::parse(const std::string &raw_userinput)
   }
   else if (command_type == "help")
   {
-    chosen_command = std::make_unique<QuitCommand>(params);
+    chosen_command = std::make_unique<HelpCommand>(params);
   }
   else if (command_type == "graveyard")
   {
-
-    std::cout << "graveyard" << std::endl;
+    chosen_command = std::make_unique<GraveyardCommand>(params);
   }
   else if (command_type == "board")
   {
-
-    std::cout << "board" << std::endl;
+    chosen_command = std::make_unique<BoardCommand>(params);
   }
   else if (command_type == "hand")
   {
-
-    std::cout << "hand" << std::endl;
+    chosen_command = std::make_unique<HandCommand>(params);
   }
   else if (command_type == "info")
   {
-
-    std::cout << "info" << std::endl;
+    chosen_command = std::make_unique<InfoCommand>(params);
   }
   else if (command_type == "redraw")
   {
