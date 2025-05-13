@@ -13,3 +13,8 @@ void Game::printMessage(const std::string &key) const
 {
   Utils::printFormattedMessage(config_.getMessage(key), key);
 }
+
+void Game::setGameEnding(bool flag)
+{
+  game_ending_ = flag;
+}

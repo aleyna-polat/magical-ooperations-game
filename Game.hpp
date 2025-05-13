@@ -8,7 +8,7 @@ public:
   explicit Game(const Config &config);
 
   void printMessage(const std::string &key) const;
-  void setGameEndign(bool flag);
+  void setGameEnding(bool flag);
 
 private:
   const Config &config_;

@@ -12,12 +12,12 @@ QuitCommand::QuitCommand(const std::vector<std::string> &params)
 
 bool QuitCommand::execute(Game &game, Player &player)
 {
-
+  (void)player;
   if (!params_.empty())
   {
     game.printMessage("E_UNKNOWN_COMMAND");
     return false;
   }
-  game.setGameEndign(true);
+  game.setGameEnding(true);
   return true;
 }
