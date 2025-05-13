@@ -1,7 +1,9 @@
 #include "CommandParser.hpp"
 #include "Command.hpp"
+#include "QuitCommand.hpp"
 #include <algorithm>
 #include <iostream>
+#include <memory>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -30,13 +32,11 @@ Command_ptr CommandParser::parse(const std::string &raw_userinput)
 
   if (command_type == "quit")
   {
-    std::cout << "quit" << std::endl;
-    // return quit command pointer
+    chosen_command = std::make_unique<QuitCommand>(params);
   }
   else if (command_type == "help")
   {
-
-    std::cout << "help" << std::endl;
+    chosen_command = std::make_unique<QuitCommand>(params);
   }
   else if (command_type == "graveyard")
   {
