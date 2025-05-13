@@ -57,6 +57,12 @@ public:
   // @return true if the graveyard is empty, false otherwise
   //
   bool isEmpty() const;
+
+  //------------------------------------------------------------------------------------------------------------------
+  // This fumction returns a vector with all the Creatures currently in the Graveyard
+  //
+  // @return vector with all the Creatures in the Graveyard
+  const std::vector<Creature *> &getCreaturesInGraveyard() const;
 };
 
 #endif

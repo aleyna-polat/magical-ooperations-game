@@ -1,5 +1,8 @@
+#include "Command.hpp"
+#include "CommandParser.hpp"
 #include "Config.hpp"
 #include "OOPException.hpp"
+#include "Player.hpp"
 #include "Utils.hpp"
 #include <iostream>
 #include <string>

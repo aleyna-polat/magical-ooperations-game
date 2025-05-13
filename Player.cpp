@@ -1,8 +1,13 @@
 #include "Player.hpp"
 
 Player::Player(int init_health, int init_mana, Deck &starting_deck)
-    : health_(init_health), currentMana_(init_mana), manaPoolSize_(init_mana), deck_(starting_deck),
-      redrawDisabled_(false), fieldZone_(ZONE_SIZE, nullptr), battleZone_(ZONE_SIZE, nullptr)
+  : health_(init_health)
+  , currentMana_(init_mana)
+  , manaPoolSize_(init_mana)
+  , deck_(starting_deck)
+  , redrawDisabled_(false)
+  , fieldZone_(ZONE_SIZE, nullptr)
+  , battleZone_(ZONE_SIZE, nullptr)
 {
 }
 
@@ -70,6 +75,7 @@ void Player::reduceMana(int amount)
   if (currentMana_ < 0)
     currentMana_ = 0;
 }
+
 bool Player::canRedraw() const
 {
   return !redrawDisabled_;
@@ -121,6 +127,12 @@ void Player::returnCreaturesToField()
       }
     }
   }
+}
+
+bool Player::executeRedraw()
+{
+  // TODO redraw
+  return true;
 }
 
 int Player::getHealth() const
