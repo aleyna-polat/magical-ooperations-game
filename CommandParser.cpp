@@ -6,6 +6,7 @@
 #include "HelpCommand.hpp"
 #include "InfoCommand.hpp"
 #include "QuitCommand.hpp"
+#include "RedrawCommand.hpp"
 #include <algorithm>
 #include <iostream>
 #include <memory>
@@ -23,6 +24,7 @@ Command_ptr CommandParser::parse(const std::string &raw_userinput)
     return nullptr;
   }
 
+  // STOLEN FROM THE INTERNET TODO
   std::transform(command_type.begin(), command_type.end(), command_type.begin(),
                  [](unsigned char c) { return std::tolower(c); });
 
@@ -61,8 +63,7 @@ Command_ptr CommandParser::parse(const std::string &raw_userinput)
   }
   else if (command_type == "redraw")
   {
-
-    std::cout << "redraw" << std::endl;
+    chosen_command = std::make_unique<RedrawCommand>(params);
   }
   else if (command_type == "status")
   {
