@@ -10,7 +10,7 @@ class HelpCommand : public Command
 {
 public:
   explicit HelpCommand(const std::vector<std::string> &params);
-  bool execute(Game &game, Player &player);
+  bool execute(Game &game, Player &player) override;
 };
 
 #endif // !HELP_COMMAND_HPP

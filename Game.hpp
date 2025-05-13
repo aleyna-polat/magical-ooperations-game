@@ -9,10 +9,13 @@ public:
 
   void printMessage(const std::string &key) const;
   void setGameEnding(bool flag);
+  void togglePrintBoard();
+  void printBoard();
 
 private:
   const Config &config_;
   bool game_ending_;
+  bool print_board_;
 };
 
 #endif // !GAME_HPP

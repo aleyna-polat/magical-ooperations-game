@@ -10,7 +10,7 @@ class GraveyardCommand : public Command
 {
 public:
   GraveyardCommand(const std::vector<std::string> &params);
-  bool execute(Game &game, Player &Player);
+  bool execute(Game &game, Player &Player) override;
 };
 
 #endif // !GRAVEYARD_COMMAND_HPP
