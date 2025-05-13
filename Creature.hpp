@@ -7,16 +7,16 @@
 class Creature : public Card
 {
 private:
-  const int baseAttack_;
-  int currentAttack_;
-  const int baseHealth_;
-  int currentHealth_;
-  const std::vector<std::string> baseTraits_;
-  std::vector<std::string> currentTraits_;
+  const int base_attack_;
+  int current_attack_;
+  const int base_health_;
+  int current_health_;
+  const std::vector<std::string> base_traits_;
+  std::vector<std::string> current_traits_;
 
 public:
-  Creature(const std::string &cardID, const std::string &cardName, int manaCost, int baseAttack, int baseHealth,
-           const std::vector<std::string> &baseTraits);
+  Creature(const std::string &card_ID, const std::string &card_name, int mana_cost, int base_attack, int base_health,
+           const std::vector<std::string> &base_traits);
   virtual ~Creature() override;
 
   int getCurrentAttack();

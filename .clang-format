@@ -53,6 +53,15 @@ IndentCaseLabels: false
 # -----------------------------------------------------------------------
 ColumnLimit: 120
 
+# NEW Requirement: Each variable in the initialization list on a separate line
+# -----------------------------------------------------------------------------
+# This will break before each comma in the constructor initializer list.
+BreakConstructorInitializers: BeforeComma
+# Indentation for constructor initializers.
+# Set to 2 to align with your general IndentWidth.
+# You might prefer 4 to align with ContinuationIndentWidth if lines become long.
+ConstructorInitializerIndentWidth: 2 # Or 4, depending on preference
+
 #----------------------------------------------------------------------------
 # Other potentially relevant settings (using LLVM defaults where reasonable)
 #----------------------------------------------------------------------------
