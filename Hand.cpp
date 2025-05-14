@@ -55,3 +55,8 @@ bool Hand::isEmpty() const
 {
   return cards_.empty();
 }
+
+int Hand::getHandCardCount() const
+{
+  return cards_.size();
+}

@@ -114,7 +114,7 @@ void Creature::getInfo() const
   std::cout << "Base Attack: " << base_attack_ << std::endl;
   std::cout << "Base Health: " << base_health_ << std::endl;
   std::cout << "Base Traits: ";
-  if(base_traits_.empty())
+  if (base_traits_.empty())
   {
     std::cout << "-" << std::endl;
     return;
