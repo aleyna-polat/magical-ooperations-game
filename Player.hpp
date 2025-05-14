@@ -1,0 +1,146 @@
+//---------------------------------------------------------------------------------------------------------------------
+//
+// The Player class represents a Player in the Game, the class holds all relevant data. Like Health, Mana, Draw pile,
+// Graveyard, Hand...
+//
+//---------------------------------------------------------------------------------------------------------------------
+
+#ifndef PLAYER_HPP
+#define PLAYER_HPP
+#include "Creature.hpp"
+#include "Deck.hpp"
+#include "Graveyard.hpp"
+#include "Hand.hpp"
+#include "Spell.hpp"
+#include <vector>
+
+class Player
+{
+private:
+  int health_;
+  int currentMana_;
+  int manaPoolSize_;
+
+  Deck &deck_;
+  Hand hand_;
+  Graveyard graveyard_;
+
+  bool redrawDisabled_;
+
+  std::vector<Creature *> fieldZone_;
+  std::vector<Creature *> battleZone_;
+  static const int ZONE_SIZE = 7;
+
+public:
+  // Constructor with initialization list
+  //
+  // @param init_health - starting health
+  // @param init_mana - starting mana
+  // @param starting_deck - deck configuration
+  //
+  Player(int init_health, int init_mana, Deck &starting_deck);
+
+  // The copy constructor is deleted explicitly.
+  Player(const Player &) = delete;
+
+  //------------------------------------------------------------------------------------------------------------------
+  // This function draws a card from the deck into the player's hand
+  //
+  void drawCard();
+
+  //------------------------------------------------------------------------------------------------------------------
+  // This function plays a creature card to the field zone
+  //
+  // @param card - pointer to the creature card
+  // @param slot - index of field zone that the creature card will be placed
+  //
+  void playCreature(Card *card, int slot);
+
+  //------------------------------------------------------------------------------------------------------------------
+  // This function plays a spell card and destroys it after
+  //
+  // @param card - pointer to the spell card
+  //
+  void playSpell(Card *card);
+
+  //------------------------------------------------------------------------------------------------------------------
+  // This function reduces the player's health
+  //
+  // @param amount - amount of health to be reduced from the player's health
+  //
+  void takeDamage(int amount);
+
+  //------------------------------------------------------------------------------------------------------------------
+  // This function increases the player's health
+  //
+  // @param amount - amount of health to be increased from the player's health
+  //
+  void heal(int amount);
+
+  //------------------------------------------------------------------------------------------------------------------
+  // This function restores current mana to maximum size
+  //
+  void refillMana();
+
+  //------------------------------------------------------------------------------------------------------------------
+  // This function reduces current mana by a specified amount
+  //
+  // @param - amount of mana to be reduced from the player's mana
+  //
+  void reduceMana(int amount);
+
+  //------------------------------------------------------------------------------------------------------------------
+  // This function checks the player can redraw their hand or not
+  //
+  // @return true if player can redraw
+  //
+  bool canRedraw() const;
+
+  //------------------------------------------------------------------------------------------------------------------
+  // This function enables and disables the redraw ability
+  //
+  void toggleRedraw();
+
+  //------------------------------------------------------------------------------------------------------------------
+  // This function adds the dead creature to the graveyard
+  //
+  // @param creature - creature card to be added to the graveyard
+  //
+  void addToGraveyard(Creature *creature);
+
+  //------------------------------------------------------------------------------------------------------------------
+  // This function places a creature to the specific field zone slot
+  //
+  // @param creature - pointer to the creature to be placed
+  // @param fieldSlot - index of field zone that creature will be placed
+  //
+  void placeCreatureToField(Creature *creature, int fieldSlot);
+
+  //------------------------------------------------------------------------------------------------------------------
+  // This function moves a creature from field zone to battle zone
+  //
+  // @param fieldZone - index of creature to be moved from in field zone
+  // @param battleSlot - index of slot that creature will be moved in battle zone
+  //
+  void moveCreatureToBattle(int fieldSlot, int battleSlot);
+
+  //------------------------------------------------------------------------------------------------------------------
+  // This function moves creature from battle zone back to field zone
+  //
+  void returnCreaturesToField();
+
+  //------------------------------------------------------------------------------------------------------------------
+  // Getters
+  //
+  int getHealth() const;
+  int getMana() const;
+
+  Deck &getDeck();
+  Hand &getHand();
+  Graveyard &getGraveyard();
+
+  std::vector<Creature *> &getFieldZone();
+  std::vector<Creature *> &getBattleZone();
+};
+
+#endif
