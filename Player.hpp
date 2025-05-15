@@ -18,18 +18,18 @@ class Player
 {
 private:
   int health_;
-  int currentMana_;
-  int manaPoolSize_;
+  int current_mana_;
+  int mana_pool_size_;
 
   Deck &deck_;
   Hand hand_;
   Graveyard graveyard_;
 
-  bool redrawDisabled_;
+  bool redraw_disabled_;
 
-  std::vector<Creature *> fieldZone_;
-  std::vector<Creature *> battleZone_;
-  static const int ZONE_SIZE = 7;
+  std::vector<Creature *> field_zone_;
+  std::vector<Creature *> battle_zone_;
+  static const int ZONE_SIZE_ = 7;
 
 public:
   // Constructor with initialization list
@@ -116,7 +116,7 @@ public:
   // @param creature - pointer to the creature to be placed
   // @param fieldSlot - index of field zone that creature will be placed
   //
-  void placeCreatureToField(Creature *creature, int fieldSlot);
+  void placeCreatureToField(Creature *creature, int field_slot);
 
   //------------------------------------------------------------------------------------------------------------------
   // This function moves a creature from field zone to battle zone
@@ -124,7 +124,7 @@ public:
   // @param fieldZone - index of creature to be moved from in field zone
   // @param battleSlot - index of slot that creature will be moved in battle zone
   //
-  void moveCreatureToBattle(int fieldSlot, int battleSlot);
+  void moveCreatureToBattle(int field_slot, int battle_slot);
 
   //------------------------------------------------------------------------------------------------------------------
   // This function moves creature from battle zone back to field zone
