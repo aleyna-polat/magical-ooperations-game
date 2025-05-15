@@ -44,9 +44,11 @@ public:
   Player(const Player &) = delete;
 
   //------------------------------------------------------------------------------------------------------------------
-  // This function draws a card from the deck into the player's hand
+  // This function draws a card from the deck into the player's hand if the player cant
+  // then that means their deck is empty and they loose the game
+  // @return true if the player can draw a card. if not return false
   //
-  void drawCard();
+  bool drawCard();
 
   //------------------------------------------------------------------------------------------------------------------
   // This function plays a creature card to the field zone
@@ -97,9 +99,9 @@ public:
   bool canRedraw() const;
 
   //------------------------------------------------------------------------------------------------------------------
-  // This function enables and disables the redraw ability
+  // This function that sets the redraw flag
   //
-  void toggleRedraw();
+  void setRedraw(bool flag);
 
   //------------------------------------------------------------------------------------------------------------------
   // This function adds the dead creature to the graveyard

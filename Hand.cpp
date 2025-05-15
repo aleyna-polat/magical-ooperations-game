@@ -1,5 +1,6 @@
 #include "Hand.hpp"
-#include <iostream>
+#include "Card.hpp"
+#include <vector>
 
 Hand::Hand()
 {
@@ -59,4 +60,11 @@ bool Hand::isEmpty() const
 int Hand::getHandCardCount() const
 {
   return cards_.size();
+}
+
+std::vector<Card *> Hand::removeHandCards()
+{
+  std::vector<Card *> removed_hand_card = cards_;
+  cards_.clear();
+  return removed_hand_card;
 }
