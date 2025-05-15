@@ -29,5 +29,14 @@ bool RedrawCommand::execute(Game &game, Player &player)
     game.printMessage("E_REDRAW_NOT_ENOUGH_CARDS");
     return false;
   }
+
+  if (!player.executeRedraw())
+  {
+    game.setGameEnding(true);
+    return true;
+  }
+
+  return false;
+
   return false;
 }

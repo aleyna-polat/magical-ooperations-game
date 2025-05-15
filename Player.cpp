@@ -1,4 +1,7 @@
 #include "Player.hpp"
+#include <cstddef>
+#include <iostream>
+#include <vector>
 
 Player::Player(int init_health, int init_mana, Deck &starting_deck)
   : health_(init_health)
@@ -11,16 +14,19 @@ Player::Player(int init_health, int init_mana, Deck &starting_deck)
 {
 }
 
-void Player::drawCard()
+bool Player::drawCard()
 {
-  if (deck_.isEmpty() == false)
+  if (deck_.isEmpty())
   {
-    Card *card = deck_.draw();
-    if (card != nullptr)
-    {
-      hand_.addCard(card);
-    }
+    return false;
   }
+  Card *card = deck_.draw();
+  if (card != nullptr)
+  {
+    hand_.addCard(card);
+    return true;
+  }
+  return false; // shouldnt happen
 }
 void Player::playCreature(Card *card, int slot)
 {
@@ -81,9 +87,9 @@ bool Player::canRedraw() const
   return !redrawDisabled_;
 }
 
-void Player::toggleRedraw()
+void Player::setRedraw(bool flag)
 {
-  redrawDisabled_ = !redrawDisabled_;
+  redrawDisabled_ = flag;
 }
 
 void Player::addToGraveyard(Creature *creature)
@@ -131,7 +137,30 @@ void Player::returnCreaturesToField()
 
 bool Player::executeRedraw()
 {
-  // TODO redraw
+  const size_t current_hand_size = hand_.getHandCardCount(); // shold be over 2
+  if (current_hand_size < 2)
+  {
+    std::cout << "error hand size wasnt checked before redraw";
+    return false;
+  }
+
+  std::vector<Card *> removed_hand_cards = hand_.removeHandCards();
+  for (Card *card : removed_hand_cards)
+  {
+    deck_.addCardToBottom(card);
+  }
+
+  const size_t new_hand_size = current_hand_size - 1;
+
+  for (size_t i = 0; i < new_hand_size; ++i)
+  {
+    if (!drawCard())
+    {
+      // deck is empty and the player loses //TODO
+      return false;
+    }
+  }
+
   return true;
 }
 

@@ -59,6 +59,8 @@ public:
   bool isEmpty() const;
 
   int getHandCardCount() const;
+
+  std::vector<Card *> removeHandCards();
 };
 
 #endif // HAND_HPP
