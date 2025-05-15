@@ -1,8 +1,13 @@
 #include "Player.hpp"
 
 Player::Player(int init_health, int init_mana, Deck &starting_deck)
-    : health_(init_health), currentMana_(init_mana), manaPoolSize_(init_mana), deck_(starting_deck),
-      redrawDisabled_(false), fieldZone_(ZONE_SIZE, nullptr), battleZone_(ZONE_SIZE, nullptr)
+  : health_(init_health)
+  , current_mana_(init_mana)
+  , mana_pool_size_(init_mana)
+  , deck_(starting_deck)
+  , redraw_disabled_(false)
+  , field_zone_(ZONE_SIZE_, nullptr)
+  , battle_zone_(ZONE_SIZE_, nullptr)
 {
 }
 
@@ -19,24 +24,24 @@ void Player::drawCard()
 }
 void Player::playCreature(Card *card, int slot)
 {
-  if (card == nullptr || slot < 0 || slot >= ZONE_SIZE || card->getManaCost() > currentMana_)
+  if (card == nullptr || slot < 0 || slot >= ZONE_SIZE_ || card->getManaCost() > current_mana_)
     return;
 
   Creature *creature = dynamic_cast<Creature *>(card);
   if (creature == nullptr)
     return;
 
-  if (fieldZone_[slot] != nullptr)
+  if (field_zone_[slot] != nullptr)
     return;
 
   hand_.removeCard(card);
-  fieldZone_[slot] = creature;
+  field_zone_[slot] = creature;
   reduceMana(card->getManaCost());
 }
 
 void Player::playSpell(Card *card)
 {
-  if (card == nullptr || card->getManaCost() > currentMana_)
+  if (card == nullptr || card->getManaCost() > current_mana_)
     return;
   Spell *spell = dynamic_cast<Spell *>(card);
   if (spell == nullptr)
@@ -61,23 +66,23 @@ void Player::heal(int amount)
 
 void Player::refillMana()
 {
-  currentMana_ = manaPoolSize_;
+  current_mana_ = mana_pool_size_;
 }
 
 void Player::reduceMana(int amount)
 {
-  currentMana_ -= amount;
-  if (currentMana_ < 0)
-    currentMana_ = 0;
+  current_mana_ -= amount;
+  if (current_mana_ < 0)
+    current_mana_ = 0;
 }
 bool Player::canRedraw() const
 {
-  return !redrawDisabled_;
+  return !redraw_disabled_;
 }
 
 void Player::toggleRedraw()
 {
-  redrawDisabled_ = !redrawDisabled_;
+  redraw_disabled_ = !redraw_disabled_;
 }
 
 void Player::addToGraveyard(Creature *creature)
@@ -85,37 +90,37 @@ void Player::addToGraveyard(Creature *creature)
   graveyard_.addCard(creature);
 }
 
-void Player::placeCreatureToField(Creature *creature, int fieldSlot)
+void Player::placeCreatureToField(Creature *creature, int field_slot)
 {
-  if (fieldSlot < 0 || fieldSlot >= ZONE_SIZE || fieldZone_[fieldSlot] != nullptr)
+  if (field_slot < 0 || field_slot >= ZONE_SIZE_ || field_zone_[field_slot] != nullptr)
     return;
 
-  fieldZone_[fieldSlot] = creature;
+  field_zone_[field_slot] = creature;
 }
 
-void Player::moveCreatureToBattle(int fieldSlot, int battleSlot)
+void Player::moveCreatureToBattle(int field_slot, int battle_slot)
 {
-  if (fieldSlot < 0 || battleSlot < 0 || fieldSlot >= ZONE_SIZE || battleSlot >= ZONE_SIZE)
+  if (field_slot < 0 || battle_slot < 0 || field_slot >= ZONE_SIZE_ || battle_slot >= ZONE_SIZE_)
     return;
-  if (fieldZone_[fieldSlot] == nullptr || battleZone_[battleSlot] != nullptr)
+  if (field_zone_[field_slot] == nullptr || battle_zone_[battle_slot] != nullptr)
     return;
 
-  battleZone_[battleSlot] = fieldZone_[fieldSlot];
-  fieldZone_[fieldSlot] = nullptr;
+  battle_zone_[battle_slot] = field_zone_[field_slot];
+  field_zone_[field_slot] = nullptr;
 }
 
 void Player::returnCreaturesToField()
 {
-  for (int i = 0; i < ZONE_SIZE; ++i)
+  for (int i = 0; i < ZONE_SIZE_; ++i)
   {
-    if (battleZone_[i] != nullptr)
+    if (battle_zone_[i] != nullptr)
     {
-      for (int j = 0; j < ZONE_SIZE; ++j)
+      for (int j = 0; j < ZONE_SIZE_; ++j)
       {
-        if (fieldZone_[j] == nullptr)
+        if (field_zone_[j] == nullptr)
         {
-          fieldZone_[j] = battleZone_[i];
-          battleZone_[i] = nullptr;
+          field_zone_[j] = battle_zone_[i];
+          battle_zone_[i] = nullptr;
           break;
         }
       }
@@ -129,7 +134,7 @@ int Player::getHealth() const
 }
 int Player::getMana() const
 {
-  return currentMana_;
+  return current_mana_;
 }
 
 Deck &Player::getDeck()
@@ -147,9 +152,9 @@ Graveyard &Player::getGraveyard()
 
 std::vector<Creature *> &Player::getFieldZone()
 {
-  return fieldZone_;
+  return field_zone_;
 }
 std::vector<Creature *> &Player::getBattleZone()
 {
-  return battleZone_;
+  return battle_zone_;
 }
