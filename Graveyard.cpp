@@ -1,4 +1,5 @@
 #include "Graveyard.hpp"
+#include <vector>
 
 Graveyard::Graveyard()
 {
@@ -54,4 +55,9 @@ void Graveyard::printGraveyard() const
 bool Graveyard::isEmpty() const
 {
   return cards_.empty();
+}
+
+const std::vector<Creature *> &Graveyard::getCreaturesInGraveyard() const
+{
+  return cards_;
 }

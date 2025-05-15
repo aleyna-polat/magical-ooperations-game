@@ -57,6 +57,10 @@ public:
   // @return true if the hand is empty, false otherwise
   //
   bool isEmpty() const;
+
+  int getHandCardCount() const;
+
+  std::vector<Card *> removeHandCards();
 };
 
 #endif // HAND_HPP

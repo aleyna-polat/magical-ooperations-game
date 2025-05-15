@@ -19,14 +19,25 @@ public:
            const std::vector<std::string> &base_traits);
   virtual ~Creature() override;
 
-  int getCurrentAttack();
-  void setCurrentHealth();
-  int getCurrentHealth();
-  std::vector<std::string> &getCurrentTraits();
-  bool hasTrait(const std::string &trait);
+  int getCurrentAttack() const; 
+  void setCurrentHealth(int health_to_add); //use neg if you want to subtract
+  int getCurrentHealth() const;
 
-  void printCard() const override;
+  const std::vector<std::string> &getCurrentTraits() const;
+  bool hasTrait(const std::string &trait);
+  bool addTrait(const std::string &trait);
+  bool removeTrait(const std::string &trait);
+
+  void takeDamage(int damage_tagen); //maybe leave out see if using setcurrhealth is better?
+  void heal(int amount);
+  void attack(Creature &target); //same also getcurrattack or this, depends on game implementation
+
+  void printCardAtLine(int line) const;
   void getInfo() const override;
+  bool isCreature() const override;
+
+  std::string getStatString() const override;
+  std::string getTraitString() const override;
 };
 
 #endif // !CREATURE_HPP
