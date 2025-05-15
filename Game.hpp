@@ -2,17 +2,63 @@
 #define GAME_HPP
 
 #include "Config.hpp"
+#include "Player.hpp"
 class Game
 {
 public:
+  // Constructor
   explicit Game(const Config &config);
 
   void printMessage(const std::string &key) const;
   void setGameEnding(bool flag);
+
+  //------------------------------------------------------------------------------------------------------------------
+  // This function toggles the print_board_ setting. If it was off, it turns it on and prints the board. If it was on,
+  // it turns it off.
+  //
   void togglePrintBoard();
+
+  //------------------------------------------------------------------------------------------------------------------
+  // This function prints the board to the screen
+  //
   void printBoard();
 
+  //------------------------------------------------------------------------------------------------------------------
+  // This function starts the game: initialize players using values from config file
+  //
+  void runGame();
+
+  //------------------------------------------------------------------------------------------------------------------
+  // This function?
+  //
+  void startGame();
+  void nextRound();
+
+  //------------------------------------------------------------------------------------------------------------------
+  // This function switches roles (attacker/defender)
+  //
+  void switchRoles();
+
+  void handleTurn(Player *currentPlayer);
+  void startBattlePhase();
+
+  //------------------------------------------------------------------------------------------------------------------
+  // This function determines if the game should end according to health, deck, number of rounds
+  //
+  // @return true if game is over
+  bool checkGameOver();
+
+  int getCurrentRound();
+
 private:
+  std::unique_ptr<Player> player1_;
+  std::unique_ptr<Player> player2_;
+  Player *attacker_;
+  Player *defender_;
+
+  int current_round_;
+  bool is_game_over_;
+
   const Config &config_;
   bool game_ending_;
   bool print_board_;
