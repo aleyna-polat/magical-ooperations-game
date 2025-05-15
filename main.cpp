@@ -6,6 +6,7 @@
 #include "Utils.hpp"
 #include <iostream>
 #include <string>
+#include "Game.hpp"
 
 int main(int argc, char *argv[])
 {
@@ -28,6 +29,11 @@ int main(int argc, char *argv[])
     Utils::printFormattedMessage(app_config.getMessage("D_BORDER_D"), "D_BORDER_D");
     Utils::printFormattedMessage(app_config.getMessage("D_WELCOME"), "D_WELCOME");
     Utils::printFormattedMessage(app_config.getMessage("D_BORDER_D"), "D_BORDER_D");
+    Config config;
+    config.loadGameConfig(argv[1]);
+    config.loadMessageConfig(argv[2]);
+    Game game(config);
+    game.printBoard();
     std::cout << '\n';
 
 #define TEST

@@ -50,6 +50,17 @@ public:
 
   int getCurrentRound();
 
+
+  void printDefenderBorder(int player_id);
+  void printAttackerBorder(int player_id);
+  void printFieldZone(int player_id);
+  void printCardInSlot(int slot, int player_id, int line);
+  void printBattleZone(int player_id);
+  void printBattleCardInSlot(int slot, int player_id, int line);
+  void printBorderA(void);
+  void printBorderB();
+
+
 private:
   std::unique_ptr<Player> player1_;
   std::unique_ptr<Player> player2_;
