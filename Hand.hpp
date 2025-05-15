@@ -7,18 +7,19 @@
 #ifndef HAND_HPP
 #define HAND_HPP
 #include "Card.hpp"
+#include <memory>
 #include <string>
 #include <vector>
 
 class Hand
 {
 private:
-  std::vector<Card *> cards_;
+  std::vector<std::unique_ptr<Card>> cards_;
 
 public:
   // Default constructor and destructor
   Hand();
-  ~Hand();
+  ~Hand() = default;
 
   // The copy constructor is deleted explicitly.
   Hand(const Hand &) = delete;
@@ -28,7 +29,7 @@ public:
   //
   // @param card - pointer to the card to add
   //
-  void addCard(Card *card);
+  void addCard(std::unique_ptr<Card> card);
 
   //------------------------------------------------------------------------------------------------------------------
   // This function removes a card from the players hand
@@ -60,7 +61,7 @@ public:
 
   int getHandCardCount() const;
 
-  std::vector<Card *> removeHandCards();
+  std::vector<std::unique_ptr<Card>> removeHandCards();
 };
 
 #endif // HAND_HPP

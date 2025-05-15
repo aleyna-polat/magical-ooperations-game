@@ -12,6 +12,7 @@
 #include "Graveyard.hpp"
 #include "Hand.hpp"
 #include "Spell.hpp"
+#include <memory>
 #include <vector>
 
 class Player
@@ -92,6 +93,13 @@ public:
   void reduceMana(int amount);
 
   //------------------------------------------------------------------------------------------------------------------
+  // This function increases current mana by a specified amount
+  //
+  // @param - amount of mana to be increased from the player's mana
+  //
+  void increaseMana(int amount);
+
+  //------------------------------------------------------------------------------------------------------------------
   // This function checks the player can redraw their hand or not
   //
   // @return true if player can redraw
@@ -108,7 +116,7 @@ public:
   //
   // @param creature - creature card to be added to the graveyard
   //
-  void addToGraveyard(Creature *creature);
+  void addToGraveyard(std::unique_ptr<Creature> creature);
 
   //------------------------------------------------------------------------------------------------------------------
   // This function places a creature to the specific field zone slot
