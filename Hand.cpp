@@ -6,25 +6,16 @@ Hand::Hand()
 {
 }
 
-Hand::~Hand()
+void Hand::addCard(std::unique_ptr<Card> card)
 {
-  for (Card *card : cards_)
-  {
-    delete card;
-  }
-  cards_.clear();
-}
-
-void Hand::addCard(Card *card)
-{
-  cards_.push_back(card);
+  cards_.push_back(std::move(card));
 }
 
 bool Hand::removeCard(Card *card)
 {
   for (auto i = cards_.begin(); i != cards_.end(); i++)
   {
-    if (*i == card)
+    if (i->get() == card)
     {
       cards_.erase(i);
       return true;
@@ -35,11 +26,11 @@ bool Hand::removeCard(Card *card)
 
 Card *Hand::getCard(const std::string &cardID) const
 {
-  for (Card *card : cards_)
+  for (const auto &card : cards_)
   {
     if (card->getCardID() == cardID)
     {
-      return card;
+      return card.get();
     }
   }
   return nullptr;
@@ -47,7 +38,7 @@ Card *Hand::getCard(const std::string &cardID) const
 
 void Hand::printHand() const
 {
-  for (Card *card : cards_)
+  for (const auto &card : cards_)
   {
     card->printCard();
   }
@@ -62,9 +53,9 @@ int Hand::getHandCardCount() const
   return cards_.size();
 }
 
-std::vector<Card *> Hand::removeHandCards()
+std::vector<std::unique_ptr<Card>> Hand::removeHandCards()
 {
-  std::vector<Card *> removed_hand_card = cards_;
+  std::vector<std::unique_ptr<Card>> removed_hand_card = std::move(cards_);
   cards_.clear();
   return removed_hand_card;
 }

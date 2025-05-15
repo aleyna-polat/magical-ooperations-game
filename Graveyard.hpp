@@ -7,18 +7,19 @@
 #ifndef GRAVEYARD_HPP
 #define GRAVEYARD_HPP
 #include "Creature.hpp"
+#include <memory>
 #include <string>
 #include <vector>
 
 class Graveyard
 {
 private:
-  std::vector<Creature *> cards_;
+  std::vector<std::unique_ptr<Creature>> cards_;
 
 public:
   // Default constructor and destructor
   Graveyard();
-  ~Graveyard();
+  ~Graveyard() = default;
 
   // The copy constructor is deleted explicitly.
   Graveyard(const Graveyard &g) = delete;
@@ -28,7 +29,7 @@ public:
   //
   // @param card - pointer to the creature to be added
   //
-  void addCard(Creature *card);
+  void addCard(std::unique_ptr<Creature> card);
 
   //------------------------------------------------------------------------------------------------------------------
   // This function searches for a creature in the graveyard by its ID
@@ -44,7 +45,7 @@ public:
   // @param card - pointer to the creature to be removed
   // @return true if the card is found and removed, false otherwise
   //
-  bool removeCard(Creature *card);
+  bool removeCard(std::unique_ptr<Creature> card);
 
   //------------------------------------------------------------------------------------------------------------------
   // This function prints all creature cards in the graveyard

@@ -4,38 +4,26 @@ Deck::Deck()
 {
 }
 
-Deck::Deck(const std::deque<Card *> &c)
+Deck::Deck(std::deque<std::unique_ptr<Card>> &&c)
+  : cards_(std::move(c))
 {
-  for (Card *card : c)
-  {
-    cards_.push_back(card);
-  }
 }
 
-Deck::~Deck()
-{
-  for (Card *card : cards_)
-  {
-    delete card;
-  }
-  cards_.clear();
-}
-
-Card *Deck::draw()
+std::unique_ptr<Card> Deck::draw()
 {
   if (cards_.empty())
   {
     return nullptr;
   }
 
-  Card *firstCard = cards_.front();
+  std::unique_ptr<Card> firstCard = std::move(cards_.front());
   cards_.pop_front();
   return firstCard;
 }
 
-void Deck::addCardToBottom(Card *card)
+void Deck::addCardToBottom(std::unique_ptr<Card> card)
 {
-  cards_.push_back(card);
+  cards_.push_back(std::move(card));
 }
 
 bool Deck::isEmpty() const

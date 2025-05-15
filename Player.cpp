@@ -20,10 +20,10 @@ bool Player::drawCard()
   {
     return false;
   }
-  Card *card = deck_.draw();
+  std::unique_ptr<Card> card = deck_.draw();
   if (card != nullptr)
   {
-    hand_.addCard(card);
+    hand_.addCard(std::move(card));
     return true;
   }
   return false; // shouldnt happen
@@ -82,6 +82,11 @@ void Player::reduceMana(int amount)
     current_mana_ = 0;
 }
 
+void Player::increaseMana(int amount)
+{
+  current_mana_ += amount;
+}
+
 bool Player::canRedraw() const
 {
   return !redraw_disabled_;
@@ -92,9 +97,9 @@ void Player::setRedraw(bool flag)
   redraw_disabled_ = flag;
 }
 
-void Player::addToGraveyard(Creature *creature)
+void Player::addToGraveyard(std::unique_ptr<Creature> creature)
 {
-  graveyard_.addCard(creature);
+  graveyard_.addCard(std::move(creature));
 }
 
 void Player::placeCreatureToField(Creature *creature, int field_slot)
@@ -144,10 +149,10 @@ bool Player::executeRedraw()
     return false;
   }
 
-  std::vector<Card *> removed_hand_cards = hand_.removeHandCards();
-  for (Card *card : removed_hand_cards)
+  std::vector<std::unique_ptr<Card>> removed_hand_cards = hand_.removeHandCards();
+  for (auto &card : removed_hand_cards)
   {
-    deck_.addCardToBottom(card);
+    deck_.addCardToBottom(std::move(card));
   }
 
   const size_t new_hand_size = current_hand_size - 1;

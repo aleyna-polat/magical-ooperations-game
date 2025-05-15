@@ -5,33 +5,24 @@ Graveyard::Graveyard()
 {
 }
 
-Graveyard::~Graveyard()
+void Graveyard::addCard(std::unique_ptr<Creature> card)
 {
-  for (Creature *card : cards_)
-  {
-    delete card;
-  }
-  cards_.clear();
-}
-
-void Graveyard::addCard(Creature *card)
-{
-  cards_.push_back(card);
+  cards_.push_back(std::move(card));
 }
 
 Creature *Graveyard::getCard(const std::string &cardID) const
 {
-  for (Creature *card : cards_)
+  for (const auto &card : cards_)
   {
     if (card->getCardID() == cardID)
     {
-      return card;
+      return card.get();
     }
   }
   return nullptr;
 }
 
-bool Graveyard::removeCard(Creature *card)
+bool Graveyard::removeCard(std::unique_ptr<Creature> card)
 {
   for (auto i = cards_.begin(); i != cards_.end(); i++)
   {
@@ -46,7 +37,7 @@ bool Graveyard::removeCard(Creature *card)
 
 void Graveyard::printGraveyard() const
 {
-  for (Creature *card : cards_)
+  for (const auto &card : cards_)
   {
     card->printCard();
   }
@@ -59,5 +50,10 @@ bool Graveyard::isEmpty() const
 
 const std::vector<Creature *> &Graveyard::getCreaturesInGraveyard() const
 {
-  return cards_;
+  std::vector<Creature *> ptr;
+  for (const auto &creature : cards_)
+  {
+    ptr.push_back(creature.get());
+  }
+  return ptr;
 }

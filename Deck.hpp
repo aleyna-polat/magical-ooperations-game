@@ -8,17 +8,18 @@
 #define DECK_HPP
 #include "Card.hpp"
 #include <deque>
+#include <memory>
 
 class Deck
 {
 private:
-  std::deque<Card *> cards_;
+  std::deque<std::unique_ptr<Card>> cards_;
 
 public:
   // Default Constructor, Constructor with initialization list and Destuctor
   Deck();
-  Deck(const std::deque<Card *> &c);
-  ~Deck();
+  Deck(std::deque<std::unique_ptr<Card>> &&c);
+  ~Deck() = default;
 
   // The copy constructor is deleted explicitly.
   Deck(const Deck &) = delete;
@@ -28,14 +29,14 @@ public:
   //
   // @return the drawn card if exists, otherwise nullptr
   //
-  Card *draw();
+  std::unique_ptr<Card> draw();
 
   //------------------------------------------------------------------------------------------------------------------
   // This function adds a card to the back of the deck
   //
   // @param card - pointer to the card to be added
   //
-  void addCardToBottom(Card *card);
+  void addCardToBottom(std::unique_ptr<Card> card);
 
   //------------------------------------------------------------------------------------------------------------------
   // This function controls whether deck is empty or not.
