@@ -23,6 +23,8 @@ public:
 
   // The copy constructor is deleted explicitly.
   Deck(const Deck &) = delete;
+  Deck(Deck &&) = default;
+  Deck &operator=(Deck &&) = default;
 
   //------------------------------------------------------------------------------------------------------------------
   // This function draws the top card from the deck, returns nullptr if the deck is empty
