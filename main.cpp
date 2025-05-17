@@ -35,6 +35,7 @@ int main(int argc, char *argv[])
     Game game(config);
     game.printBoard();
     std::cout << '\n';
+    game.runGame();
 
 #define TEST
 #ifdef TEST
