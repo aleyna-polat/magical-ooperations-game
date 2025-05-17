@@ -53,11 +53,6 @@ void Config::loadGameConfig(const std::string &filePath)
     throw ConfigException(game_config_file_path_);
   }
 
-  //<PLAYER_HEALTH>
-  //<MAX_ROUNDS>
-  //<DECK_SIZE>
-  //<MANA_POOL_SIZE>
-
   player_1_deck_cards_IDs_.clear();
   player_2_deck_cards_IDs_.clear();
 
@@ -73,7 +68,7 @@ void Config::loadGameConfig(const std::string &filePath)
   std::getline(config_file, line);
   init_mana_ = std::stoi(line);
 
-  std::getline(config_file, line);
+  std::getline(config_file, line); // empty line
 
   std::getline(config_file, line);
   player_1_deck_cards_IDs_ = parseDeckString(line);
