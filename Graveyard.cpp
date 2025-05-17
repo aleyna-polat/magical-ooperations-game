@@ -48,12 +48,7 @@ bool Graveyard::isEmpty() const
   return cards_.empty();
 }
 
-const std::vector<Creature *> &Graveyard::getCreaturesInGraveyard() const
+const std::vector<std::unique_ptr<Creature>> &Graveyard::getCreaturesInGraveyard() const
 {
-  std::vector<Creature *> ptr;
-  for (const auto &creature : cards_)
-  {
-    ptr.push_back(creature.get());
-  }
-  return ptr;
+  return cards_;
 }
