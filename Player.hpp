@@ -15,6 +15,7 @@
 #include <memory>
 #include <vector>
 
+class Game;
 class Player
 {
 private:
@@ -141,6 +142,8 @@ public:
 
   bool executeRedraw();
 
+  void handleEndOfTurnTraits(Game &game);
+
   Creature *getFieldCreature(int slot);
   Creature *getBattleCreature(int slot);
 
@@ -153,12 +156,14 @@ public:
   int getHealth() const;
   int getMana() const;
 
-  Deck &getDeck();
-  Hand &getHand();
-  Graveyard &getGraveyard();
+  const Deck &getDeck() const;
+  const Hand &getHand() const;
+  const Graveyard &getGraveyard() const;
 
   std::vector<Creature *> &getFieldZone();
   std::vector<Creature *> &getBattleZone();
+
+  int getManaPoolSize() const;
 };
 
 #endif

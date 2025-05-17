@@ -65,6 +65,15 @@ public:
   void removeTemporaryCreatures(Player *player);
 
   void reviveUndying(Player *player);
+  bool getPrintBoardActive() const;
+
+  const Config &getConfig() const;
+  int getRoundNumber() const;
+
+  const Player *getPlayer1() const;
+  const Player *getPlayer2() const;
+  const Player *getAttacker() const;
+  const Player *getDefender() const;
 
 private:
   std::unique_ptr<Player> player1_;

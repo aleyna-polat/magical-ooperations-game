@@ -30,3 +30,8 @@ bool Deck::isEmpty() const
 {
   return cards_.empty();
 }
+
+int Deck::getDeckSize() const
+{
+  return cards_.size();
+}

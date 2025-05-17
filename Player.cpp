@@ -1,4 +1,5 @@
 #include "Player.hpp"
+#include "Game.hpp"
 #include <cstddef>
 #include <iostream>
 #include <vector>
@@ -169,14 +170,56 @@ bool Player::executeRedraw()
   return true;
 }
 
-Creature* Player::getFieldCreature(int slot)
+void Player::handleEndOfTurnTraits(Game &game)
+{
+  auto handleCreatureTraits = [&](Creature *current_creature, std::vector<Creature *> &current_zone, int current_slot)
+  {
+    // handle Regenerate
+    bool current_round_odd = (game.getRoundNumber() % 2) != 0;
+    if (current_round_odd && current_creature->hasTrait("Regenerate") &&
+        current_creature->getCurrentHealth() < current_creature->getBaseHealth())
+    {
+      current_creature->setHealthToBase();
+      game.printMessage("I_REGENERATE");
+    }
+
+    // handle Poisoned
+    if (current_creature->hasTrait("Poisoned"))
+    {
+      current_creature->takeDamage(1);
+      game.printMessage("I_POISONED");
+      if (current_creature->getCurrentHealth() <= 0)
+      {
+        // TODO move to Graveyard
+        current_zone[current_slot] = nullptr;
+      }
+    }
+  };
+
+  for (int i = 0; i < ZONE_SIZE_; ++i)
+  {
+    if (battle_zone_[i])
+    {
+      handleCreatureTraits(battle_zone_[i], battle_zone_, i);
+    }
+  }
+  for (int i = 0; i < ZONE_SIZE_; ++i)
+  {
+    if (field_zone_[i])
+    {
+      handleCreatureTraits(field_zone_[i], field_zone_, i);
+    }
+  }
+}
+
+Creature *Player::getFieldCreature(int slot)
 {
   if (slot >= 0 && slot < ZONE_SIZE_)
     return field_zone_[slot];
   return nullptr;
 }
 
-Creature* Player::getBattleCreature(int slot)
+Creature *Player::getBattleCreature(int slot)
 {
   if (slot >= 0 && slot < ZONE_SIZE_)
     return battle_zone_[slot];
@@ -204,15 +247,15 @@ int Player::getMana() const
   return current_mana_;
 }
 
-Deck &Player::getDeck()
+const Deck &Player::getDeck() const
 {
   return deck_;
 }
-Hand &Player::getHand()
+const Hand &Player::getHand() const
 {
   return hand_;
 }
-Graveyard &Player::getGraveyard()
+const Graveyard &Player::getGraveyard() const
 {
   return graveyard_;
 }
@@ -224,4 +267,9 @@ std::vector<Creature *> &Player::getFieldZone()
 std::vector<Creature *> &Player::getBattleZone()
 {
   return battle_zone_;
+}
+
+int Player::getManaPoolSize() const
+{
+  return mana_pool_size_;
 }

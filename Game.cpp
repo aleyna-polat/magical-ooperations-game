@@ -7,6 +7,7 @@
 #include "Utils.hpp"
 #include <iostream>
 #include <memory>
+#include <stdexcept>
 #include <string>
 
 Game::Game(const Config &config)
@@ -514,3 +515,35 @@ DONE T   Temporary     End of Battle Phase
 C   Challenger    Moved into Battle Zone
 H   Haste         Moved into Battle Zone
 */
+
+bool Game::getPrintBoardActive() const
+{
+  return print_board_;
+}
+
+const Config &Game::getConfig() const
+{
+  return config_;
+}
+
+int Game::getRoundNumber() const
+{
+  return current_round_;
+}
+
+const Player *Game::getPlayer1() const
+{
+  return player1_.get();
+}
+const Player *Game::getPlayer2() const
+{
+  return player2_.get();
+}
+const Player *Game::getAttacker() const
+{
+  return attacker_;
+}
+const Player *Game::getDefender() const
+{
+  return defender_;
+}

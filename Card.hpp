@@ -21,11 +21,9 @@ public:
   void printCardAtLine(int line) const;
   void printCard() const;
 
-  virtual void getInfo() const = 0; //nneeded still todo?
-  virtual bool isCreature() const = 0; //ret true if yes
+  virtual bool isCreature() const = 0; // ret true if yes
   virtual std::string getTraitString() const = 0;
   virtual std::string getStatString() const = 0;
-
 };
 
 #endif
