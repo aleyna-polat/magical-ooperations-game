@@ -60,9 +60,10 @@ public:
   bool isEmpty() const;
 
   //------------------------------------------------------------------------------------------------------------------
-  // This function returns a vector with all the Creatures currently in the Graveyard
+  // This fumction returns a vector with all the Creatures currently in the Graveyard
   //
   // @return vector with all the Creatures in the Graveyard
+  int getGraveyardSize() const;
   const std::vector<std::unique_ptr<Creature>> &getCreaturesInGraveyard() const;
 };
 

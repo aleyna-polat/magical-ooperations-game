@@ -7,6 +7,7 @@
 #include "InfoCommand.hpp"
 #include "QuitCommand.hpp"
 #include "RedrawCommand.hpp"
+#include "StatusCommand.hpp"
 #include <algorithm>
 #include <iostream>
 #include <memory>
@@ -67,8 +68,7 @@ Command_ptr CommandParser::parse(const std::string &raw_userinput)
   }
   else if (command_type == "status")
   {
-
-    std::cout << "status" << std::endl;
+    chosen_command = std::make_unique<StatusCommand>(params);
   }
   else if (command_type == "done")
   {

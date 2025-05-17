@@ -46,6 +46,8 @@ public:
   // @return true if the deck is empty, false otherwise
   //
   bool isEmpty() const;
+
+  int getDeckSize() const;
 };
 
 #endif

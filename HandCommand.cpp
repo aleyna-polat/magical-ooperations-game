@@ -20,9 +20,10 @@ bool HandCommand::execute(Game &game, Player &player)
 
   game.printMessage("D_BOARDER_HAND");
 
-  const Hand &hand = player.getHand();
-
-  // TODO print hand
+  if (!player.getHand().isEmpty())
+  {
+    player.getHand().printHand();
+  }
 
   game.printMessage("D_BORDER_D");
   return false;

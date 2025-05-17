@@ -52,3 +52,8 @@ const std::vector<std::unique_ptr<Creature>> &Graveyard::getCreaturesInGraveyard
 {
   return cards_;
 }
+
+int Graveyard::getGraveyardSize() const
+{
+  return cards_.size();
+}

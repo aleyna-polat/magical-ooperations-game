@@ -1,8 +1,11 @@
 #include "InfoCommand.hpp"
+#include "CardMarket.hpp"
 #include "Command.hpp"
 #include "Game.hpp"
 #include "Player.hpp"
+#include "Spell.hpp"
 #include <cctype>
+#include <iostream>
 #include <string>
 #include <vector>
 InfoCommand::InfoCommand(const std::vector<std::string> &params)
@@ -25,6 +28,71 @@ bool InfoCommand::execute(Game &game, Player &player)
   {
     c = toupper(c);
   }
-  // TODO the rest
+
+  std::unique_ptr<Card> card_ptr = CardMarket::makeCard(card_id);
+
+  if (!card_ptr)
+  {
+    game.printMessage("E_INVALID_CARD");
+    return false;
+  }
+
+  //<D_BORDER_INFO>
+  //<CARD_NAME> [<CARD_ID>] (<MANA_COST> mana)\n
+  // Type: Creature\n
+  // Base Attack: <BASE_ATTACK>\n
+  // Base Health: <BASE_HEALTH>\n
+  // Base Traits: <CARD_TRAITS>\n
+  //<D_BORDER_D>
+
+  game.printMessage("D_BORDER_INFO");
+  std::string mana_cost_string;
+  if (card_ptr->hasVariablemanaCost())
+  {
+    mana_cost_string = "XX";
+  }
+  else
+  {
+    int cost = card_ptr->getManaCost();
+    if (cost < 10)
+      mana_cost_string = "0";
+    mana_cost_string += std::to_string(cost);
+  }
+  std::cout << card_ptr->getCardName() << " [" << card_ptr->getCardID() << "] (" << mana_cost_string << " mana)"
+            << std::endl;
+
+  if (Creature *creature = dynamic_cast<Creature *>(card_ptr.get()))
+  {
+    std::cout << "Type: Creature" << std::endl;
+    std::cout << "Base Health: " << creature->getBaseHealth() << std::endl;
+    std::cout << "Base Attack: " << creature->getBaseAttack() << std::endl;
+
+    if (creature->getBaseTraits().empty())
+    {
+      std::cout << "-" << std::endl;
+      game.printMessage("D_BORDER_D");
+      return false;
+    }
+
+    for (size_t i = 0; i < creature->getBaseTraits().size(); ++i)
+    {
+      std::cout << creature->getBaseTraits()[i] << (i == creature->getBaseTraits().size() - 1 ? "" : ", ");
+    }
+    std::cout << std::endl;
+    game.printMessage("D_BORDER_D");
+    return false;
+  }
+
+  //<D_BORDER_INFO>
+  //<CARD_NAME> [<CARD_ID>] (<MANA_COST> mana)\n
+  // Type: Spell\n
+  // Effect: <CARD_DESCRIPTION>
+  //<D_BORDER_D>
+
+  Spell *spell = dynamic_cast<Spell *>(card_ptr.get());
+
+  std::string effect_description = game.getConfig().getMessage("D_" + spell->getCardID());
+  std::cout << "Effect: " << effect_description;
+
   return false;
 }
