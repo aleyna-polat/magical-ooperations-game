@@ -3,11 +3,11 @@
 #include <iostream>
 #include <vector>
 
-Player::Player(int init_health, int init_mana, Deck &starting_deck)
+Player::Player(int init_health, int init_mana, Deck &&starting_deck)
   : health_(init_health)
   , current_mana_(init_mana)
   , mana_pool_size_(init_mana)
-  , deck_(starting_deck)
+  , deck_(std::move(starting_deck))
   , redraw_disabled_(false)
   , field_zone_(ZONE_SIZE_, nullptr)
   , battle_zone_(ZONE_SIZE_, nullptr)
@@ -167,6 +167,32 @@ bool Player::executeRedraw()
   }
 
   return true;
+}
+
+Creature* Player::getFieldCreature(int slot)
+{
+  if (slot >= 0 && slot < ZONE_SIZE_)
+    return field_zone_[slot];
+  return nullptr;
+}
+
+Creature* Player::getBattleCreature(int slot)
+{
+  if (slot >= 0 && slot < ZONE_SIZE_)
+    return battle_zone_[slot];
+  return nullptr;
+}
+
+void Player::removeFieldCreature(int slot)
+{
+  if (slot >= 0 && slot < ZONE_SIZE_)
+    field_zone_[slot] = nullptr;
+}
+
+void Player::removeBattleCreature(int slot)
+{
+  if (slot >= 0 && slot < ZONE_SIZE_)
+    battle_zone_[slot] = nullptr;
 }
 
 int Player::getHealth() const

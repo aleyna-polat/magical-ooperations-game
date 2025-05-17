@@ -185,3 +185,10 @@ std::string Creature::getTraitString() const
 
   return trait_str;
 }
+
+void Creature::resetToBase()
+{
+  current_attack_ = base_attack_;
+  current_health_ = base_health_;
+  current_traits_ = base_traits_;
+}

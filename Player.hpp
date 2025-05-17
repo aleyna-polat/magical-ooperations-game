@@ -22,7 +22,7 @@ private:
   int current_mana_;
   int mana_pool_size_;
 
-  Deck &deck_;
+  Deck deck_;
   Hand hand_;
   Graveyard graveyard_;
 
@@ -39,7 +39,7 @@ public:
   // @param init_mana - starting mana
   // @param starting_deck - deck configuration
   //
-  Player(int init_health, int init_mana, Deck &starting_deck);
+  Player(int init_health, int init_mana, Deck &&starting_deck);
 
   // The copy constructor is deleted explicitly.
   Player(const Player &) = delete;
@@ -140,6 +140,12 @@ public:
   void returnCreaturesToField();
 
   bool executeRedraw();
+
+  Creature *getFieldCreature(int slot);
+  Creature *getBattleCreature(int slot);
+
+  void removeFieldCreature(int slot);
+  void removeBattleCreature(int slot);
 
   //------------------------------------------------------------------------------------------------------------------
   // Getters

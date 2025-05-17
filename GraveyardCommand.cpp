@@ -22,7 +22,7 @@ bool GraveyardCommand::execute(Game &game, Player &player)
 
   game.printMessage("<D_BORDER_GRAVEYARD>");
 
-  const std::vector<Creature *> &creatures_in_graveyard = player.getGraveyard().getCreaturesInGraveyard();
+  const auto &creatures_in_graveyard = player.getGraveyard().getCreaturesInGraveyard();
   if (creatures_in_graveyard.empty())
   {
     game.printMessage("<D_BORDER_D>");
@@ -31,7 +31,7 @@ bool GraveyardCommand::execute(Game &game, Player &player)
 
   for (auto iterator = creatures_in_graveyard.rbegin(); iterator != creatures_in_graveyard.rend(); ++iterator)
   {
-    const Creature *current_creature = *iterator;
+    const Creature *current_creature = iterator->get();
     const std::string id = current_creature->getCardID();
     const std::string name = current_creature->getCardName();
 

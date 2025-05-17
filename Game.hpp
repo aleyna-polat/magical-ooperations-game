@@ -50,7 +50,6 @@ public:
 
   int getCurrentRound();
 
-
   void printDefenderBorder(int player_id);
   void printAttackerBorder(int player_id);
   void printFieldZone(int player_id);
@@ -60,6 +59,12 @@ public:
   void printBorderA(void);
   void printBorderB();
 
+  void resolveAttack(Creature *attacker, Creature *defender);
+  void deadCreature(Player *player, int slot);
+
+  void removeTemporaryCreatures(Player *player);
+
+  void reviveUndying(Player *player);
 
 private:
   std::unique_ptr<Player> player1_;
