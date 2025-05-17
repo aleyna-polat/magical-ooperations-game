@@ -38,6 +38,8 @@ public:
 
   std::string getStatString() const override;
   std::string getTraitString() const override;
+
+  void resetToBase();
 };
 
 #endif // !CREATURE_HPP
