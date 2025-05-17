@@ -2,8 +2,8 @@
 #define CREATURE_HPP
 
 #include "Card.hpp"
+#include <set>
 #include <string>
-#include <vector>
 class Creature : public Card
 {
 private:
@@ -11,25 +11,24 @@ private:
   int current_attack_;
   const int base_health_;
   int current_health_;
-  const std::vector<std::string> base_traits_;
-  std::vector<std::string> current_traits_;
+  const std::set<std::string> base_traits_;
+  std::set<std::string> current_traits_;
 
 public:
   Creature(const std::string &card_ID, const std::string &card_name, int mana_cost, int base_attack, int base_health,
-           const std::vector<std::string> &base_traits);
+           const std::set<std::string> &base_traits);
   virtual ~Creature() override;
 
   int getCurrentAttack() const;
-  void setCurrentHealth(int health_to_add); // use neg if you want to subtract
   int getCurrentHealth() const;
   int getBaseHealth() const;
   void setHealthToBase();
   int getBaseAttack() const;
-  const std::vector<std::string> &getBaseTraits() const;
+  const std::set<std::string> &getBaseTraits() const;
 
-  const std::vector<std::string> &getCurrentTraits() const;
+  const std::set<std::string> &getCurrentTraits() const;
   bool hasTrait(const std::string &trait);
-  bool addTrait(const std::string &trait);
+  void addTrait(const std::string &trait);
   bool removeTrait(const std::string &trait);
 
   void takeDamage(int damage_tagen); // maybe leave out see if using setcurrhealth is better?

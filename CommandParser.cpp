@@ -1,6 +1,7 @@
 #include "CommandParser.hpp"
 #include "BoardCommand.hpp"
 #include "Command.hpp"
+#include "DoneCommand.hpp"
 #include "GraveyardCommand.hpp"
 #include "HandCommand.hpp"
 #include "HelpCommand.hpp"
@@ -72,8 +73,7 @@ Command_ptr CommandParser::parse(const std::string &raw_userinput)
   }
   else if (command_type == "done")
   {
-
-    std::cout << "done" << std::endl;
+    chosen_command = std::make_unique<DoneCommand>(params);
   }
   else if (command_type == "battle")
   {

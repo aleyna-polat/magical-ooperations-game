@@ -5,6 +5,7 @@
 #include "Player.hpp"
 #include "Spell.hpp"
 #include <cctype>
+#include <cstddef>
 #include <iostream>
 #include <string>
 #include <vector>
@@ -73,10 +74,10 @@ bool InfoCommand::execute(Game &game, Player &player)
       game.printMessage("D_BORDER_D");
       return false;
     }
-
-    for (size_t i = 0; i < creature->getBaseTraits().size(); ++i)
+    size_t count = 0;
+    for (auto current_trait : creature->getBaseTraits())
     {
-      std::cout << creature->getBaseTraits()[i] << (i == creature->getBaseTraits().size() - 1 ? "" : ", ");
+      std::cout << current_trait << (count == creature->getBaseTraits().size() - 1 ? "" : ", ");
     }
     std::cout << std::endl;
     game.printMessage("D_BORDER_D");

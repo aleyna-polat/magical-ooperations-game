@@ -1,5 +1,4 @@
 #include "Card.hpp"
-#include "Creature.hpp"
 #include <array>
 #include <iostream>
 #include <string>
@@ -17,7 +16,7 @@ Card::~Card()
 
 std::string Card::getCardID() const
 {
-  return card_name_;
+  return card_ID_;
 }
 
 std::string Card::getCardName() const

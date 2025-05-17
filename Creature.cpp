@@ -1,11 +1,9 @@
 #include "Creature.hpp"
 #include "Card.hpp"
-#include <cstddef>
-#include <iostream>
+#include <set>
 #include <string>
-#include <vector>
 Creature::Creature(const std::string &card_ID, const std::string &card_name, int mana_cost, int base_attack,
-                   int base_health, const std::vector<std::string> &base_traits)
+                   int base_health, const std::set<std::string> &base_traits)
   : Card(card_ID, card_name, mana_cost)
   , base_attack_(base_attack)
   , current_attack_(base_attack)
@@ -25,11 +23,6 @@ int Creature::getCurrentAttack() const
   return current_attack_;
 }
 
-void Creature::setCurrentHealth(int health_to_add)
-{
-  current_health_ = (current_health_ + health_to_add);
-}
-
 void Creature::setHealthToBase()
 {
   current_health_ = base_health_;
@@ -40,44 +33,24 @@ int Creature::getCurrentHealth() const
   return current_health_;
 }
 
-const std::vector<std::string> &Creature::getCurrentTraits() const
+const std::set<std::string> &Creature::getCurrentTraits() const
 {
   return current_traits_;
 }
 
 bool Creature::hasTrait(const std::string &trait)
 {
-  for (const auto &current_t : current_traits_)
-  {
-    if (current_t == trait)
-    {
-      return true;
-    }
-  }
-  return false;
+  return current_traits_.count(trait);
 }
 
-bool Creature::addTrait(const std::string &trait)
+void Creature::addTrait(const std::string &trait)
 {
-  if (!hasTrait(trait))
-  {
-    current_traits_.push_back(trait);
-    return true;
-  }
-  return false;
+  current_traits_.insert(trait);
 }
 
 bool Creature::removeTrait(const std::string &trait)
 {
-  for (size_t i = 0; i < current_traits_.size(); i++)
-  {
-    if (current_traits_[i] == trait)
-    {
-      current_traits_.erase(current_traits_.begin() + i); // sometimes i do like c++ after all
-      return true;
-    }
-  }
-  return false;
+  return current_traits_.erase(trait);
 }
 
 void Creature::takeDamage(int damage_tagen)
@@ -133,26 +106,34 @@ std::string Creature::getStatString() const
 
 std::string Creature::getTraitString() const
 {
-  std::string trait_str;
-
-  auto traits = getCurrentTraits();
-
-  for (size_t i = 0; i < 5 && i < traits.size(); i++)
+  if (current_traits_.empty())
   {
-    trait_str += traits[i][0];
+    return "     ";
   }
 
-  if (traits.size() > 5)
+  std::string trait_string_result = "";
+
+  for (const auto &current_trait : current_traits_)
   {
-    trait_str += "+";
+    if (trait_string_result.length() == 5)
+    {
+      break;
+    }
+    if (trait_string_result.length() == 4 && (current_traits_.size() > 5))
+    {
+      trait_string_result += '+';
+    }
+    else if (trait_string_result.length() < 5)
+    {
+      trait_string_result += current_trait[0];
+    }
   }
 
-  while (trait_str.size() < 5)
+  while (trait_string_result.length() < 5)
   {
-    trait_str += " "; //@B i think you might need them without this sometimes? watch out todo
+    trait_string_result += ' ';
   }
-
-  return trait_str;
+  return trait_string_result;
 }
 
 int Creature::getBaseHealth() const
@@ -165,7 +146,7 @@ int Creature::getBaseAttack() const
   return base_attack_;
 }
 
-const std::vector<std::string> &Creature::getBaseTraits() const
+const std::set<std::string> &Creature::getBaseTraits() const
 {
   return base_traits_;
 }
