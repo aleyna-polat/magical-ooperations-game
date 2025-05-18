@@ -4,6 +4,10 @@
 #include "Card.hpp"
 #include <string>
 
+class Game;
+class Player;
+class Creature;
+
 enum class SpellType
 {
   GENERAL,
@@ -26,6 +30,8 @@ public:
   std::string getTraitString() const override;
   std::string getStatString() const override;
   std::string getTypeString() const;
+
+  virtual void cast(Game& game, Player &player_casting_spell, Creature *target_creature) = 0;
 
   // virtual bool cast(player game target ???); //todo
 };

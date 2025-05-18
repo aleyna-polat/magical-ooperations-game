@@ -159,6 +159,7 @@ public:
   const Deck &getDeck() const;
   const Hand &getHand() const;
   const Graveyard &getGraveyard() const;
+  Graveyard &getGraveyard();
 
   std::vector<Creature *> &getFieldZone();
   std::vector<Creature *> &getBattleZone();

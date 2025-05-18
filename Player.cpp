@@ -259,7 +259,10 @@ const Graveyard &Player::getGraveyard() const
 {
   return graveyard_;
 }
-
+Graveyard& Player::getGraveyard()
+{
+  return graveyard_;
+}
 std::vector<Creature *> &Player::getFieldZone()
 {
   return field_zone_;

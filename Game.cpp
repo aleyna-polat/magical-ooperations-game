@@ -547,3 +547,21 @@ const Player *Game::getDefender() const
 {
   return defender_;
 }
+
+//non const for spells etc
+Player* Game::getPlayer1()
+{
+  return player1_.get();
+}
+Player* Game::getPlayer2()
+{
+  return player2_.get();
+}
+Player* Game::getAttacker()
+{
+  return attacker_;
+}
+Player* Game::getDefender()
+{
+  return defender_;
+}

@@ -75,6 +75,12 @@ public:
   const Player *getAttacker() const;
   const Player *getDefender() const;
 
+  //functions in plyer arent const and cant be use dotherwise
+  Player* getPlayer1();
+  Player* getPlayer2();
+  Player* getAttacker();
+  Player* getDefender();
+
 private:
   std::unique_ptr<Player> player1_;
   std::unique_ptr<Player> player2_;

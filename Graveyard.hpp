@@ -65,6 +65,9 @@ public:
   // @return vector with all the Creatures in the Graveyard
   int getGraveyardSize() const;
   const std::vector<std::unique_ptr<Creature>> &getCreaturesInGraveyard() const;
+  
+  //see spell revive
+  std::unique_ptr<Creature> takeTopCreature();
 };
 
 #endif

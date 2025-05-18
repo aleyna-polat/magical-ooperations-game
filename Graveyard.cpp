@@ -57,3 +57,18 @@ int Graveyard::getGraveyardSize() const
 {
   return cards_.size();
 }
+
+std::unique_ptr<Creature> Graveyard::takeTopCreature()
+{
+  if (cards_.empty())
+  {
+    return nullptr;
+  }
+  //otherwise wed loose unique ptr
+  //since we are using unique we need to move and not copy
+  std::unique_ptr<Creature> top = std::move(cards_.back());
+  //get rid of empty last element we jst made
+  cards_.pop_back();
+
+  return top;
+}
