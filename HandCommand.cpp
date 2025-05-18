@@ -18,7 +18,7 @@ bool HandCommand::execute(Game &game, Player &player)
     return false;
   }
 
-  game.printMessage("D_BOARDER_HAND");
+  game.printMessage("D_BORDER_HAND");
 
   if (!player.getHand().isEmpty())
   {
