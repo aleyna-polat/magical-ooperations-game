@@ -75,6 +75,12 @@ public:
   const Player *getAttacker() const;
   const Player *getDefender() const;
 
+  //todo do the above ones need to be const or maybe can spell be done without const?
+  Player* getPlayer1();
+  Player* getPlayer2();
+  Player* getAttacker();
+  Player* getDefender();
+
 private:
   std::unique_ptr<Player> player1_;
   std::unique_ptr<Player> player2_;

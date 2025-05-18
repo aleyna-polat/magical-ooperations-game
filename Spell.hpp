@@ -4,6 +4,10 @@
 #include "Card.hpp"
 #include <string>
 
+class Game;
+class Player;
+class Creature;
+
 enum class SpellType
 {
   GENERAL,
@@ -26,6 +30,12 @@ public:
   std::string getTraitString() const override;
   std::string getStatString() const override;
   std::string getTypeString() const;
+
+  //add this back in when all spells are there
+  //virtual void cast(Game& game, Player &player_casting_spell, Creature *target_creature) = 0;
+  virtual void cast(Game&, Player&, Creature*) //remove this when all spells are in todo
+  {
+  }
 
   // virtual bool cast(player game target ???); //todo
 };
