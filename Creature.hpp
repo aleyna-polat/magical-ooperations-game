@@ -42,6 +42,7 @@ public:
   std::string getTraitString() const override;
 
   void resetToBase();
+  void printCreatureAtLine(int line) const;
 };
 
 #endif // !CREATURE_HPP

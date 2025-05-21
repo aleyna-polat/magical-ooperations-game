@@ -4,6 +4,7 @@
 #include "Game.hpp"
 #include "Player.hpp"
 #include "Spell.hpp"
+#include "Utils.hpp"
 #include <cctype>
 #include <cstddef>
 #include <iostream>
@@ -54,10 +55,7 @@ bool InfoCommand::execute(Game &game, Player &player)
   }
   else
   {
-    int cost = card_ptr->getManaCost();
-    if (cost < 10)
-      mana_cost_string = "0";
-    mana_cost_string += std::to_string(cost);
+    mana_cost_string = std::to_string(card_ptr->getManaCost());
   }
   std::cout << card_ptr->getCardName() << " [" << card_ptr->getCardID() << "] (" << mana_cost_string << " mana)"
             << std::endl;
@@ -65,8 +63,8 @@ bool InfoCommand::execute(Game &game, Player &player)
   if (Creature *creature = dynamic_cast<Creature *>(card_ptr.get()))
   {
     std::cout << "Type: Creature" << std::endl;
-    std::cout << "Base Health: " << creature->getBaseHealth() << std::endl;
     std::cout << "Base Attack: " << creature->getBaseAttack() << std::endl;
+    std::cout << "Base Health: " << creature->getBaseHealth() << std::endl;
 
     if (creature->getBaseTraits().empty())
     {
@@ -75,9 +73,11 @@ bool InfoCommand::execute(Game &game, Player &player)
       return false;
     }
     size_t count = 0;
+    std::cout << "Base Traits: ";
     for (auto current_trait : creature->getBaseTraits())
     {
-      std::cout << current_trait << (count == creature->getBaseTraits().size() - 1 ? "" : ", ");
+      std::cout << Utils::getFullTraitName(current_trait)
+                << (count == creature->getBaseTraits().size() - 1 ? "" : ", ");
     }
     std::cout << std::endl;
     game.printMessage("D_BORDER_D");
@@ -91,9 +91,11 @@ bool InfoCommand::execute(Game &game, Player &player)
   //<D_BORDER_D>
 
   Spell *spell = dynamic_cast<Spell *>(card_ptr.get());
+  std::cout << "Type: Spell" << std::endl;
 
   std::string effect_description = game.getConfig().getMessage("D_" + spell->getCardID());
   std::cout << "Effect: " << effect_description;
+  game.printMessage("D_BORDER_D");
 
   return false;
 }

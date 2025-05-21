@@ -31,7 +31,6 @@ public:
   //------------------------------------------------------------------------------------------------------------------
   // This function?
   //
-  void startGame();
   void nextRound();
 
   //------------------------------------------------------------------------------------------------------------------
@@ -52,12 +51,8 @@ public:
 
   void printDefenderBorder(int player_id);
   void printAttackerBorder(int player_id);
-  void printFieldZone(int player_id);
-  void printCardInSlot(int slot, int player_id, int line);
-  void printBattleZone(int player_id);
-  void printBattleCardInSlot(int slot, int player_id, int line);
-  void printBorderA(void);
-  void printBorderB();
+  void printFieldZone(Player *player);
+  void printBattleZone(Player *player);
 
   void resolveAttack(Creature *attacker, Creature *defender);
   void deadCreature(Player *player, int slot);
@@ -75,21 +70,18 @@ public:
   const Player *getAttacker() const;
   const Player *getDefender() const;
 
-  //todo do the above ones need to be const or maybe can spell be done without const?
-  Player* getPlayer1();
-  Player* getPlayer2();
-  Player* getAttacker();
-  Player* getDefender();
+  // todo do the above ones need to be const or maybe can spell be done without const?
+  Player *getPlayer1();
+  Player *getPlayer2();
+  Player *getAttacker();
+  Player *getDefender();
 
 private:
   std::unique_ptr<Player> player1_;
   std::unique_ptr<Player> player2_;
   Player *attacker_;
   Player *defender_;
-
   int current_round_;
-  bool is_game_over_;
-
   const Config &config_;
   bool game_ending_;
   bool print_board_;

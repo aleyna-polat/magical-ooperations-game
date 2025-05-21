@@ -19,6 +19,7 @@ class Game;
 class Player
 {
 private:
+  int player_id_;
   int health_;
   int current_mana_;
   int mana_pool_size_;
@@ -40,7 +41,7 @@ public:
   // @param init_mana - starting mana
   // @param starting_deck - deck configuration
   //
-  Player(int init_health, int init_mana, Deck &&starting_deck);
+  Player(int player_id_, int init_health, int init_mana, Deck &&starting_deck);
 
   // The copy constructor is deleted explicitly.
   Player(const Player &) = delete;
@@ -159,6 +160,7 @@ public:
   const Deck &getDeck() const;
   const Hand &getHand() const;
   const Graveyard &getGraveyard() const;
+  int getPlayerID() const;
 
   std::vector<Creature *> &getFieldZone();
   std::vector<Creature *> &getBattleZone();
