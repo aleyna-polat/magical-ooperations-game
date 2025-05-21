@@ -11,4 +11,7 @@ BattleCommand::BattleCommand(const std::vector<std::string> &params)
 
 bool BattleCommand::execute(Game &game, Player &player)
 {
+  (void)game;
+  (void)player;
+  return true;
 }

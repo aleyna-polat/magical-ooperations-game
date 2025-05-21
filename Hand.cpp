@@ -39,7 +39,7 @@ Card *Hand::getCard(const std::string &cardID) const
 
 void Hand::printHand() const
 {
-  if (!cards_.empty())
+  if (cards_.empty())
   {
     return;
   }

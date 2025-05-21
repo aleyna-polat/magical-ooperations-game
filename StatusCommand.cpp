@@ -12,6 +12,7 @@ StatusCommand::StatusCommand(const std::vector<std::string> &params)
 
 bool StatusCommand::execute(Game &game, Player &player)
 {
+  (void)player;
   if (!params_.empty())
   {
     game.printMessage("E_INVALID_PARAM_COUNT");

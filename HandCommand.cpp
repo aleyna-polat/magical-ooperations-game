@@ -12,7 +12,7 @@ HandCommand::HandCommand(const std::vector<std::string> &params)
 
 bool HandCommand::execute(Game &game, Player &player)
 {
-  if (!params_.empty())
+  if (params_.empty())
   {
     game.printMessage("E_INVALID_PARAM_COUNT");
     return false;

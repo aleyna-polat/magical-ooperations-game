@@ -1,5 +1,7 @@
 #include "Creature.hpp"
 #include "Card.hpp"
+#include <array>
+#include <iostream>
 #include <set>
 #include <string>
 Creature::Creature(const std::string &card_ID, const std::string &card_name, int mana_cost, int base_attack,
@@ -156,4 +158,43 @@ void Creature::resetToBase()
   current_attack_ = base_attack_;
   current_health_ = base_health_;
   current_traits_ = base_traits_;
+}
+
+void Creature::printCreatureAtLine(int line) const
+{
+  std::cout << line << "         ";
+  /*
+  std::array<std::string, 4> array;
+  std::string current_str = "_____M";
+  if (hasVariablemanaCost())
+  {
+    current_str += "XX"; // for variable mnana no number prints
+  }
+  else
+  {
+    int cost = getManaCost();
+    if (cost < 10)
+      current_str += '0';
+    current_str += std::to_string(cost);
+  }
+  array[0] = current_str;
+
+  std::string id = getCardID();
+  while (id.size() < 5) // id is a str not a numnber see assignment sheet
+  {
+    id.push_back(' ');
+  }
+  array[1] = "| " + id + " |";
+
+  std::string line_three = getTraitString();
+  array[2] = "| " + line_three + " |";
+
+  std::string bottom_line = getStatString();
+  array[3] = "| " + bottom_line + " |";
+
+  if (line >= 0 && line < 4)
+  {
+    std::cout << array[line];
+  }
+  */
 }

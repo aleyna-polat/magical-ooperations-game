@@ -1,25 +1,44 @@
 #include "Game.hpp"
-#include "Card.hpp"
 #include "CardMarket.hpp"
 #include "Command.hpp"
 #include "CommandParser.hpp"
 #include "Config.hpp"
+#include "Player.hpp"
 #include "Utils.hpp"
 #include <iostream>
 #include <memory>
-#include <stdexcept>
 #include <string>
 
 Game::Game(const Config &config)
   : attacker_(nullptr)
   , defender_(nullptr)
   , current_round_(0)
-  , is_game_over_(false)
   , config_(config)
   , game_ending_(false)
   , print_board_(true)
 
 {
+  int init_health = config_.getInitialHealth();
+  int init_mana = config_.getInitialMana();
+  // int max_rounds = config_.getMaxRounds();
+  // int deck_size = config_.getDeckSize();
+
+  Deck deck1, deck2;
+
+  for (const std::string &ID : config_.getPlayer1DeckCardIDs())
+  {
+    deck1.addCardToBottom(CardMarket::makeCard(ID));
+  }
+
+  for (const std::string &ID : config_.getPlayer2DeckCardIDs())
+  {
+    deck2.addCardToBottom(CardMarket::makeCard(ID));
+  }
+  player1_ = std::make_unique<Player>(1, init_health, init_mana, std::move(deck1));
+  player2_ = std::make_unique<Player>(2, init_health, init_mana, std::move(deck2));
+
+  attacker_ = player1_.get();
+  defender_ = player2_.get();
 }
 
 void Game::printMessage(const std::string &key) const
@@ -43,113 +62,71 @@ void Game::togglePrintBoard()
 
 void Game::printBoard()
 {
-  // TODO print the board
-
   if (!print_board_)
   {
     return;
   }
-
-  // int defender = getDefender(); //dont think youll need round as that might be subject to change
-  // int attacker = getAttacker(); //with cards for exmaple or something
-  int defender = 0; // placeholder
-  int attacker = 1; // todo remove these
-
-  printDefenderBorder(defender);
-  printFieldZone(defender);
-  printBorderA();
-  printBattleZone(defender);
-  printBorderB();
-  printBattleZone(attacker);
-  printBorderA();
-  printFieldZone(attacker);
-  printAttackerBorder(attacker);
+  std::cout << "================================== DEFENDER: PLAYER " << defender_->getPlayerID()
+            << " ===================================" << std::endl;
+  printFieldZone(defender_);
+  printMessage("D_BORDER_A");
+  printBattleZone(defender_);
+  printMessage("D_BORDER_B");
+  printBattleZone(attacker_);
+  printMessage("D_BORDER_A");
+  printFieldZone(attacker_);
+  std::cout << "================================== ATTACKER: PLAYER " << attacker_->getPlayerID()
+            << " ===================================" << std::endl;
 }
 
-void Game::printDefenderBorder(int player_id)
-{
-  printf("================================== DEFENDER: PLAYER %d ===================================\n", player_id);
-}
-
-void Game::printAttackerBorder(int player_id)
-{
-  printf("================================== ATTACKER: PLAYER %d ===================================\n", player_id);
-}
-
-void Game::printFieldZone(int player_id)
+void Game::printFieldZone(Player *player)
 {
   for (int line = 0; line < 4; line++)
   {
-    printf("F   ");
+    std::cout << "F   ";
     for (int slot = 0; slot < 7; slot++)
     {
-      printCardInSlot(slot, player_id, line);
-      printf("   ");
+      if (player->getFieldCreature(slot))
+      {
+        player->getFieldCreature(slot)->printCreatureAtLine(line);
+      }
+      else
+      {
+        std::cout << "         ";
+      }
+      std::cout << "   ";
     }
-    printf("F\n");
+    std::cout << "F" << std::endl;
   }
 }
 
-void Game::printCardInSlot(int slot, int player_id, int line)
-{
-  /*
-  Card* card = board_.getFieldZoneCreature(player_id, slot);
-  if(card != NULL)
-  {
-    card->printCardAtLine(line);
-  }
-  else*/
-  {
-    printf("         ");
-  }
-}
-
-void Game::printBattleZone(int player_id)
+void Game::printBattleZone(Player *player)
 {
   for (int line = 0; line < 4; line++)
   {
-    printf("B   ");
+    std::cout << "B   ";
     for (int slot = 0; slot < 7; slot++)
     {
-      printBattleCardInSlot(slot, player_id, line);
-      printf("   ");
+      if (player->getBattleCreature(slot))
+      {
+        player->getBattleCreature(slot)->printCreatureAtLine(line);
+      }
+      else
+      {
+        std::cout << "         ";
+      }
+      std::cout << "   ";
     }
-    printf("B\n");
+    std::cout << "B" << std::endl;
   }
-}
-
-void Game::printBattleCardInSlot(int slot, int player_id, int line)
-{
-  /*
-  Card* card = board_.getBattleCreature(player_id, slot);
-  if(card != NULL)
-  {
-    card->printCardAtLine(line);
-  }
-  else*/
-  {
-    std::printf("         ");
-  }
-}
-
-void Game::printBorderA(void)
-{
-  printf("===[---------]=[---------]=[---------]=[---------]=[---------]=[---------]=[---------]===\n");
-}
-
-void Game::printBorderB()
-{
-  printf("~~~[~~~ 1 ~~~]~[~~~ 2 ~~~]~[~~~ 3 ~~~]~[~~~ 4 ~~~]~[~~~ 5 ~~~]~[~~~ 6 ~~~]~[~~~ 7 ~~~]~~~\n");
 }
 
 void Game::runGame()
 {
-  startGame();
-
-  while (!is_game_over_)
+  while (!game_ending_)
   {
     nextRound();
-    is_game_over_ = checkGameOver();
+    game_ending_ = checkGameOver();
   }
 
   printMessage("D_BORDER_GAME_END");
@@ -157,7 +134,9 @@ void Game::runGame()
   Player *winner = nullptr;
 
   if (attacker_->getHealth() <= 0 && defender_->getHealth() <= 0)
+  {
     printMessage("D_TIE");
+  }
 
   else if (attacker_->getHealth() <= 0)
   {
@@ -172,17 +151,28 @@ void Game::runGame()
   else if (current_round_ > config_.getMaxRounds())
   {
     printMessage("D_END_MAX_ROUNDS");
+
     if (attacker_->getHealth() > defender_->getHealth())
+    {
       winner = attacker_;
+    }
     else if (defender_->getHealth() > attacker_->getHealth())
+    {
       winner = defender_;
+    }
     else
+    {
       printMessage("D_TIE");
+    }
   }
   else if (attacker_->getDeck().isEmpty())
+  {
     winner = defender_;
+  }
   else if (defender_->getDeck().isEmpty())
+  {
     winner = attacker_;
+  }
 
   if (winner != nullptr)
   {
@@ -197,31 +187,6 @@ void Game::runGame()
   }
 
   printMessage("D_END_DRAW_CARD");
-}
-
-void Game::startGame()
-{
-  int init_health = config_.getInitialHealth();
-  int init_mana = config_.getInitialMana();
-  // int max_rounds = config_.getMaxRounds();
-  // int deck_size = config_.getDeckSize();
-
-  Deck deck1, deck2;
-
-  for (const std::string &ID : config_.getPlayer1DeckCardIDs())
-  {
-    deck1.addCardToBottom(CardMarket::makeCard(ID));
-  }
-
-  for (const std::string &ID : config_.getPlayer2DeckCardIDs())
-  {
-    deck2.addCardToBottom(CardMarket::makeCard(ID));
-  }
-  player1_ = std::make_unique<Player>(init_health, init_mana, std::move(deck1));
-  player2_ = std::make_unique<Player>(init_health, init_mana, std::move(deck2));
-
-  attacker_ = player1_.get();
-  defender_ = player2_.get();
 }
 
 bool Game::checkGameOver()
@@ -251,25 +216,58 @@ bool Game::checkGameOver()
 
 void Game::nextRound()
 {
-  switchRoles();
-  if (current_round_ % 2 == 1)
-  { // odd rounds
-    attacker_->refillMana();
-    defender_->refillMana();
+  current_round_++;
+
+  if (current_round_ % 2 != 0)
+  {
+    attacker_ = player1_.get();
+    defender_ = player2_.get();
+  }
+  else
+  {
+    attacker_ = player2_.get();
+    defender_ = player1_.get();
     attacker_->increaseMana(1);
     defender_->increaseMana(1);
   }
 
+  printMessage("D_BORDER_D");
+  std::cout << "                                         ROUND " << current_round_ << std::endl;
+  printMessage("D_BORDER_D");
+
+  player1_->refillMana();
+  player2_->refillMana();
+
   attacker_->drawCard();
   defender_->drawCard();
 
-  handleTurn(attacker_);
-  printBoard();
-  handleTurn(defender_);
-  printBoard();
+  if (print_board_)
+  {
+    printBoard();
+  }
 
-  startBattlePhase();
-  current_round_++;
+  if (!game_ending_)
+  {
+    handleTurn(attacker_);
+    if (print_board_ && !game_ending_)
+    {
+      printBoard();
+    }
+  }
+
+  if (!game_ending_)
+  {
+    handleTurn(defender_);
+    if (print_board_ && !game_ending_)
+    {
+      printBoard();
+    }
+  }
+
+  if (!game_ending_)
+  {
+    startBattlePhase();
+  }
 }
 
 void Game::switchRoles()
@@ -285,10 +283,14 @@ void Game::handleTurn(Player *currentPlayer)
   {
     std::cout << "\nP";
     if (currentPlayer == player1_.get())
+    {
       std::cout << "1";
+    }
     else
+    {
       std::cout << "2";
-    std::cout << ">";
+    }
+    std::cout << "> ";
     if (!std::getline(std::cin, input))
     {
       setGameEnding(true);
@@ -309,10 +311,11 @@ void Game::handleTurn(Player *currentPlayer)
 }
 void Game::startBattlePhase()
 {
+  std::cout << std::endl;
   printMessage("D_BORDER_BATTLE_PHASE");
   for (int slot = 0; slot < 7; ++slot)
   {
-    std::cout << "---------------------------------------- SLOT" << slot + 1
+    std::cout << "---------------------------------------- SLOT " << slot + 1 << " "
               << "-----------------------------------------\n";
 
     Creature *attackersCard = attacker_->getBattleCreature(slot);
@@ -391,6 +394,7 @@ void Game::startBattlePhase()
   }
 
   printMessage("D_BORDER_BATTLE_END");
+  std::cout << std::endl;
 
   removeTemporaryCreatures(attacker_);
   removeTemporaryCreatures(defender_);
@@ -548,20 +552,20 @@ const Player *Game::getDefender() const
   return defender_;
 }
 
-//non const for spells etc
-Player* Game::getPlayer1()
+// non const for spells etc
+Player *Game::getPlayer1()
 {
   return player1_.get();
 }
-Player* Game::getPlayer2()
+Player *Game::getPlayer2()
 {
   return player2_.get();
 }
-Player* Game::getAttacker()
+Player *Game::getAttacker()
 {
   return attacker_;
 }
-Player* Game::getDefender()
+Player *Game::getDefender()
 {
   return defender_;
 }

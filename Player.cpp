@@ -4,8 +4,9 @@
 #include <iostream>
 #include <vector>
 
-Player::Player(int init_health, int init_mana, Deck &&starting_deck)
-  : health_(init_health)
+Player::Player(int player_id, int init_health, int init_mana, Deck &&starting_deck)
+  : player_id_(player_id)
+  , health_(init_health)
   , current_mana_(init_mana)
   , mana_pool_size_(init_mana)
   , deck_(std::move(starting_deck))
@@ -272,4 +273,9 @@ std::vector<Creature *> &Player::getBattleZone()
 int Player::getManaPoolSize() const
 {
   return mana_pool_size_;
+}
+
+int Player::getPlayerID() const
+{
+  return player_id_;
 }
