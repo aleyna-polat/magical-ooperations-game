@@ -4,7 +4,6 @@
 #include "CommandParser.hpp"
 #include "Config.hpp"
 #include "Player.hpp"
-#include "Utils.hpp"
 #include <iostream>
 #include <memory>
 #include <string>
@@ -39,11 +38,37 @@ Game::Game(const Config &config)
 
   attacker_ = player1_.get();
   defender_ = player2_.get();
+  printMessage("D_BORDER_D");
+  printMessage("D_WELCOME");
+  printMessage("D_BORDER_D");
+
+  std::cout << std::endl;
 }
 
 void Game::printMessage(const std::string &key) const
 {
-  Utils::printFormattedMessage(config_.getMessage(key), key);
+  char type_abbreviation;
+  std::string printin_prefix = "";
+  if (key.empty())
+  {
+    // TODO exception
+  }
+  type_abbreviation = key[0];
+
+  if (type_abbreviation == 'E')
+  {
+    printin_prefix = "[ERROR] ";
+  }
+  else if (type_abbreviation == 'I')
+  {
+    printin_prefix = "[INFO] ";
+  }
+  else
+  {
+    // descriptions dont have a printing prefix
+  }
+
+  std::cout << printin_prefix << config_.getMessage(key) << std::endl;
 }
 
 void Game::setGameEnding(bool flag)

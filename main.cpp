@@ -1,11 +1,10 @@
 #include "Command.hpp"
-#include "CommandParser.hpp"
 #include "Config.hpp"
 #include "Game.hpp"
 #include "OOPException.hpp"
 #include "Player.hpp"
-#include "Utils.hpp"
 #include <iostream>
+#include <new>
 #include <string>
 
 int main(int argc, char *argv[])
@@ -16,30 +15,27 @@ int main(int argc, char *argv[])
     return 2;
   }
 
-  std::string gameConfigPath = argv[1];
-  std::string messageConfigPath = argv[2];
+  std::string game_config_path = argv[1];
+  std::string message_config_path = argv[2];
   Config app_config;
 
   try
   {
+    app_config.loadGameConfig(game_config_path);
+    app_config.loadMessageConfig(message_config_path);
 
-    app_config.loadGameConfig(gameConfigPath);
-    app_config.loadMessageConfig(messageConfigPath);
-
-    Utils::printFormattedMessage(app_config.getMessage("D_BORDER_D"), "D_BORDER_D");
-    Utils::printFormattedMessage(app_config.getMessage("D_WELCOME"), "D_WELCOME");
-    Utils::printFormattedMessage(app_config.getMessage("D_BORDER_D"), "D_BORDER_D");
-    std::cout << std::endl;
-    Config config;
-    config.loadGameConfig(argv[1]);
-    config.loadMessageConfig(argv[2]);
-    Game game(config);
+    Game game(app_config);
     game.runGame();
   }
   catch (const OOPException &e)
   {
     std::cout << e.what();
     return e.exit_code();
+  }
+  catch (const std::bad_alloc &e)
+  {
+    std::cout << "[ERROR] Not enough memory!\n";
+    return 1;
   }
   return 0;
 }
