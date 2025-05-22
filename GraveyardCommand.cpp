@@ -20,12 +20,12 @@ bool GraveyardCommand::execute(Game &game, Player &player)
     return false;
   }
 
-  game.printMessage("<D_BORDER_GRAVEYARD>");
+  game.printMessage("D_BORDER_GRAVEYARD");
 
   const auto &creatures_in_graveyard = player.getGraveyard().getCreaturesInGraveyard();
   if (creatures_in_graveyard.empty())
   {
-    game.printMessage("<D_BORDER_D>");
+    game.printMessage("D_BORDER_D");
     return false;
   }
 
@@ -38,6 +38,6 @@ bool GraveyardCommand::execute(Game &game, Player &player)
     std::cout << id << " | " << name << std::endl;
   }
 
-  game.printMessage("<D_BORDER_D>");
+  game.printMessage("D_BORDER_D");
   return false;
 }

@@ -1,6 +1,5 @@
 #include "Creature.hpp"
 #include "Card.hpp"
-#include <array>
 #include <iostream>
 #include <set>
 #include <string>

@@ -39,14 +39,6 @@ bool InfoCommand::execute(Game &game, Player &player)
     return false;
   }
 
-  //<D_BORDER_INFO>
-  //<CARD_NAME> [<CARD_ID>] (<MANA_COST> mana)\n
-  // Type: Creature\n
-  // Base Attack: <BASE_ATTACK>\n
-  // Base Health: <BASE_HEALTH>\n
-  // Base Traits: <CARD_TRAITS>\n
-  //<D_BORDER_D>
-
   game.printMessage("D_BORDER_INFO");
   std::string mana_cost_string;
   if (card_ptr->hasVariablemanaCost())
@@ -84,17 +76,11 @@ bool InfoCommand::execute(Game &game, Player &player)
     return false;
   }
 
-  //<D_BORDER_INFO>
-  //<CARD_NAME> [<CARD_ID>] (<MANA_COST> mana)\n
-  // Type: Spell\n
-  // Effect: <CARD_DESCRIPTION>
-  //<D_BORDER_D>
-
   Spell *spell = dynamic_cast<Spell *>(card_ptr.get());
   std::cout << "Type: Spell" << std::endl;
 
   std::string effect_description = game.getConfig().getMessage("D_" + spell->getCardID());
-  std::cout << "Effect: " << effect_description;
+  std::cout << "Effect: " << effect_description << std::endl;
   game.printMessage("D_BORDER_D");
 
   return false;
