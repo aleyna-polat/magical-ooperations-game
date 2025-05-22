@@ -9,9 +9,7 @@
 class CardMarket
 {
 public:
-  static std::unique_ptr<Card> makeCard(const std::string& cardId); //anything else ? todo??
+  static std::unique_ptr<Card> makeCard(const std::string &cardId); // anything else ? todo??
 };
 
-
 #endif
-

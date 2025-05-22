@@ -32,16 +32,7 @@ bool Player::drawCard()
 }
 void Player::playCreature(Card *card, int slot)
 {
-  if (card == nullptr || slot < 0 || slot >= ZONE_SIZE_ || card->getManaCost() > current_mana_)
-    return;
-
   Creature *creature = dynamic_cast<Creature *>(card);
-  if (creature == nullptr)
-    return;
-
-  if (field_zone_[slot] != nullptr)
-    return;
-
   hand_.removeCard(card);
   field_zone_[slot] = creature;
   reduceMana(card->getManaCost());

@@ -80,7 +80,7 @@ bool InfoCommand::execute(Game &game, Player &player)
   std::cout << "Type: Spell" << std::endl;
 
   std::string effect_description = game.getConfig().getMessage("D_" + spell->getCardID());
-  std::cout << "Effect: " << effect_description;
+  std::cout << "Effect: " << effect_description << std::endl;
   game.printMessage("D_BORDER_D");
 
   return false;

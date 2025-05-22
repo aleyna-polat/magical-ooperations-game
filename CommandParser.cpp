@@ -1,6 +1,7 @@
 #include "CommandParser.hpp"
 #include "BoardCommand.hpp"
 #include "Command.hpp"
+#include "CreatureCommand.hpp"
 #include "DoneCommand.hpp"
 #include "GraveyardCommand.hpp"
 #include "HandCommand.hpp"
@@ -82,8 +83,7 @@ Command_ptr CommandParser::parse(const std::string &raw_userinput)
   }
   else if (command_type == "creature")
   {
-
-    std::cout << "creature" << std::endl;
+    chosen_command = std::make_unique<CreatureCommand>(params);
   }
   else if (command_type == "spell")
   {

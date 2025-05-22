@@ -217,7 +217,6 @@ std::unique_ptr<Card> CardMarket::makeCard(const std::string &cardId)
   // ############# TODO some THROW ERR BUT NOT SURE IF POSSIBLE SINCE MAGIC NUMBER
   else
   {
-    printf("TODO CARD NOT FOUND \n");
-    exit(1);
+    return nullptr;
   }
 }
