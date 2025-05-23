@@ -39,7 +39,7 @@ bool Card::hasVariablemanaCost() const
 void Card::printCardAtLine(int line) const
 {
   std::array<std::string, 4> array;
-  std::string current_str = "_____M";
+  std::string current_str = " ____M";
   if (hasVariablemanaCost())
   {
     current_str += "XX"; // for variable mnana no number prints
@@ -64,7 +64,7 @@ void Card::printCardAtLine(int line) const
   array[2] = "| " + line_three + " |";
 
   std::string bottom_line = getStatString();
-  array[3] = "| " + bottom_line + " |";
+  array[3] = bottom_line;
 
   if (line >= 0 && line < 4)
   {
