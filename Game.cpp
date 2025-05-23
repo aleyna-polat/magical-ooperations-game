@@ -76,6 +76,11 @@ void Game::setGameEnding(bool flag)
   game_ending_ = flag;
 }
 
+void Game::setGameQuit()
+{
+  quit_req_by_user_ = true;
+}
+
 void Game::togglePrintBoard()
 {
   print_board_ = !print_board_;
@@ -151,6 +156,10 @@ void Game::runGame()
   while (!game_ending_)
   {
     nextRound();
+    if (quit_req_by_user_)
+    {
+      return;
+    }
     game_ending_ = checkGameOver();
   }
 

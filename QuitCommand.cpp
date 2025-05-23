@@ -19,5 +19,6 @@ bool QuitCommand::execute(Game &game, Player &player)
     return false;
   }
   game.setGameEnding(true);
+  game.setGameQuit();
   return true;
 }

@@ -11,6 +11,7 @@ public:
 
   void printMessage(const std::string &key) const;
   void setGameEnding(bool flag);
+  void setGameQuit();
 
   //------------------------------------------------------------------------------------------------------------------
   // This function toggles the print_board_ setting. If it was off, it turns it on and prints the board. If it was on,
@@ -85,6 +86,7 @@ private:
   const Config &config_;
   bool game_ending_;
   bool print_board_;
+  bool quit_req_by_user_ = false;
 };
 
 #endif // !GAME_HPP
