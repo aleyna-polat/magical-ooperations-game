@@ -13,6 +13,7 @@ private:
   int current_health_;
   const std::set<std::string> base_traits_;
   std::set<std::string> current_traits_;
+  int round_played_ = -1;
 
 public:
   Creature(const std::string &card_ID, const std::string &card_name, int mana_cost, int base_attack, int base_health,
@@ -43,6 +44,9 @@ public:
 
   void resetToBase();
   void printCreatureAtLine(int line) const;
+
+  void setRoundPlayed(int round);
+  int getRoundPlayed() const;
 };
 
 #endif // !CREATURE_HPP

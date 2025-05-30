@@ -59,7 +59,7 @@ public:
   // @param card - pointer to the creature card
   // @param slot - index of field zone that the creature card will be placed
   //
-  void playCreature(Card *card, int slot);
+  void playCreature(Card *card, int slot, const Game &game);
 
   //------------------------------------------------------------------------------------------------------------------
   // This function plays a spell card and destroys it after
@@ -134,7 +134,7 @@ public:
   // @param fieldZone - index of creature to be moved from in field zone
   // @param battleSlot - index of slot that creature will be moved in battle zone
   //
-  void moveCreatureToBattle(int field_slot, int battle_slot);
+  void moveCreatureToBattle(int field_slot, int battle_slot, Game &game);
 
   //------------------------------------------------------------------------------------------------------------------
   // This function moves creature from battle zone back to field zone
