@@ -24,9 +24,13 @@ Game::Game(const Config &config)
 
   Deck deck1, deck2;
 
-  for (const std::string &ID : config_.getPlayer1DeckCardIDs())
+  for (const std::string &id : config.getPlayer1DeckCardIDs())
   {
-    deck1.addCardToBottom(CardMarket::makeCard(ID));
+    auto card = CardMarket::makeCard(id);
+    if (card)
+    {
+      deck1.addCardToBottom(std::move(card));
+    }
   }
 
   for (const std::string &ID : config_.getPlayer2DeckCardIDs())
@@ -153,6 +157,15 @@ void Game::printBattleZone(Player *player)
 
 void Game::runGame()
 {
+  attacker_ = player1_.get();
+  defender_ = player2_.get();
+
+  for (int i = 0; i < 6; i++)
+  {
+    attacker_->drawCard();
+    defender_->drawCard();
+  }
+
   while (!game_ending_)
   {
     nextRound();
@@ -251,34 +264,35 @@ bool Game::checkGameOver()
 void Game::nextRound()
 {
   current_round_++;
+  checkGameOver();
 
   if (current_round_ % 2 != 0)
   {
     attacker_ = player1_.get();
     defender_ = player2_.get();
+    attacker_->increaseMana(1);
+    defender_->increaseMana(1);
+    player1_->refillMana();
+    player2_->refillMana();
   }
   else
   {
     attacker_ = player2_.get();
     defender_ = player1_.get();
-    attacker_->increaseMana(1);
-    defender_->increaseMana(1);
   }
 
   printMessage("D_BORDER_D");
   std::cout << "                                         ROUND " << current_round_ << std::endl;
   printMessage("D_BORDER_D");
 
-  player1_->refillMana();
-  player2_->refillMana();
-
-  attacker_->drawCard();
-  defender_->drawCard();
-
   if (print_board_)
   {
     printBoard();
   }
+
+  attacker_->drawCard();
+  defender_->drawCard();
+  checkGameOver();
 
   if (!game_ending_)
   {
@@ -536,7 +550,7 @@ void Game::reviveUndying(Player *player)
   }
 }
 
-int Game::getCurrentRound()
+int Game::getCurrentRound() const
 {
   return current_round_;
 }
@@ -550,8 +564,8 @@ R   Regenerate    End of Turn
 P   Poisoned      End of Turn
 DONE U   Undying       End of Battle Phase
 DONE T   Temporary     End of Battle Phase
-C   Challenger    Moved into Battle Zone
-H   Haste         Moved into Battle Zone
+DONE C   Challenger    Moved into Battle Zone
+DONE H   Haste         Moved into Battle Zone
 */
 
 bool Game::getPrintBoardActive() const

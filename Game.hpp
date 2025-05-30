@@ -48,7 +48,7 @@ public:
   // @return true if game is over
   bool checkGameOver();
 
-  int getCurrentRound();
+  int getCurrentRound() const;
 
   void printDefenderBorder(int player_id);
   void printAttackerBorder(int player_id);
