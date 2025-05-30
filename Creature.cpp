@@ -197,3 +197,13 @@ void Creature::printCreatureAtLine(int line) const
   }
   */
 }
+
+void Creature::setRoundPlayed(int round)
+{
+  round_played_ = round;
+}
+
+int Creature::getRoundPlayed() const
+{
+  return round_played_;
+}

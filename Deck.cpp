@@ -23,7 +23,10 @@ std::unique_ptr<Card> Deck::draw()
 
 void Deck::addCardToBottom(std::unique_ptr<Card> card)
 {
-  cards_.push_back(std::move(card));
+  if (card)
+  {
+    cards_.push_back(std::move(card));
+  }
 }
 
 bool Deck::isEmpty() const

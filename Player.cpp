@@ -28,11 +28,14 @@ bool Player::drawCard()
     hand_.addCard(std::move(card));
     return true;
   }
-  return false; // shouldnt happen
+  return false;
 }
-void Player::playCreature(Card *card, int slot)
+
+
+void Player::playCreature(Card *card, int slot, const Game &game)
 {
   Creature *creature = dynamic_cast<Creature *>(card);
+  creature->setRoundPlayed(game.getCurrentRound());
   hand_.removeCard(card);
   field_zone_[slot] = creature;
   reduceMana(card->getManaCost());
@@ -103,15 +106,57 @@ void Player::placeCreatureToField(Creature *creature, int field_slot)
   field_zone_[field_slot] = creature;
 }
 
-void Player::moveCreatureToBattle(int field_slot, int battle_slot)
+void Player::moveCreatureToBattle(int field_slot, int battle_slot, Game &game)
 {
   if (field_slot < 0 || battle_slot < 0 || field_slot >= ZONE_SIZE_ || battle_slot >= ZONE_SIZE_)
     return;
   if (field_zone_[field_slot] == nullptr || battle_zone_[battle_slot] != nullptr)
     return;
 
+  Creature *creature = field_zone_[field_slot];
+
+  if (!creature)
+    return;
+
+  if (creature->getRoundPlayed() == game.getRoundNumber() && !creature->hasTrait("C"))
+  {
+    if (creature->hasTrait("H"))
+    {
+      game.printMessage("I_HASTE");
+    }
+    else
+    {
+      game.printMessage("E_CREATURE_CANNOT_BATTLE");
+      return;
+    }
+  }
+
   battle_zone_[battle_slot] = field_zone_[field_slot];
   field_zone_[field_slot] = nullptr;
+
+  if (creature->hasTrait("C"))
+  {
+    Player *opponent = nullptr;
+    if (this == game.getPlayer1())
+    {
+      opponent = game.getPlayer2();
+    }
+    else
+    {
+      opponent = game.getPlayer1();
+    }
+
+    Creature *opponentField = opponent->getFieldCreature(battle_slot);
+    Creature *opponentBattle = opponent->getBattleCreature(battle_slot);
+
+    if (opponentField != nullptr && opponentBattle == nullptr)
+    {
+
+      opponent->moveCreatureToBattle(battle_slot, battle_slot, game);
+
+      game.printMessage("I_CHALLENGER");
+    }
+  }
 }
 
 void Player::returnCreaturesToField()
