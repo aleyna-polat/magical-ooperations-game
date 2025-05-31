@@ -39,8 +39,8 @@ bool Card::hasVariablemanaCost() const
 void Card::printCardAtLine(int line) const
 {
   std::array<std::string, 4> array;
-  std::string current_str = " ____M";
-  if (hasVariablemanaCost())
+  std::string current_str = " _____M";
+  if (mana_cost_ == -1)
   {
     current_str += "XX"; // for variable mnana no number prints
   }
@@ -66,9 +66,17 @@ void Card::printCardAtLine(int line) const
   std::string bottom_line = getStatString();
   array[3] = bottom_line;
 
+  if (!isCreature() && line == 3)
+  {
+    std::cout << " ";
+  }
   if (line >= 0 && line < 4)
   {
     std::cout << array[line];
+  }
+  if (!isCreature() && line == 3)
+  {
+    std::cout << " ";
   }
 }
 
