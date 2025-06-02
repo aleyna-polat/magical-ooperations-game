@@ -176,6 +176,7 @@ void Game::runGame()
     game_ending_ = checkGameOver();
   }
 
+  printf("\n");
   printMessage("D_BORDER_GAME_END");
 
   Player *winner = nullptr;
@@ -223,17 +224,20 @@ void Game::runGame()
 
   if (winner != nullptr)
   {
+    printMessage("D_END_DRAW_CARD");
+
     if (winner == player1_.get())
     {
-      std::cout << "Player 1 wins!\n";
+      std::cout << "Player 1 has won! Congratulations!\n";
     }
     else
     {
-      std::cout << "Player 2 wins!\n";
+      std::cout << "Player 2 has won! Congratulations!\n";
     }
+    printMessage("D_BORDER_D");
   }
 
-  printMessage("D_END_DRAW_CARD");
+  
 }
 
 bool Game::checkGameOver()
