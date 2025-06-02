@@ -33,6 +33,7 @@ private:
   std::vector<Creature *> field_zone_;
   std::vector<Creature *> battle_zone_;
   static const int ZONE_SIZE_ = 7;
+  std::vector<std::unique_ptr<Card>> onboard_cards_;
 
 public:
   // Constructor with initialization list

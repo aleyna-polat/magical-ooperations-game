@@ -12,17 +12,19 @@ void Hand::addCard(std::unique_ptr<Card> card)
   cards_.push_back(std::move(card));
 }
 
-bool Hand::removeCard(Card *card)
+std::unique_ptr<Card> Hand::removeCard(Card *card)
 {
   for (auto i = cards_.begin(); i != cards_.end(); i++)
   {
     if (i->get() == card)
     {
+      //i->release(); //temp rem later check for err
+      std::unique_ptr<Card> owned = std::move(*i);
       cards_.erase(i);
-      return true;
+      return owned; 
     }
   }
-  return false;
+  return NULL;
 }
 
 Card *Hand::getCard(const std::string &cardID) const

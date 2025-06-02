@@ -37,7 +37,7 @@ public:
   // @param card - pointer to the card to remove
   // @return true if the card is found and removed, false otherwise
   //
-  bool removeCard(Card *card);
+  std::unique_ptr<Card> removeCard(Card *card);
 
   //------------------------------------------------------------------------------------------------------------------
   // This function searches for a card in the hand by its ID

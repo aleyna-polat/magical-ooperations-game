@@ -34,11 +34,20 @@ bool Player::drawCard()
 
 void Player::playCreature(Card *card, int slot, const Game &game)
 {
+  std::unique_ptr<Card> owned = hand_.removeCard(card);
+  Creature* creature = static_cast<Creature*>(owned.get());
+
+  creature->setRoundPlayed(game.getCurrentRound());
+  
+  field_zone_[slot] = creature;
+  onboard_cards_.push_back(std::move(owned));
+  reduceMana(creature->getManaCost());
+  /*
   Creature *creature = dynamic_cast<Creature *>(card);
   creature->setRoundPlayed(game.getCurrentRound());
   hand_.removeCard(card);
   field_zone_[slot] = creature;
-  reduceMana(card->getManaCost());
+  reduceMana(card->getManaCost());*/
 }
 
 void Player::playSpell(Card *card)
