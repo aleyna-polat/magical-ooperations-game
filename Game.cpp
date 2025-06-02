@@ -268,12 +268,18 @@ void Game::nextRound()
 
   if (current_round_ % 2 != 0)
   {
+    //attacker_ = player1_.get();
+    //defender_ = player2_.get();
+    player1_->increaseManaPool(1);
+    player2_->increaseManaPool(1);
+    //player1_->refillMana(); allready done by increasemanapool
+    //player2_->refillMana();
+  }
+
+  if(current_round_ % 4 == 1 || current_round_ % 4 == 0)
+  {
     attacker_ = player1_.get();
     defender_ = player2_.get();
-    attacker_->increaseManaPool(1);
-    defender_->increaseManaPool(1);
-    player1_->refillMana();
-    player2_->refillMana();
   }
   else
   {
