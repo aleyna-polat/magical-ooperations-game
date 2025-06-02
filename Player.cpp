@@ -92,6 +92,12 @@ void Player::increaseMana(int amount)
   current_mana_ += amount;
 }
 
+void Player::increaseManaPool(int amount) //note left incmana because we will probably need it down the line
+{
+  mana_pool_size_ += amount;
+  current_mana_ = mana_pool_size_;
+}
+
 bool Player::canRedraw() const
 {
   return !redraw_disabled_;

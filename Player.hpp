@@ -103,6 +103,13 @@ public:
   void increaseMana(int amount);
 
   //------------------------------------------------------------------------------------------------------------------
+  // This function increases current mana pool by a specified amount and reffills pool as per desc
+  //
+  // @param - amount of manapool to be increased
+  //
+  void increaseManaPool(int amount);
+
+  //------------------------------------------------------------------------------------------------------------------
   // This function checks the player can redraw their hand or not
   //
   // @return true if player can redraw

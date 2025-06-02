@@ -270,8 +270,8 @@ void Game::nextRound()
   {
     attacker_ = player1_.get();
     defender_ = player2_.get();
-    attacker_->increaseMana(1);
-    defender_->increaseMana(1);
+    attacker_->increaseManaPool(1);
+    defender_->increaseManaPool(1);
     player1_->refillMana();
     player2_->refillMana();
   }
