@@ -242,6 +242,10 @@ void Game::runGame()
 
 bool Game::checkGameOver()
 {
+  if(game_ending_ == true) //this isnt a nice solution but game ending is used weirdly
+  {
+    return true;
+  }
   if (attacker_->getHealth() <= 0 && defender_->getHealth() <= 0)
   {
     setGameEnding(true);
@@ -257,11 +261,11 @@ bool Game::checkGameOver()
     setGameEnding(true);
     return true;
   }
-  if (attacker_->getDeck().isEmpty() || defender_->getDeck().isEmpty())
-  {
-    setGameEnding(true);
-    return true;
-  }
+  //if (attacker_->getDeck().isEmpty() || defender_->getDeck().isEmpty())
+  //{
+  //  setGameEnding(true);
+  //  return true;
+  //}
   return false;
 }
 
@@ -300,8 +304,18 @@ void Game::nextRound()
     printBoard();
   }
 
-  attacker_->drawCard();
-  defender_->drawCard();
+
+  if(!attacker_->drawCard())
+  {
+    setGameEnding(true);
+    return;
+  }
+  if(!defender_->drawCard())
+  {
+    setGameEnding(true);
+    return;
+  }
+
   checkGameOver();
 
   if (!game_ending_)
