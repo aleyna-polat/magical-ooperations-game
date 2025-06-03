@@ -11,6 +11,7 @@
 #include "RedrawCommand.hpp"
 #include "StatusCommand.hpp"
 #include "BattleCommand.hpp"
+#include "SpellCommand.hpp"
 #include <algorithm>
 #include <iostream>
 #include <memory>
@@ -87,8 +88,7 @@ Command_ptr CommandParser::parse(const std::string &raw_userinput)
   }
   else if (command_type == "spell")
   {
-
-    std::cout << "spell" << std::endl;
+    chosen_command = std::make_unique<SpellCommand>(params);
   }
 
   return chosen_command;
