@@ -17,6 +17,8 @@ public:
   int getDeckSize() const;
   int getInitialMana() const;
 
+  const std::string &getGameConfigFilePath() const;
+
   const std::vector<std::string> &getPlayer1DeckCardIDs() const;
   const std::vector<std::string> &getPlayer2DeckCardIDs() const;
 
