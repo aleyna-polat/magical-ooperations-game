@@ -10,6 +10,7 @@
 #include "QuitCommand.hpp"
 #include "RedrawCommand.hpp"
 #include "StatusCommand.hpp"
+#include "BattleCommand.hpp"
 #include <algorithm>
 #include <iostream>
 #include <memory>
@@ -78,8 +79,7 @@ Command_ptr CommandParser::parse(const std::string &raw_userinput)
   }
   else if (command_type == "battle")
   {
-
-    std::cout << "battle" << std::endl;
+    chosen_command = std::make_unique<BattleCommand>(params);
   }
   else if (command_type == "creature")
   {
