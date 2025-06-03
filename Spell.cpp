@@ -23,3 +23,8 @@ std::string Spell::getStatString() const
 {
   return "_______";
 }
+
+SpellType Spell::getType() const
+{
+  return type_;
+}

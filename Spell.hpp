@@ -29,7 +29,7 @@ public:
   bool isCreature() const override;
   std::string getTraitString() const override;
   std::string getStatString() const override;
-  std::string getTypeString() const;
+  SpellType getType() const;
 
   //add this back in when all spells are there
   //virtual void cast(Game& game, Player &player_casting_spell, Creature *target_creature) = 0;
