@@ -6,7 +6,11 @@
 #include <string>
 #include <vector>
 
-Config::Config() : init_max_health_(0), max_rounds_(0), deck_size_(0), init_mana_(0)
+Config::Config()
+  : init_max_health_(0)
+  , max_rounds_(0)
+  , deck_size_(0)
+  , init_mana_(0)
 {
   // i think the rest is default initialized empty
 }
@@ -27,6 +31,12 @@ int Config::getInitialMana() const
 {
   return init_mana_;
 }
+
+const std::string &Config::getGameConfigFilePath() const
+{
+  return game_config_file_path_;
+}
+
 const std::vector<std::string> &Config::getPlayer1DeckCardIDs() const
 {
   return player_1_deck_cards_IDs_;

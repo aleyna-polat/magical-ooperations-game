@@ -4,6 +4,7 @@
 #include "CommandParser.hpp"
 #include "Config.hpp"
 #include "Player.hpp"
+#include <fstream>
 #include <iostream>
 #include <memory>
 #include <string>
@@ -183,7 +184,7 @@ void Game::runGame()
 
   if (attacker_->getHealth() <= 0 && defender_->getHealth() <= 0)
   {
-    printMessage("D_TIE");
+    winner = nullptr;
   }
 
   else if (attacker_->getHealth() <= 0)
@@ -210,7 +211,7 @@ void Game::runGame()
     }
     else
     {
-      printMessage("D_TIE");
+      winner = nullptr;
     }
   }
   else if (attacker_->getDeck().isEmpty())
@@ -222,27 +223,45 @@ void Game::runGame()
     winner = attacker_;
   }
 
-  if (winner != nullptr)
+  std::string result_line;
+  if (winner = nullptr)
+  {
+    printMessage("D_TIE");
+    result_line = "It's a tie...\n";
+  }
+  else
   {
     printMessage("D_END_DRAW_CARD");
 
     if (winner == player1_.get())
     {
-      std::cout << "Player 1 has won! Congratulations!\n";
+      result_line = "Player 1 has won! Congratulations!\n";
+      std::cout << result_line;
     }
     else
     {
-      std::cout << "Player 2 has won! Congratulations!\n";
+      result_line = "Player 2 has won! Congratulations!\n";
+      std::cout << result_line;
     }
     printMessage("D_BORDER_D");
   }
 
-  
+  std::fstream file(config_.getGameConfigFilePath(), std::ios::in | std::ios::out | std::ios::app);
+
+  if (!file.is_open())
+  {
+    printMessage("I_FILE_WRITE_FAILED");
+  }
+  else
+  {
+    file << "\n" << result_line;
+    file.close();
+  }
 }
 
 bool Game::checkGameOver()
 {
-  if(game_ending_ == true) //this isnt a nice solution but game ending is used weirdly
+  if (game_ending_ == true) // this isnt a nice solution but game ending is used weirdly
   {
     return true;
   }
@@ -261,11 +280,11 @@ bool Game::checkGameOver()
     setGameEnding(true);
     return true;
   }
-  //if (attacker_->getDeck().isEmpty() || defender_->getDeck().isEmpty())
+  // if (attacker_->getDeck().isEmpty() || defender_->getDeck().isEmpty())
   //{
-  //  setGameEnding(true);
-  //  return true;
-  //}
+  //   setGameEnding(true);
+  //   return true;
+  // }
   return false;
 }
 
@@ -276,15 +295,15 @@ void Game::nextRound()
 
   if (current_round_ % 2 != 0)
   {
-    //attacker_ = player1_.get();
-    //defender_ = player2_.get();
+    // attacker_ = player1_.get();
+    // defender_ = player2_.get();
     player1_->increaseManaPool(1);
     player2_->increaseManaPool(1);
-    //player1_->refillMana(); allready done by increasemanapool
-    //player2_->refillMana();
+    // player1_->refillMana(); allready done by increasemanapool
+    // player2_->refillMana();
   }
 
-  if(current_round_ % 4 == 1 || current_round_ % 4 == 0)
+  if (current_round_ % 4 == 1 || current_round_ % 4 == 0)
   {
     attacker_ = player1_.get();
     defender_ = player2_.get();
@@ -304,13 +323,12 @@ void Game::nextRound()
     printBoard();
   }
 
-
-  if(!attacker_->drawCard())
+  if (!attacker_->drawCard())
   {
     setGameEnding(true);
     return;
   }
-  if(!defender_->drawCard())
+  if (!defender_->drawCard())
   {
     setGameEnding(true);
     return;
