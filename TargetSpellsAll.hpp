@@ -51,8 +51,12 @@ class ShockSpell : public TargetSpell
 
     ~ShockSpell() override = default;
 
-    void cast(Game &, Player &, Creature *target) override
+    void cast(Game &game, Player &, Creature *target) override
     {
+      game.printMessage("I_SHOCK");
+      //      printf("\nwe are after print\n");
+      target->takeDamage(1);
+      //      printf("\nwe are after take damage\n");
     }
 };
 
