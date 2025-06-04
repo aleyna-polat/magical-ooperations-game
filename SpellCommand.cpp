@@ -100,6 +100,76 @@ bool SpellCommand::execute(Game &game, Player &player)
 
       //todo E_TARGET_EMPTY check 
       //diff between own field/oponent etc this probably takes a few loc
+      Player* target_site_player = &player;
+      Creature* target_creature;
+      bool hit_enemy_side = false;
+      char field_to_hit = 'a';
+      int slot = 0;
+
+      if(target_or_graveyard_str[0] == 'O')
+      {
+        hit_enemy_side = true;
+        field_to_hit = target_or_graveyard_str[1];
+        char slot_c = target_or_graveyard_str[2];
+        std::string slot_s(1, slot_c);
+        slot = std::stoi(slot_s);
+        slot -= 1;
+      }
+      else
+      {
+        hit_enemy_side = false;
+        field_to_hit = target_or_graveyard_str[0];
+        char slot_c = target_or_graveyard_str[1];
+        std::string slot_s(1, slot_c);
+        slot = std::stoi(slot_s);
+        slot -= 1;
+      }
+
+      if(hit_enemy_side)
+      {
+        if(&player == game.getPlayer1())
+        {
+          target_site_player = game.getPlayer2();
+        }
+        else
+        {
+          target_site_player = game.getPlayer1();
+        }
+      }
+
+      if(field_to_hit == 'B')
+      {
+        target_creature = target_site_player->getBattleCreature(slot);
+      }
+      if(field_to_hit == 'F')
+      {
+        target_creature = target_site_player->getFieldCreature(slot);
+      }
+      if(target_creature == NULL)
+      {
+        game.printMessage("E_TARGET_EMPTY");
+        return false;
+      }
+
+      int mana = player.getMana();
+
+      if(mana < card_ptr->getManaCost())
+      {
+        game.printMessage("E_NOT_ENOUGH_MANA");
+        return false;
+      }
+
+      TargetSpell* t_spell = static_cast<TargetSpell*>(spell);
+      //printf("\nwe are bfore cast\n");
+      t_spell->cast(game, player, target_creature);
+      //printf("\nwe are past cast\n");
+
+      player.getHandNonConst().removeCard(card_ptr);
+      //printf("\nwe are rem card\n");
+      player.reduceMana(card_ptr->getManaCost());
+      //      printf("\nwe are past red mana\n");
+
+
     }
 
     if(type == SpellType::GRAVEYARD)
@@ -120,14 +190,6 @@ bool SpellCommand::execute(Game &game, Player &player)
       game.printMessage("E_INVALID_PARAM_COUNT_SPELL");
       return false;
     }
-  }
-
-  int mana = player.getMana();
-
-  if(mana < card_ptr->getManaCost())
-  {
-    game.printMessage("E_NOT_ENOUGH_MANA");
-    return false;
   }
 
   return false;

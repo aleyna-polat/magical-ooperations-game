@@ -307,6 +307,10 @@ const Hand &Player::getHand() const
 {
   return hand_;
 }
+Hand &Player::getHandNonConst()
+{
+  return hand_;
+}
 const Graveyard &Player::getGraveyard() const
 {
   return graveyard_;

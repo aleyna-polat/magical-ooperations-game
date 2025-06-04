@@ -167,6 +167,8 @@ public:
 
   const Deck &getDeck() const;
   const Hand &getHand() const;
+  Hand &getHandNonConst(); //todo this is a quick but ugly fix
+
   const Graveyard &getGraveyard() const;
   int getPlayerID() const;
 
