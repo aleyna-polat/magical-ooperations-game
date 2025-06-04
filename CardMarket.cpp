@@ -2,6 +2,7 @@
 #include "CardMarket.hpp"
 #include "Creature.hpp"
 #include "Spell.hpp"
+#include "TargetSpellsAll.hpp"
 
 // TODO
 // i know this isnt an unordered map or something nicer
@@ -163,47 +164,47 @@ std::unique_ptr<Card> CardMarket::makeCard(const std::string &cardId)
   }
   else if (cardId == "CLONE")
   {
-    return std::make_unique<Spell>("CLONE", "Clone", -1, SpellType::TARGET, true);
+    return std::make_unique<CloneSpell>();
   }
   else if (cardId == "CURSE")
   {
-    return std::make_unique<Spell>("CURSE", "Death Curse", -1, SpellType::TARGET, true);
+    return std::make_unique<CurseSpell>();
   }
   else if (cardId == "SHOCK")
   {
-    return std::make_unique<Spell>("SHOCK", "Shock", 1, SpellType::TARGET);
+    return std::make_unique<ShockSpell>(/*"SHOCK", "Shock", 1, SpellType::TARGET*/);
   }
   else if (cardId == "MOBLZ")
   {
-    return std::make_unique<Spell>("MOBLZ", "Mobilize", 2, SpellType::TARGET);
+    return std::make_unique<MobilizeSpell>();
   }
   else if (cardId == "RRUSH")
   {
-    return std::make_unique<Spell>("RRUSH", "Rapid Rush", 2, SpellType::TARGET);
+    return std::make_unique<RapidRushSpell>();
   }
   else if (cardId == "SHILD")
   {
-    return std::make_unique<Spell>("SHILD", "Shield", 2, SpellType::TARGET);
+    return std::make_unique<ShieldSpell>();
   }
   else if (cardId == "AMPUT")
   {
-    return std::make_unique<Spell>("AMPUT", "Amputate", 3, SpellType::TARGET);
+    return std::make_unique<AmputateSpell>();
   }
   else if (cardId == "FINAL")
   {
-    return std::make_unique<Spell>("FINAL", "Final Act", 3, SpellType::TARGET);
+    return std::make_unique<FinalActSpell>();
   }
   else if (cardId == "LYLTY")
   {
-    return std::make_unique<Spell>("LYLTY", "Loyalty", 3, SpellType::TARGET);
+    return std::make_unique<LoyaltySpell>();
   }
   else if (cardId == "ZMBFY")
   {
-    return std::make_unique<Spell>("ZMBFY", "Zombify", 4, SpellType::TARGET);
+    return std::make_unique<ZombifySpell>();
   }
   else if (cardId == "BLOOD")
   {
-    return std::make_unique<Spell>("BLOOD", "Bloodlust", 5, SpellType::TARGET);
+    return std::make_unique<BloodlustSpell>();
   }
   else if (cardId == "MEMRY")
   {
