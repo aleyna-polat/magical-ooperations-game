@@ -176,6 +176,9 @@ public:
   std::vector<Creature *> &getBattleZone();
 
   int getManaPoolSize() const;
+
+  std::vector<std::unique_ptr<Card>>& getCardsOnBoard();
+
 };
 
 #endif

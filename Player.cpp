@@ -334,3 +334,8 @@ int Player::getPlayerID() const
 {
   return player_id_;
 }
+
+std::vector<std::unique_ptr<Card>>& Player::getCardsOnBoard()
+{
+  return onboard_cards_;
+}
