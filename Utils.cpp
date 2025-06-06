@@ -13,7 +13,7 @@ std::string getFullTraitName(std::string letter)
   case 'F':
     return "First Strike";
   case 'L':
-    return "Life Steal";
+    return "Lifesteal";
   case 'V':
     return "Venomous";
   case 'R':

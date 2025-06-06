@@ -228,7 +228,7 @@ void Player::handleEndOfTurnTraits(Game &game)
   {
     // handle Regenerate
     bool current_round_odd = (game.getRoundNumber() % 2) != 0;
-    if (current_round_odd && current_creature->hasTrait("Regenerate") &&
+    if (current_round_odd && current_creature->hasTrait("R") &&
         current_creature->getCurrentHealth() < current_creature->getBaseHealth())
     {
       current_creature->setHealthToBase();
@@ -236,7 +236,7 @@ void Player::handleEndOfTurnTraits(Game &game)
     }
 
     // handle Poisoned
-    if (current_creature->hasTrait("Poisoned"))
+    if (current_creature->hasTrait("P"))
     {
       current_creature->takeDamage(1);
       game.printMessage("I_POISONED");
