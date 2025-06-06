@@ -60,7 +60,7 @@ bool InfoCommand::execute(Game &game, Player &player)
 
     if (creature->getBaseTraits().empty())
     {
-      std::cout << "-" << std::endl;
+      std::cout << "Base Traits: -" << std::endl;
       game.printMessage("D_BORDER_D");
       return false;
     }
@@ -70,6 +70,7 @@ bool InfoCommand::execute(Game &game, Player &player)
     {
       std::cout << Utils::getFullTraitName(current_trait)
                 << (count == creature->getBaseTraits().size() - 1 ? "" : ", ");
+      ++count;
     }
     std::cout << std::endl;
     game.printMessage("D_BORDER_D");
