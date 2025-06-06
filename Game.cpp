@@ -184,9 +184,9 @@ void Game::runGame()
 
   if (attacker_->getHealth() <= 0 && defender_->getHealth() <= 0)
   {
+    printMessage("D_END_PLAYER_DEFEATED");
     winner = nullptr;
   }
-
   else if (attacker_->getHealth() <= 0)
   {
     printMessage("D_END_PLAYER_DEFEATED");
@@ -196,6 +196,18 @@ void Game::runGame()
   {
     printMessage("D_END_PLAYER_DEFEATED");
     winner = attacker_;
+  }
+  else if (attacker_->getDeck().isEmpty() || defender_->getDeck().isEmpty())
+  {
+    printMessage("D_END_DRAW_CARD");
+    if (attacker_->getDeck().isEmpty())
+    {
+      winner = defender_;
+    }
+    else if (defender_->getDeck().isEmpty())
+    {
+      winner = attacker_;
+    }
   }
   else if (current_round_ > config_.getMaxRounds())
   {
@@ -214,25 +226,15 @@ void Game::runGame()
       winner = nullptr;
     }
   }
-  else if (attacker_->getDeck().isEmpty())
-  {
-    winner = defender_;
-  }
-  else if (defender_->getDeck().isEmpty())
-  {
-    winner = attacker_;
-  }
 
   std::string result_line;
-  if (winner = nullptr)
+  if (winner == nullptr)
   {
     printMessage("D_TIE");
     result_line = "It's a tie...\n";
   }
   else
   {
-    printMessage("D_END_DRAW_CARD");
-
     if (winner == player1_.get())
     {
       result_line = "Player 1 has won! Congratulations!\n";
@@ -399,7 +401,7 @@ void Game::handleTurn(Player *currentPlayer)
 
     getRidOfDeadCreatures();
 
-    if(finished)
+    if (finished)
     {
       break;
     }
@@ -505,20 +507,28 @@ void Game::startBattlePhase()
 void Game::resolveAttack(Creature *attacker, Creature *defender)
 {
   int damage = attacker->getCurrentAttack();
+  int defender_health_before = defender->getCurrentHealth();
   defender->takeDamage(damage);
 
   if (attacker->hasTrait("B"))
   {
-    int excess = damage - defender->getCurrentHealth();
-    if (excess < 0)
-      excess = 0;
-    printMessage("I_BRUTAL");
-    Player *playerDefender = nullptr;
-    if (defender == attacker_->getBattleZone()[0])
-      playerDefender = defender_;
-    else
-      playerDefender = attacker_;
-    playerDefender->takeDamage(excess);
+    int excess = damage - defender_health_before;
+    if (excess >= 0)
+    {
+      printMessage("I_BRUTAL");
+
+      Player *defenderOwner = defender_;
+
+      for (Creature *c : defender_->getBattleZone())
+      {
+        if (attacker == c)
+        {
+          defenderOwner = attacker_;
+          break;
+        }
+      }
+      defenderOwner->takeDamage(excess);
+    }
   }
 
   if (attacker->hasTrait("L"))
@@ -530,6 +540,7 @@ void Game::resolveAttack(Creature *attacker, Creature *defender)
   if (attacker->hasTrait("V"))
   {
     defender->addTrait("P");
+    printMessage("I_VENOMOUS");
   }
 }
 
@@ -666,67 +677,67 @@ Player *Game::getDefender()
   return defender_;
 }
 
-//ideally this would be called when a creature takes damage
-//can also be used to remove cretaure from field if they die due to effects and other stuf 
-//just set heapth to 0 and call
-//make surer to print beforehand probabyl
+// ideally this would be called when a creature takes damage
+// can also be used to remove cretaure from field if they die due to effects and other stuf
+// just set heapth to 0 and call
+// make surer to print beforehand probabyl
 void Game::getRidOfDeadCreatures()
 {
-  //this sint the nicest way to do this i think but it gets the job done
+  // this sint the nicest way to do this i think but it gets the job done
   Player *player = player1_.get();
 
-  for(int i = 0; i < 7; i++)
+  for (int i = 0; i < 7; i++)
   {
-    Creature* creature_f = player->getFieldCreature(i);
-    if(creature_f != NULL && creature_f->getCurrentHealth() < 1)
+    Creature *creature_f = player->getFieldCreature(i);
+    if (creature_f != NULL && creature_f->getCurrentHealth() < 1)
     {
       remCreature(player, creature_f, i, true);
     }
-    Creature* creature_b = player->getBattleCreature(i);
-    if(creature_b != NULL && creature_b->getCurrentHealth() < 1)
+    Creature *creature_b = player->getBattleCreature(i);
+    if (creature_b != NULL && creature_b->getCurrentHealth() < 1)
     {
       remCreature(player, creature_b, i, true);
     }
   }
-  
+
   Player *player2 = player2_.get();
-  for(int i = 0; i < 7; i++)
+  for (int i = 0; i < 7; i++)
   {
-    Creature* creature_f = player->getFieldCreature(i);
-    if(creature_f != NULL && creature_f->getCurrentHealth() < 1)
+    Creature *creature_f = player->getFieldCreature(i);
+    if (creature_f != NULL && creature_f->getCurrentHealth() < 1)
     {
       remCreature(player, creature_f, i, true);
     }
-    Creature* creature_b = player->getBattleCreature(i);
-    if(creature_b != NULL && creature_b->getCurrentHealth() < 1)
+    Creature *creature_b = player->getBattleCreature(i);
+    if (creature_b != NULL && creature_b->getCurrentHealth() < 1)
     {
       remCreature(player, creature_b, i, true);
     }
   }
 }
 
-//removes creature from given zone, player needs to be the player the card belongs to so watch out for that
-//in doubt maybe call twice once for each player or be smart about it in the first place
+// removes creature from given zone, player needs to be the player the card belongs to so watch out for that
+// in doubt maybe call twice once for each player or be smart about it in the first place
 void Game::remCreature(Player *player, Creature *creature, int slot, bool isFieldZone)
 {
-  if(creature != NULL && creature->getCurrentHealth() < 1)
+  if (creature != NULL && creature->getCurrentHealth() < 1)
   {
-    std::vector<std::unique_ptr<Card>>& cards_on_board = player->getCardsOnBoard();
-    
-    for(int i = 0; i < cards_on_board.size(); i++)
+    std::vector<std::unique_ptr<Card>> &cards_on_board = player->getCardsOnBoard();
+
+    for (int i = 0; i < cards_on_board.size(); i++)
     {
-      if(cards_on_board[i].get() == creature)
+      if (cards_on_board[i].get() == creature)
       {
         std::unique_ptr<Card> dead_creature_card = std::move(cards_on_board[i]);
         cards_on_board.erase(cards_on_board.begin() + i);
-        
-        //i feel like workig with unique ptrs really isnt as grat as we are told WTF
-        //this took a while lol
-        Creature* dead_creature = static_cast<Creature*>(dead_creature_card.get());
-        std::unique_ptr<Creature> dead_creature_unique(dead_creature);
-        player->addToGraveyard(std::move(dead_creature_unique));//because there can only be one owner
 
-        if(isFieldZone)
+        // i feel like workig with unique ptrs really isnt as grat as we are told WTF
+        // this took a while lol
+        Creature *dead_creature = static_cast<Creature *>(dead_creature_card.get());
+        std::unique_ptr<Creature> dead_creature_unique(dead_creature);
+        player->addToGraveyard(std::move(dead_creature_unique)); // because there can only be one owner
+
+        if (isFieldZone)
         {
           player->removeFieldCreature(slot);
         }
