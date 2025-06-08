@@ -559,7 +559,8 @@ void Game::deadCreature(Player *player, int slot)
   player->removeBattleCreature(slot);
 
   auto &cards_on_board = player->getCardsOnBoard();
-  std::remove(cards_on_board.begin(), cards_on_board.end(), dead_creature);
+  auto new_end = std::remove(cards_on_board.begin(), cards_on_board.end(), dead_creature);
+  cards_on_board.erase(new_end, cards_on_board.end());
 }
 
 void Game::removeTemporaryCreatures(Player *player)
@@ -573,13 +574,13 @@ void Game::removeTemporaryCreatures(Player *player)
     {
       printMessage("I_TEMPORARY");
       player->addToGraveyard(field[i]);
-      player->removeBattleCreature(i);
+      player->removeFieldCreature(i);
     }
     if (battle[i] && battle[i]->hasTrait("T"))
     {
       printMessage("I_TEMPORARY");
       player->addToGraveyard(battle[i]);
-      player->removeFieldCreature(i);
+      player->removeBattleCreature(i);
     }
   }
 }
@@ -702,7 +703,8 @@ void Game::getRidOfDeadCreatures()
         player->addToGraveyard(field_creature);
         player->removeFieldCreature(i);
 
-        std::remove(cards_on_board.begin(), cards_on_board.end(), field_creature);
+        auto new_end = std::remove(cards_on_board.begin(), cards_on_board.end(), field_creature);
+        cards_on_board.erase(new_end, cards_on_board.end());
       }
 
       std::shared_ptr<Creature> battle_creature = player->getBattleCreature(i);
@@ -711,7 +713,8 @@ void Game::getRidOfDeadCreatures()
         player->addToGraveyard(battle_creature);
         player->removeFieldCreature(i);
 
-        std::remove(cards_on_board.begin(), cards_on_board.end(), battle_creature);
+        auto new_end = std::remove(cards_on_board.begin(), cards_on_board.end(), battle_creature);
+        cards_on_board.erase(new_end, cards_on_board.end());
       }
     }
   };
