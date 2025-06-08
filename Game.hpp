@@ -77,10 +77,11 @@ public:
   Player *getAttacker();
   Player *getDefender();
 
-  //use this instead of the faulty functrions which dont transfer uniq ptr
-  //set health to 0 - call
+  // use this instead of the faulty functrions which dont transfer uniq ptr
+  // set health to 0 - call
   void getRidOfDeadCreatures();
   void remCreature(Player *player, Creature *creature, int slot, bool isFieldZone);
+  void handleGameEnding();
 
 private:
   std::unique_ptr<Player> player1_;
