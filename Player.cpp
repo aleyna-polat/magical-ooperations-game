@@ -2,6 +2,7 @@
 #include "Game.hpp"
 #include <cstddef>
 #include <iostream>
+#include <memory>
 #include <vector>
 
 Player::Player(int player_id, int init_health, int init_mana, Deck &&starting_deck)
@@ -150,8 +151,8 @@ void Player::moveCreatureToBattle(int field_slot, int battle_slot, Game &game)
 
   if (creature->hasTrait("C"))
   {
-    Player *opponent = nullptr;
-    if (this == game.getPlayer1())
+    std::shared_ptr<Player> opponent = nullptr;
+    if (this == game.getPlayer1().get())
     {
       opponent = game.getPlayer2();
     }

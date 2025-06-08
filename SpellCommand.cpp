@@ -127,13 +127,13 @@ bool SpellCommand::execute(Game &game, Player &player)
 
       if(hit_enemy_side)
       {
-        if(&player == game.getPlayer1())
+        if (&player == game.getPlayer1().get())
         {
-          target_site_player = game.getPlayer2();
+          target_site_player = game.getPlayer2().get();
         }
         else
         {
-          target_site_player = game.getPlayer1();
+          target_site_player = game.getPlayer1().get();
         }
       }
 

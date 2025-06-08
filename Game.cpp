@@ -39,11 +39,11 @@ Game::Game(const Config &config)
   {
     deck2.addCardToBottom(CardMarket::makeCard(ID));
   }
-  player1_ = std::make_unique<Player>(1, init_health, init_mana, std::move(deck1));
-  player2_ = std::make_unique<Player>(2, init_health, init_mana, std::move(deck2));
+  player1_ = std::make_shared<Player>(1, init_health, init_mana, std::move(deck1));
+  player2_ = std::make_shared<Player>(2, init_health, init_mana, std::move(deck2));
 
-  attacker_ = player1_.get();
-  defender_ = player2_.get();
+  attacker_ = player1_;
+  defender_ = player2_;
   printMessage("D_BORDER_D");
   printMessage("D_WELCOME");
   printMessage("D_BORDER_D");
@@ -115,7 +115,7 @@ void Game::printBoard()
             << " ===================================" << std::endl;
 }
 
-void Game::printFieldZone(Player *player)
+void Game::printFieldZone(std::shared_ptr<Player> player)
 {
   for (int line = 0; line < 4; line++)
   {
@@ -136,7 +136,7 @@ void Game::printFieldZone(Player *player)
   }
 }
 
-void Game::printBattleZone(Player *player)
+void Game::printBattleZone(std::shared_ptr<Player> player)
 {
   for (int line = 0; line < 4; line++)
   {
@@ -172,23 +172,23 @@ void Game::handleGameEnding()
   else if (attacker_->getHealth() <= 0)
   {
     printMessage("D_END_PLAYER_DEFEATED");
-    winner = defender_;
+    winner = defender_.get();
   }
   else if (defender_->getHealth() <= 0)
   {
     printMessage("D_END_PLAYER_DEFEATED");
-    winner = attacker_;
+    winner = attacker_.get();
   }
   else if (attacker_->getDeck().isEmpty() || defender_->getDeck().isEmpty())
   {
     printMessage("D_END_DRAW_CARD");
     if (attacker_->getDeck().isEmpty())
     {
-      winner = defender_;
+      winner = defender_.get();
     }
     else if (defender_->getDeck().isEmpty())
     {
-      winner = attacker_;
+      winner = attacker_.get();
     }
   }
   else if (current_round_ > config_.getMaxRounds())
@@ -197,11 +197,11 @@ void Game::handleGameEnding()
 
     if (attacker_->getHealth() > defender_->getHealth())
     {
-      winner = attacker_;
+      winner = attacker_.get();
     }
     else if (defender_->getHealth() > attacker_->getHealth())
     {
-      winner = defender_;
+      winner = defender_.get();
     }
     else
     {
@@ -246,8 +246,8 @@ void Game::handleGameEnding()
 void Game::runGame()
 {
   constexpr int N_STARTING_CARDS = 6;
-  attacker_ = player1_.get();
-  defender_ = player2_.get();
+  attacker_ = player1_;
+  defender_ = player2_;
 
   for (int i = 0; i < N_STARTING_CARDS; i++)
   {
@@ -309,13 +309,13 @@ void Game::nextRound()
 
   if (current_round_ % 4 == 1 || current_round_ % 4 == 0)
   {
-    attacker_ = player1_.get();
-    defender_ = player2_.get();
+    attacker_ = player1_;
+    defender_ = player2_;
   }
   else
   {
-    attacker_ = player2_.get();
-    defender_ = player1_.get();
+    attacker_ = player2_;
+    defender_ = player1_;
   }
 
   printMessage("D_BORDER_D");
@@ -369,14 +369,14 @@ void Game::switchRoles()
   std::swap(attacker_, defender_);
 }
 
-void Game::handleTurn(Player *current_player)
+void Game::handleTurn(std::shared_ptr<Player> current_player)
 {
   std::string input;
 
   while (!game_ending_)
   {
     std::cout << "\nP";
-    if (current_player == player1_.get())
+    if (current_player == player1_)
     {
       std::cout << "1";
     }
@@ -520,7 +520,7 @@ void Game::resolveAttack(std::shared_ptr<Creature> attacker, std::shared_ptr<Cre
     {
       printMessage("I_BRUTAL");
 
-      Player *defenderOwner = defender_;
+      auto defenderOwner = defender_;
 
       for (std::shared_ptr<Creature> c : defender_->getBattleZone())
       {
@@ -547,7 +547,7 @@ void Game::resolveAttack(std::shared_ptr<Creature> attacker, std::shared_ptr<Cre
   }
 }
 
-void Game::deadCreature(Player *player, int slot)
+void Game::deadCreature(std::shared_ptr<Player> player, int slot)
 {
   auto dead_creature = player->getBattleCreature(slot);
   if (!dead_creature)
@@ -563,7 +563,7 @@ void Game::deadCreature(Player *player, int slot)
   cards_on_board.erase(new_end, cards_on_board.end());
 }
 
-void Game::removeTemporaryCreatures(Player *player)
+void Game::removeTemporaryCreatures(std::shared_ptr<Player> player)
 {
   auto &field = player->getFieldZone();
   auto &battle = player->getBattleZone();
@@ -585,7 +585,7 @@ void Game::removeTemporaryCreatures(Player *player)
   }
 }
 
-void Game::reviveUndying(Player *player)
+void Game::reviveUndying(std::shared_ptr<Player> player)
 {
   auto &graveyard = player->getGraveyard().getCreaturesInGraveyard();
   auto &field = player->getFieldZone();
@@ -650,37 +650,37 @@ int Game::getRoundNumber() const
   return current_round_;
 }
 
-const Player *Game::getPlayer1() const
+const std::shared_ptr<Player> Game::getPlayer1() const
 {
-  return player1_.get();
+  return player1_;
 }
-const Player *Game::getPlayer2() const
+const std::shared_ptr<Player> Game::getPlayer2() const
 {
-  return player2_.get();
+  return player2_;
 }
-const Player *Game::getAttacker() const
+const std::shared_ptr<Player> Game::getAttacker() const
 {
   return attacker_;
 }
-const Player *Game::getDefender() const
+const std::shared_ptr<Player> Game::getDefender() const
 {
   return defender_;
 }
 
 // non const for spells etc
-Player *Game::getPlayer1()
+std::shared_ptr<Player> Game::getPlayer1()
 {
-  return player1_.get();
+  return player1_;
 }
-Player *Game::getPlayer2()
+std::shared_ptr<Player> Game::getPlayer2()
 {
-  return player2_.get();
+  return player2_;
 }
-Player *Game::getAttacker()
+std::shared_ptr<Player> Game::getAttacker()
 {
   return attacker_;
 }
-Player *Game::getDefender()
+std::shared_ptr<Player> Game::getDefender()
 {
   return defender_;
 }
@@ -691,7 +691,7 @@ Player *Game::getDefender()
 // make surer to print beforehand probabyl
 void Game::getRidOfDeadCreatures()
 {
-  auto clearDeadCreaturesFor = [&](Player *player)
+  auto clearDeadCreaturesFor = [&](std::shared_ptr<Player> player)
   {
     auto &cards_on_board = player->getCardsOnBoard();
 
@@ -719,6 +719,6 @@ void Game::getRidOfDeadCreatures()
     }
   };
 
-  clearDeadCreaturesFor(player1_.get());
-  clearDeadCreaturesFor(player2_.get());
+  clearDeadCreaturesFor(player1_);
+  clearDeadCreaturesFor(player2_);
 }

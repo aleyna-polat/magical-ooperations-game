@@ -19,9 +19,9 @@ bool StatusCommand::execute(Game &game, Player &player)
     return false;
   }
 
-  const Player *player_1 = game.getPlayer1();
-  const Player *player_2 = game.getPlayer2();
-  const Player *attacker = game.getAttacker();
+  const auto player_1 = game.getPlayer1();
+  const auto player_2 = game.getPlayer2();
+  const auto attacker = game.getAttacker();
 
   std::string role_p1 = (player_1 == attacker) ? "Attacker" : "Defender";
   std::string role_p2 = (player_2 == attacker) ? "Attacker" : "Defender";
