@@ -4,6 +4,7 @@
 #include "CommandParser.hpp"
 #include "Config.hpp"
 #include "Player.hpp"
+#include <algorithm>
 #include <fstream>
 #include <iostream>
 #include <memory>
@@ -156,28 +157,9 @@ void Game::printBattleZone(Player *player)
   }
 }
 
-void Game::runGame()
+void Game::handleGameEnding()
 {
-  attacker_ = player1_.get();
-  defender_ = player2_.get();
-
-  for (int i = 0; i < 6; i++)
-  {
-    attacker_->drawCard();
-    defender_->drawCard();
-  }
-
-  while (!game_ending_)
-  {
-    nextRound();
-    if (quit_req_by_user_)
-    {
-      return;
-    }
-    game_ending_ = checkGameOver();
-  }
-
-  printf("\n");
+  std::cout << std::endl;
   printMessage("D_BORDER_GAME_END");
 
   Player *winner = nullptr;
@@ -261,6 +243,30 @@ void Game::runGame()
   }
 }
 
+void Game::runGame()
+{
+  constexpr int N_STARTING_CARDS = 6;
+  attacker_ = player1_.get();
+  defender_ = player2_.get();
+
+  for (int i = 0; i < N_STARTING_CARDS; i++)
+  {
+    attacker_->drawCard();
+    defender_->drawCard();
+  }
+
+  while (!game_ending_)
+  {
+    nextRound();
+    if (quit_req_by_user_)
+    {
+      return;
+    }
+    game_ending_ = checkGameOver();
+  }
+  handleGameEnding();
+}
+
 bool Game::checkGameOver()
 {
   if (game_ending_ == true) // this isnt a nice solution but game ending is used weirdly
@@ -297,12 +303,8 @@ void Game::nextRound()
 
   if (current_round_ % 2 != 0)
   {
-    // attacker_ = player1_.get();
-    // defender_ = player2_.get();
     player1_->increaseManaPool(1);
     player2_->increaseManaPool(1);
-    // player1_->refillMana(); allready done by increasemanapool
-    // player2_->refillMana();
   }
 
   if (current_round_ % 4 == 1 || current_round_ % 4 == 0)
@@ -367,14 +369,14 @@ void Game::switchRoles()
   std::swap(attacker_, defender_);
 }
 
-void Game::handleTurn(Player *currentPlayer)
+void Game::handleTurn(Player *current_player)
 {
   std::string input;
 
   while (!game_ending_)
   {
     std::cout << "\nP";
-    if (currentPlayer == player1_.get())
+    if (current_player == player1_.get())
     {
       std::cout << "1";
     }
@@ -397,7 +399,7 @@ void Game::handleTurn(Player *currentPlayer)
       continue;
     }
 
-    bool finished = (command->execute(*this, *currentPlayer) || game_ending_);
+    bool finished = (command->execute(*this, *current_player) || game_ending_);
 
     getRidOfDeadCreatures();
 
@@ -492,10 +494,10 @@ void Game::startBattlePhase()
   }
 
   printMessage("D_BORDER_BATTLE_END");
-  std::cout << std::endl;
 
   removeTemporaryCreatures(attacker_);
   removeTemporaryCreatures(defender_);
+  std::cout << std::endl;
 
   attacker_->returnCreaturesToField();
   defender_->returnCreaturesToField();
@@ -546,12 +548,23 @@ void Game::resolveAttack(Creature *attacker, Creature *defender)
 
 void Game::deadCreature(Player *player, int slot)
 {
-  Creature *dead = player->getBattleZone()[slot];
-  if (dead)
+  Creature *dead_creature = player->getBattleCreature(slot);
+  if (!dead_creature)
   {
-    player->addToGraveyard(std::unique_ptr<Creature>(dead));
-    player->getBattleZone()[slot] = nullptr;
+    return;
   }
+
+  auto &cards_on_board = player->getCardsOnBoard();
+  auto it = std::find_if(cards_on_board.begin(), cards_on_board.end(),
+                         [dead_creature](const auto &card) { return card.get() == dead_creature; });
+
+  if (it == cards_on_board.end())
+  {
+    return;
+  }
+  player->addToGraveyard(std::unique_ptr<Creature>(static_cast<Creature *>(it->release())));
+  cards_on_board.erase(it);
+  player->getBattleZone()[slot] = nullptr;
 }
 
 void Game::removeTemporaryCreatures(Player *player)
@@ -559,19 +572,19 @@ void Game::removeTemporaryCreatures(Player *player)
   auto &field = player->getFieldZone();
   auto &battle = player->getBattleZone();
 
-  for (int i = 0; i < 7; ++i)
+  for (int i = 0; i < Player::ZONE_SIZE_; ++i)
   {
     if (field[i] && field[i]->hasTrait("T"))
     {
       printMessage("I_TEMPORARY");
       player->addToGraveyard(std::unique_ptr<Creature>(field[i]));
-      field[i] = nullptr;
+      player->removeBattleCreature(i);
     }
     if (battle[i] && battle[i]->hasTrait("T"))
     {
       printMessage("I_TEMPORARY");
       player->addToGraveyard(std::unique_ptr<Creature>(battle[i]));
-      battle[i] = nullptr;
+      player->removeFieldCreature(i);
     }
   }
 }
@@ -594,7 +607,7 @@ void Game::reviveUndying(Player *player)
   for (Creature *creature : toRevive)
   {
     bool placed = false;
-    for (int i = 0; i < 7; ++i)
+    for (int i = 0; i < Player::ZONE_SIZE_; ++i)
     {
       if (!field[i])
       {
@@ -683,69 +696,42 @@ Player *Game::getDefender()
 // make surer to print beforehand probabyl
 void Game::getRidOfDeadCreatures()
 {
-  // this sint the nicest way to do this i think but it gets the job done
-  Player *player = player1_.get();
-
-  for (int i = 0; i < 7; i++)
+  auto clearDeadCreaturesFor = [&](Player *player)
   {
-    Creature *creature_f = player->getFieldCreature(i);
-    if (creature_f != NULL && creature_f->getCurrentHealth() < 1)
-    {
-      remCreature(player, creature_f, i, true);
-    }
-    Creature *creature_b = player->getBattleCreature(i);
-    if (creature_b != NULL && creature_b->getCurrentHealth() < 1)
-    {
-      remCreature(player, creature_b, i, true);
-    }
-  }
+    auto &cards_on_board = player->getCardsOnBoard();
 
-  Player *player2 = player2_.get();
-  for (int i = 0; i < 7; i++)
-  {
-    Creature *creature_f = player->getFieldCreature(i);
-    if (creature_f != NULL && creature_f->getCurrentHealth() < 1)
+    for (int i = 0; i < Player::ZONE_SIZE_; ++i)
     {
-      remCreature(player, creature_f, i, true);
-    }
-    Creature *creature_b = player->getBattleCreature(i);
-    if (creature_b != NULL && creature_b->getCurrentHealth() < 1)
-    {
-      remCreature(player, creature_b, i, true);
-    }
-  }
-}
-
-// removes creature from given zone, player needs to be the player the card belongs to so watch out for that
-// in doubt maybe call twice once for each player or be smart about it in the first place
-void Game::remCreature(Player *player, Creature *creature, int slot, bool isFieldZone)
-{
-  if (creature != NULL && creature->getCurrentHealth() < 1)
-  {
-    std::vector<std::unique_ptr<Card>> &cards_on_board = player->getCardsOnBoard();
-
-    for (int i = 0; i < cards_on_board.size(); i++)
-    {
-      if (cards_on_board[i].get() == creature)
+      Creature *field_creature = player->getFieldCreature(i);
+      if (field_creature && field_creature->getCurrentHealth() <= 0)
       {
-        std::unique_ptr<Card> dead_creature_card = std::move(cards_on_board[i]);
-        cards_on_board.erase(cards_on_board.begin() + i);
+        auto it = std::find_if(cards_on_board.begin(), cards_on_board.end(),
+                               [field_creature](const auto &card) { return card.get() == field_creature; });
 
-        // i feel like workig with unique ptrs really isnt as grat as we are told WTF
-        // this took a while lol
-        Creature *dead_creature = static_cast<Creature *>(dead_creature_card.get());
-        std::unique_ptr<Creature> dead_creature_unique(dead_creature);
-        player->addToGraveyard(std::move(dead_creature_unique)); // because there can only be one owner
-
-        if (isFieldZone)
+        if (it != cards_on_board.end())
         {
-          player->removeFieldCreature(slot);
+          player->addToGraveyard(std::unique_ptr<Creature>(static_cast<Creature *>(it->release())));
+          cards_on_board.erase(it);
+          player->removeFieldCreature(i);
         }
-        else
+      }
+
+      Creature *battle_creature = player->getBattleCreature(i);
+      if (battle_creature && battle_creature->getCurrentHealth() <= 0)
+      {
+        auto it = std::find_if(cards_on_board.begin(), cards_on_board.end(),
+                               [battle_creature](const auto &card) { return card.get() == battle_creature; });
+
+        if (it != cards_on_board.end())
         {
-          player->removeBattleCreature(slot);
+          player->addToGraveyard(std::unique_ptr<Creature>(static_cast<Creature *>(it->release())));
+          cards_on_board.erase(it);
+          player->removeBattleCreature(i);
         }
       }
     }
-  }
+  };
+
+  clearDeadCreaturesFor(player1_.get());
+  clearDeadCreaturesFor(player2_.get());
 }
