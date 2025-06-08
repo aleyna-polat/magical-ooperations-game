@@ -494,10 +494,10 @@ void Game::startBattlePhase()
   }
 
   printMessage("D_BORDER_BATTLE_END");
-  std::cout << std::endl;
 
   removeTemporaryCreatures(attacker_);
   removeTemporaryCreatures(defender_);
+  std::cout << std::endl;
 
   attacker_->returnCreaturesToField();
   defender_->returnCreaturesToField();
