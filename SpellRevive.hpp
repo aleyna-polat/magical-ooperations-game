@@ -2,6 +2,7 @@
 #define REVIVE_HPP
 
 #include "SpellGraveyard.hpp"
+#include <memory>
 
 class Revive : public GraveyardSpell
 {
@@ -10,7 +11,7 @@ public:
   virtual ~Revive() override;
 
   //spoooooky
-  void cast(Game &game, Player &caster, Creature *) override;
+  void cast(Game &game, Player &caster, std::shared_ptr<Creature>) override;
 };
 
 #endif

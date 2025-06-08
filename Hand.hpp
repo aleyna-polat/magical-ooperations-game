@@ -14,7 +14,7 @@
 class Hand
 {
 private:
-  std::vector<std::unique_ptr<Card>> cards_;
+  std::vector<std::shared_ptr<Card>> cards_;
 
 public:
   // Default constructor and destructor
@@ -29,7 +29,7 @@ public:
   //
   // @param card - pointer to the card to add
   //
-  void addCard(std::unique_ptr<Card> card);
+  void addCard(std::shared_ptr<Card> card);
 
   //------------------------------------------------------------------------------------------------------------------
   // This function removes a card from the players hand
@@ -37,7 +37,7 @@ public:
   // @param card - pointer to the card to remove
   // @return true if the card is found and removed, false otherwise
   //
-  std::unique_ptr<Card> removeCard(Card *card);
+  std::shared_ptr<Card> removeCard(std::shared_ptr<Card> card);
 
   //------------------------------------------------------------------------------------------------------------------
   // This function searches for a card in the hand by its ID
@@ -45,7 +45,7 @@ public:
   // @param cardId - ID of the card to find
   // @return pointer to the card if found, nullptr otherwise
   //
-  Card *getCard(const std::string &cardId) const;
+  std::shared_ptr<Card> getCard(const std::string &cardId) const;
 
   //------------------------------------------------------------------------------------------------------------------
   // This function prints all cards in the player's hand
@@ -61,7 +61,7 @@ public:
 
   int getHandCardCount() const;
 
-  std::vector<std::unique_ptr<Card>> removeHandCards();
+  std::vector<std::shared_ptr<Card>> removeHandCards();
 };
 
 #endif // HAND_HPP

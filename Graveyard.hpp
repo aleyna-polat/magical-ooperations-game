@@ -14,7 +14,7 @@
 class Graveyard
 {
 private:
-  std::vector<std::unique_ptr<Creature>> cards_;
+  std::vector<std::shared_ptr<Creature>> cards_;
 
 public:
   // Default constructor and destructor
@@ -29,7 +29,7 @@ public:
   //
   // @param card - pointer to the creature to be added
   //
-  void addCard(std::unique_ptr<Creature> card);
+  void addCard(std::shared_ptr<Creature> card);
 
   //------------------------------------------------------------------------------------------------------------------
   // This function searches for a creature in the graveyard by its ID
@@ -64,7 +64,7 @@ public:
   //
   // @return vector with all the Creatures in the Graveyard
   int getGraveyardSize() const;
-  const std::vector<std::unique_ptr<Creature>> &getCreaturesInGraveyard() const;
+  const std::vector<std::shared_ptr<Creature>> &getCreaturesInGraveyard() const;
 };
 
 #endif

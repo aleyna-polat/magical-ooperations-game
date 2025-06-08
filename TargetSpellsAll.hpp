@@ -1,11 +1,10 @@
 #ifndef TARGETSPELLSALL_HPP
 #define TARGETSPELLSALL_HPP
 
-#include "SpellTarget.hpp"
+#include "Creature.hpp"
 #include "Game.hpp"
 #include "Player.hpp"
-#include "Creature.hpp"
-#include "CardMarket.hpp"
+#include "SpellTarget.hpp"
 
 //this one is *special*
 class CloneSpell : public TargetSpell
@@ -18,7 +17,7 @@ class CloneSpell : public TargetSpell
 
     ~CloneSpell() override = default;
 
-    void cast(Game &game, Player &caster, Creature *target) override
+    void cast(Game &game, Player &caster, std::shared_ptr<Creature> target) override
     {
     }
 };
@@ -35,7 +34,7 @@ class CurseSpell : public TargetSpell
 
     ~CurseSpell() override = default;
 
-    void cast(Game &, Player &, Creature *target) override
+    void cast(Game &, Player &, std::shared_ptr<Creature> target) override
     {
     }
 };
@@ -51,7 +50,7 @@ class ShockSpell : public TargetSpell
 
     ~ShockSpell() override = default;
 
-    void cast(Game &game, Player &, Creature *target) override
+    void cast(Game &game, Player &, std::shared_ptr<Creature> target) override
     {
       game.printMessage("I_SHOCK");
       //      printf("\nwe are after print\n");
@@ -71,7 +70,7 @@ class MobilizeSpell : public TargetSpell
 
     ~MobilizeSpell() override = default;
 
-    void cast(Game &, Player &, Creature *target) override
+    void cast(Game &, Player &, std::shared_ptr<Creature> target) override
     {
     }
 };
@@ -87,7 +86,7 @@ class RapidRushSpell : public TargetSpell
 
     ~RapidRushSpell() override = default;
 
-    void cast(Game &, Player &, Creature *target) override
+    void cast(Game &, Player &, std::shared_ptr<Creature> target) override
     {
     }
 };
@@ -104,7 +103,7 @@ class ShieldSpell : public TargetSpell
 
     ~ShieldSpell() override = default;
 
-    void cast(Game &, Player &, Creature *target) override
+    void cast(Game &, Player &, std::shared_ptr<Creature> target) override
     {
     }
 };
@@ -120,7 +119,7 @@ class AmputateSpell : public TargetSpell
 
     ~AmputateSpell() override = default;
 
-    void cast(Game &, Player &, Creature *target) override
+    void cast(Game &, Player &, std::shared_ptr<Creature> target) override
     {
     }
 };
@@ -137,7 +136,7 @@ class FinalActSpell : public TargetSpell
 
     ~FinalActSpell() override = default;
 
-    void cast(Game &, Player &, Creature *target) override
+    void cast(Game &, Player &, std::shared_ptr<Creature> target) override
     {
     }
 };
@@ -153,7 +152,7 @@ class LoyaltySpell : public TargetSpell
 
     ~LoyaltySpell() override = default;
 
-    void cast(Game &, Player &, Creature *target) override
+    void cast(Game &, Player &, std::shared_ptr<Creature> target) override
     {
     }
 };
@@ -169,7 +168,7 @@ class ZombifySpell : public TargetSpell
 
     ~ZombifySpell() override = default;
 
-    void cast(Game &, Player &, Creature *target) override
+    void cast(Game &, Player &, std::shared_ptr<Creature> target) override
     {
     }
 };
@@ -186,7 +185,7 @@ class BloodlustSpell : public TargetSpell
 
     ~BloodlustSpell() override = default;
 
-    void cast(Game &, Player &, Creature *target) override
+    void cast(Game &, Player &, std::shared_ptr<Creature> target) override
     {
     }
 };

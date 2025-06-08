@@ -7,19 +7,19 @@ Hand::Hand()
 {
 }
 
-void Hand::addCard(std::unique_ptr<Card> card)
+void Hand::addCard(std::shared_ptr<Card> card)
 {
   cards_.push_back(std::move(card));
 }
 
-std::unique_ptr<Card> Hand::removeCard(Card *card)
+std::shared_ptr<Card> Hand::removeCard(std::shared_ptr<Card> card)
 {
   for (auto i = cards_.begin(); i != cards_.end(); i++)
   {
-    if (i->get() == card)
+    if (*i == card)
     {
       //i->release(); //temp rem later check for err
-      std::unique_ptr<Card> owned = std::move(*i);
+      std::shared_ptr<Card> owned = std::move(*i);
       cards_.erase(i);
       return owned; 
     }
@@ -27,13 +27,13 @@ std::unique_ptr<Card> Hand::removeCard(Card *card)
   return NULL;
 }
 
-Card *Hand::getCard(const std::string &cardID) const
+std::shared_ptr<Card> Hand::getCard(const std::string &cardID) const
 {
   for (const auto &card : cards_)
   {
     if (card->getCardID() == cardID)
     {
-      return card.get();
+      return card;
     }
   }
   return nullptr;
@@ -89,9 +89,9 @@ int Hand::getHandCardCount() const
   return cards_.size();
 }
 
-std::vector<std::unique_ptr<Card>> Hand::removeHandCards()
+std::vector<std::shared_ptr<Card>> Hand::removeHandCards()
 {
-  std::vector<std::unique_ptr<Card>> removed_hand_card = std::move(cards_);
+  std::vector<std::shared_ptr<Card>> removed_hand_card = std::move(cards_);
   cards_.clear();
   return removed_hand_card;
 }

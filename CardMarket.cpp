@@ -12,207 +12,207 @@
 // NOTE THE IF STATMENTS FOR THE FIRST FEW CARDS WERE DONE BY HAND
 // THE REST WITH CHAT GPT!!!!!!!!!
 
-std::unique_ptr<Card> CardMarket::makeCard(const std::string &cardId)
+std::shared_ptr<Card> CardMarket::makeCard(const std::string &cardId)
 {
 
   // #############CREATURES ... WTF why so many?
   if (cardId == "AGRAT")
   {
-    return std::make_unique<Creature>("AGRAT", "Angry Rat", 1, 1, 1, std::set<std::string>{"H"});
+    return std::make_shared<Creature>("AGRAT", "Angry Rat", 1, 1, 1, std::set<std::string>{"H"});
   }
   else if (cardId == "CADET")
   {
-    return std::make_unique<Creature>("CADET", "Cadet", 1, 2, 1, std::set<std::string>{});
+    return std::make_shared<Creature>("CADET", "Cadet", 1, 2, 1, std::set<std::string>{});
   }
   else if (cardId == "FARMR")
   {
-    return std::make_unique<Creature>("FARMR", "Farmer", 1, 1, 2, std::set<std::string>{"H"});
+    return std::make_shared<Creature>("FARMR", "Farmer", 1, 1, 2, std::set<std::string>{"H"});
   }
   else if (cardId == "SQIRL")
   {
-    return std::make_unique<Creature>("SQIRL", "Squirrel Soldier", 1, 1, 1, std::set<std::string>{"F"});
+    return std::make_shared<Creature>("SQIRL", "Squirrel Soldier", 1, 1, 1, std::set<std::string>{"F"});
   }
   else if (cardId == "FSHLD")
   {
-    return std::make_unique<Creature>("FSHLD", "Floating Shield", 2, 0, 8, std::set<std::string>{});
+    return std::make_shared<Creature>("FSHLD", "Floating Shield", 2, 0, 8, std::set<std::string>{});
   }
   else if (cardId == "NITMR")
   {
-    return std::make_unique<Creature>("NITMR", "Nightmare", 2, 5, 1, std::set<std::string>{"H", "T"});
+    return std::make_shared<Creature>("NITMR", "Nightmare", 2, 5, 1, std::set<std::string>{"H", "T"});
   }
   else if (cardId == "SOLDR")
   {
-    return std::make_unique<Creature>("SOLDR", "Soldier", 2, 3, 4, std::set<std::string>{});
+    return std::make_shared<Creature>("SOLDR", "Soldier", 2, 3, 4, std::set<std::string>{});
   }
   else if (cardId == "SNAKE")
   {
-    return std::make_unique<Creature>("SNAKE", "Snake", 2, 2, 1, std::set<std::string>{"V"});
+    return std::make_shared<Creature>("SNAKE", "Snake", 2, 2, 1, std::set<std::string>{"V"});
   }
   else if (cardId == "HWOLF")
   {
-    return std::make_unique<Creature>("HWOLF", "Hungry Wolf", 2, 3, 2, std::set<std::string>{"B"});
+    return std::make_shared<Creature>("HWOLF", "Hungry Wolf", 2, 3, 2, std::set<std::string>{"B"});
   }
   else if (cardId == "ZOMBI")
   {
-    return std::make_unique<Creature>("ZOMBI", "Zombie", 2, 2, 2, std::set<std::string>{"U"});
+    return std::make_shared<Creature>("ZOMBI", "Zombie", 2, 2, 2, std::set<std::string>{"U"});
   }
   else if (cardId == "ASASN")
   {
-    return std::make_unique<Creature>("ASASN", "Assassin", 3, 5, 2, std::set<std::string>{"F"});
+    return std::make_shared<Creature>("ASASN", "Assassin", 3, 5, 2, std::set<std::string>{"F"});
   }
   else if (cardId == "CVLRY")
   {
-    return std::make_unique<Creature>("CVLRY", "Cavalry", 3, 4, 4, std::set<std::string>{"H"});
+    return std::make_shared<Creature>("CVLRY", "Cavalry", 3, 4, 4, std::set<std::string>{"H"});
   }
   else if (cardId == "GLDTR")
   {
-    return std::make_unique<Creature>("GLDTR", "Gladiator", 3, 5, 3, std::set<std::string>{"C"});
+    return std::make_shared<Creature>("GLDTR", "Gladiator", 3, 5, 3, std::set<std::string>{"C"});
   }
   else if (cardId == "KNGHT")
   {
-    return std::make_unique<Creature>("KNGHT", "Knight", 3, 4, 6, std::set<std::string>{"H"});
+    return std::make_shared<Creature>("KNGHT", "Knight", 3, 4, 6, std::set<std::string>{"H"});
   }
   else if (cardId == "VAMPS")
   {
-    return std::make_unique<Creature>("VAMPS", "Vampire Soldier", 3, 4, 3, std::set<std::string>{"L"});
+    return std::make_shared<Creature>("VAMPS", "Vampire Soldier", 3, 4, 3, std::set<std::string>{"L"});
   }
   else if (cardId == "ALCHM")
   {
-    return std::make_unique<Creature>("ALCHM", "Alchemist", 4, 4, 6, std::set<std::string>{"V"});
+    return std::make_shared<Creature>("ALCHM", "Alchemist", 4, 4, 6, std::set<std::string>{"V"});
   }
   else if (cardId == "TUTOR")
   {
-    return std::make_unique<Creature>("TUTOR", "Evil Tutor", 4, 5, 4, std::set<std::string>{"C", "L"});
+    return std::make_shared<Creature>("TUTOR", "Evil Tutor", 4, 5, 4, std::set<std::string>{"C", "L"});
   }
   else if (cardId == "TURTL")
   {
-    return std::make_unique<Creature>("TURTL", "Giant Turtle", 4, 3, 11, std::set<std::string>{});
+    return std::make_shared<Creature>("TURTL", "Giant Turtle", 4, 3, 11, std::set<std::string>{});
   }
   else if (cardId == "NINJA")
   {
-    return std::make_unique<Creature>("NINJA", "Ninja", 4, 6, 4, std::set<std::string>{"F", "H"});
+    return std::make_shared<Creature>("NINJA", "Ninja", 4, 6, 4, std::set<std::string>{"F", "H"});
   }
   else if (cardId == "GUARD")
   {
-    return std::make_unique<Creature>("GUARD", "Eternal Guardian", 5, 5, 5, std::set<std::string>{"H", "U"});
+    return std::make_shared<Creature>("GUARD", "Eternal Guardian", 5, 5, 5, std::set<std::string>{"H", "U"});
   }
   else if (cardId == "RAPTR")
   {
-    return std::make_unique<Creature>("RAPTR", "Raptor", 5, 7, 4, std::set<std::string>{"B", "F"});
+    return std::make_shared<Creature>("RAPTR", "Raptor", 5, 7, 4, std::set<std::string>{"B", "F"});
   }
   else if (cardId == "WRLCK")
   {
-    return std::make_unique<Creature>("WRLCK", "Warlock", 5, 4, 7, std::set<std::string>{"L", "V"});
+    return std::make_shared<Creature>("WRLCK", "Warlock", 5, 4, 7, std::set<std::string>{"L", "V"});
   }
   else if (cardId == "GOLEM")
   {
-    return std::make_unique<Creature>("GOLEM", "Golem", 6, 5, 12, std::set<std::string>{"R"});
+    return std::make_shared<Creature>("GOLEM", "Golem", 6, 5, 12, std::set<std::string>{"R"});
   }
   else if (cardId == "HYDRA")
   {
-    return std::make_unique<Creature>("HYDRA", "Hydra", 6, 7, 6, std::set<std::string>{"R", "U"});
+    return std::make_shared<Creature>("HYDRA", "Hydra", 6, 7, 6, std::set<std::string>{"R", "U"});
   }
   else if (cardId == "KINGV")
   {
-    return std::make_unique<Creature>("KINGV", "King V", 6, 6, 11, std::set<std::string>{"C", "H"});
+    return std::make_shared<Creature>("KINGV", "King V", 6, 6, 11, std::set<std::string>{"C", "H"});
   }
   else if (cardId == "LLICH")
   {
-    return std::make_unique<Creature>("LLICH", "Likeable Lich", 7, 9, 6, std::set<std::string>{"L", "U"});
+    return std::make_shared<Creature>("LLICH", "Likeable Lich", 7, 9, 6, std::set<std::string>{"L", "U"});
   }
   else if (cardId == "T_REX")
   {
-    return std::make_unique<Creature>("T_REX", "T-Rex", 7, 13, 9, std::set<std::string>{"B"});
+    return std::make_shared<Creature>("T_REX", "T-Rex", 7, 13, 9, std::set<std::string>{"B"});
   }
   else if (cardId == "VAMPL")
   {
-    return std::make_unique<Creature>("VAMPL", "Vampire Lord", 7, 10, 7, std::set<std::string>{"C", "L"});
+    return std::make_shared<Creature>("VAMPL", "Vampire Lord", 7, 10, 7, std::set<std::string>{"C", "L"});
   }
   else if (cardId == "ANGEL")
   {
-    return std::make_unique<Creature>("ANGEL", "Angel", 8, 9, 14, std::set<std::string>{"H"});
+    return std::make_shared<Creature>("ANGEL", "Angel", 8, 9, 14, std::set<std::string>{"H"});
   }
   else if (cardId == "DRAGN")
   {
-    return std::make_unique<Creature>("DRAGN", "Dragon", 8, 13, 10, std::set<std::string>{"B", "C"});
+    return std::make_shared<Creature>("DRAGN", "Dragon", 8, 13, 10, std::set<std::string>{"B", "C"});
   }
   else if (cardId == "SLAYR")
   {
-    return std::make_unique<Creature>("SLAYR", "Slayer", 8, 15, 6, std::set<std::string>{"F", "H"});
+    return std::make_shared<Creature>("SLAYR", "Slayer", 8, 15, 6, std::set<std::string>{"F", "H"});
   }
   else if (cardId == "D_GOD")
   {
-    return std::make_unique<Creature>("D_GOD", "Demi-God", 9, 15, 15, std::set<std::string>{"R", "U"});
+    return std::make_shared<Creature>("D_GOD", "Demi-God", 9, 15, 15, std::set<std::string>{"R", "U"});
   }
   else if (cardId == "DEVIL")
   {
-    return std::make_unique<Creature>("DEVIL", "Devil", 9, 16, 7, std::set<std::string>{"B", "F"});
+    return std::make_shared<Creature>("DEVIL", "Devil", 9, 16, 7, std::set<std::string>{"B", "F"});
   }
 
   // ######################SPELLS #### WTF
   else if (cardId == "BTLCY")
   {
-    return std::make_unique<Spell>("BTLCY", "Battle Cry", 3, SpellType::GENERAL);
+    return std::make_shared<Spell>("BTLCY", "Battle Cry", 3, SpellType::GENERAL);
   }
   else if (cardId == "METOR")
   {
-    return std::make_unique<Spell>("METOR", "Meteor", 4, SpellType::GENERAL);
+    return std::make_shared<Spell>("METOR", "Meteor", 4, SpellType::GENERAL);
   }
   else if (cardId == "FIRBL")
   {
-    return std::make_unique<Spell>("FIRBL", "Fireball", 5, SpellType::GENERAL);
+    return std::make_shared<Spell>("FIRBL", "Fireball", 5, SpellType::GENERAL);
   }
   else if (cardId == "CLONE")
   {
-    return std::make_unique<CloneSpell>();
+    return std::make_shared<CloneSpell>();
   }
   else if (cardId == "CURSE")
   {
-    return std::make_unique<CurseSpell>();
+    return std::make_shared<CurseSpell>();
   }
   else if (cardId == "SHOCK")
   {
-    return std::make_unique<ShockSpell>(/*"SHOCK", "Shock", 1, SpellType::TARGET*/);
+    return std::make_shared<ShockSpell>(/*"SHOCK", "Shock", 1, SpellType::TARGET*/);
   }
   else if (cardId == "MOBLZ")
   {
-    return std::make_unique<MobilizeSpell>();
+    return std::make_shared<MobilizeSpell>();
   }
   else if (cardId == "RRUSH")
   {
-    return std::make_unique<RapidRushSpell>();
+    return std::make_shared<RapidRushSpell>();
   }
   else if (cardId == "SHILD")
   {
-    return std::make_unique<ShieldSpell>();
+    return std::make_shared<ShieldSpell>();
   }
   else if (cardId == "AMPUT")
   {
-    return std::make_unique<AmputateSpell>();
+    return std::make_shared<AmputateSpell>();
   }
   else if (cardId == "FINAL")
   {
-    return std::make_unique<FinalActSpell>();
+    return std::make_shared<FinalActSpell>();
   }
   else if (cardId == "LYLTY")
   {
-    return std::make_unique<LoyaltySpell>();
+    return std::make_shared<LoyaltySpell>();
   }
   else if (cardId == "ZMBFY")
   {
-    return std::make_unique<ZombifySpell>();
+    return std::make_shared<ZombifySpell>();
   }
   else if (cardId == "BLOOD")
   {
-    return std::make_unique<BloodlustSpell>();
+    return std::make_shared<BloodlustSpell>();
   }
   else if (cardId == "MEMRY")
   {
-    return std::make_unique<Spell>("MEMRY", "Heroic Memory", -1, SpellType::GRAVEYARD, true);
+    return std::make_shared<Spell>("MEMRY", "Heroic Memory", -1, SpellType::GRAVEYARD, true);
   }
   else if (cardId == "REVIV")
   {
-    return std::make_unique<Spell>("REVIV", "Revive", 2, SpellType::GRAVEYARD);
+    return std::make_shared<Spell>("REVIV", "Revive", 2, SpellType::GRAVEYARD);
   }
 
   // ############# TODO some THROW ERR BUT NOT SURE IF POSSIBLE SINCE MAGIC NUMBER

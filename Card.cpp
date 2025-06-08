@@ -29,11 +29,6 @@ int Card::getManaCost() const
   return mana_cost_;
 }
 
-bool Card::hasVariablemanaCost() const
-{
-  return variable_mana_cost_;
-}
-
 // makes a 2d array that then can be returned to print whatever is in the array line
 // not the nicest and pretty ressource intensive
 void Card::printCardAtLine(int line) const

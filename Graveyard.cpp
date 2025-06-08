@@ -5,7 +5,7 @@ Graveyard::Graveyard()
 {
 }
 
-void Graveyard::addCard(std::unique_ptr<Creature> card)
+void Graveyard::addCard(std::shared_ptr<Creature> card)
 {
   cards_.push_back(std::move(card));
 }
@@ -48,7 +48,7 @@ bool Graveyard::isEmpty() const
   return cards_.empty();
 }
 
-const std::vector<std::unique_ptr<Creature>> &Graveyard::getCreaturesInGraveyard() const
+const std::vector<std::shared_ptr<Creature>> &Graveyard::getCreaturesInGraveyard() const
 {
   return cards_;
 }

@@ -29,7 +29,7 @@ bool CreatureCommand::execute(Game &game, Player &player)
   std::transform(slot_str.begin(), slot_str.end(), slot_str.begin(),
                  [](unsigned char c) { return static_cast<char>(std::toupper(c)); });
 
-  std::unique_ptr<Card> temp_card = CardMarket::makeCard(card_id);
+  auto temp_card = CardMarket::makeCard(card_id);
   if (!temp_card)
   {
     game.printMessage("E_INVALID_CARD");

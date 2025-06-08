@@ -2,6 +2,7 @@
 #define SPELL_HPP
 
 #include "Card.hpp"
+#include <memory>
 #include <string>
 
 class Game;
@@ -33,7 +34,7 @@ public:
 
   //add this back in when all spells are there
   //virtual void cast(Game& game, Player &player_casting_spell, Creature *target_creature) = 0;
-  virtual void cast(Game&, Player&, Creature*) //remove this when all spells are in todo
+  virtual void cast(Game&, Player&, std::shared_ptr<Creature>) //remove this when all spells are in todo
   {
   }
 

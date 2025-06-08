@@ -30,9 +30,9 @@ private:
 
   bool redraw_disabled_;
 
-  std::vector<Creature *> field_zone_;
-  std::vector<Creature *> battle_zone_;
-  std::vector<std::unique_ptr<Card>> onboard_cards_;
+  std::vector<std::shared_ptr<Creature>> field_zone_;
+  std::vector<std::shared_ptr<Creature>> battle_zone_;
+  std::vector<std::shared_ptr<Card>> onboard_cards_;
 
 public:
   static constexpr int ZONE_SIZE_ = 7;
@@ -60,14 +60,14 @@ public:
   // @param card - pointer to the creature card
   // @param slot - index of field zone that the creature card will be placed
   //
-  void playCreature(Card *card, int slot, const Game &game);
+  void playCreature(std::shared_ptr<Card> card, int slot, const Game &game);
 
   //------------------------------------------------------------------------------------------------------------------
   // This function plays a spell card and destroys it after
   //
   // @param card - pointer to the spell card
   //
-  void playSpell(Card *card);
+  void playSpell(std::shared_ptr<Card> card);
 
   //------------------------------------------------------------------------------------------------------------------
   // This function reduces the player's health
@@ -126,7 +126,7 @@ public:
   //
   // @param creature - creature card to be added to the graveyard
   //
-  void addToGraveyard(std::unique_ptr<Creature> creature);
+  void addToGraveyard(std::shared_ptr<Creature> creature);
 
   //------------------------------------------------------------------------------------------------------------------
   // This function places a creature to the specific field zone slot
@@ -134,7 +134,7 @@ public:
   // @param creature - pointer to the creature to be placed
   // @param fieldSlot - index of field zone that creature will be placed
   //
-  void placeCreatureToField(Creature *creature, int field_slot);
+  void placeCreatureToField(std::shared_ptr<Creature> creature, int field_slot);
 
   //------------------------------------------------------------------------------------------------------------------
   // This function moves a creature from field zone to battle zone
@@ -153,8 +153,8 @@ public:
 
   void handleEndOfTurnTraits(Game &game);
 
-  Creature *getFieldCreature(int slot);
-  Creature *getBattleCreature(int slot);
+  std::shared_ptr<Creature> getFieldCreature(int slot);
+  std::shared_ptr<Creature> getBattleCreature(int slot);
 
   void removeFieldCreature(int slot);
   void removeBattleCreature(int slot);
@@ -172,12 +172,12 @@ public:
   const Graveyard &getGraveyard() const;
   int getPlayerID() const;
 
-  std::vector<Creature *> &getFieldZone();
-  std::vector<Creature *> &getBattleZone();
+  std::vector<std::shared_ptr<Creature>> &getFieldZone();
+  std::vector<std::shared_ptr<Creature>> &getBattleZone();
 
   int getManaPoolSize() const;
 
-  std::vector<std::unique_ptr<Card>> &getCardsOnBoard();
+  std::vector<std::shared_ptr<Card>> &getCardsOnBoard();
 };
 
 #endif

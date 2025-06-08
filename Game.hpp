@@ -3,6 +3,7 @@
 
 #include "Config.hpp"
 #include "Player.hpp"
+#include <memory>
 class Game
 {
 public:
@@ -39,7 +40,7 @@ public:
   //
   void switchRoles();
 
-  void handleTurn(Player *currentPlayer);
+  void handleTurn(std::shared_ptr<Player> currentPlayer);
   void startBattlePhase();
 
   //------------------------------------------------------------------------------------------------------------------
@@ -52,42 +53,42 @@ public:
 
   void printDefenderBorder(int player_id);
   void printAttackerBorder(int player_id);
-  void printFieldZone(Player *player);
-  void printBattleZone(Player *player);
+  void printFieldZone(std::shared_ptr<Player> player);
+  void printBattleZone(std::shared_ptr<Player> player);
 
-  void resolveAttack(Creature *attacker, Creature *defender);
-  void deadCreature(Player *player, int slot);
+  void resolveAttack(std::shared_ptr<Creature> attacker, std::shared_ptr<Creature> defender);
+  void deadCreature(std::shared_ptr<Player> player, int slot);
 
-  void removeTemporaryCreatures(Player *player);
+  void removeTemporaryCreatures(std::shared_ptr<Player> player);
 
-  void reviveUndying(Player *player);
+  void reviveUndying(std::shared_ptr<Player> player);
   bool getPrintBoardActive() const;
 
   const Config &getConfig() const;
   int getRoundNumber() const;
 
-  const Player *getPlayer1() const;
-  const Player *getPlayer2() const;
-  const Player *getAttacker() const;
-  const Player *getDefender() const;
+  const std::shared_ptr<Player> getPlayer1() const;
+  const std::shared_ptr<Player> getPlayer2() const;
+  const std::shared_ptr<Player> getAttacker() const;
+  const std::shared_ptr<Player> getDefender() const;
 
   // todo do the above ones need to be const or maybe can spell be done without const?
-  Player *getPlayer1();
-  Player *getPlayer2();
-  Player *getAttacker();
-  Player *getDefender();
+  std::shared_ptr<Player> getPlayer1();
+  std::shared_ptr<Player> getPlayer2();
+  std::shared_ptr<Player> getAttacker();
+  std::shared_ptr<Player> getDefender();
 
   // use this instead of the faulty functrions which dont transfer uniq ptr
   // set health to 0 - call
   void getRidOfDeadCreatures();
-  void remCreature(Player *player, Creature *creature, int slot, bool isFieldZone);
+  void remCreature(std::shared_ptr<Player> player, std::shared_ptr<Creature> creature, int slot, bool isFieldZone);
   void handleGameEnding();
 
 private:
-  std::unique_ptr<Player> player1_;
-  std::unique_ptr<Player> player2_;
-  Player *attacker_;
-  Player *defender_;
+  std::shared_ptr<Player> player1_;
+  std::shared_ptr<Player> player2_;
+  std::shared_ptr<Player> attacker_;
+  std::shared_ptr<Player> defender_;
   int current_round_;
   const Config &config_;
   bool game_ending_;
