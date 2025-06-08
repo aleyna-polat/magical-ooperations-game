@@ -4,24 +4,24 @@ Deck::Deck()
 {
 }
 
-Deck::Deck(std::deque<std::unique_ptr<Card>> &&c)
+Deck::Deck(std::deque<std::shared_ptr<Card>> &&c)
   : cards_(std::move(c))
 {
 }
 
-std::unique_ptr<Card> Deck::draw()
+std::shared_ptr<Card> Deck::draw()
 {
   if (cards_.empty())
   {
     return nullptr;
   }
 
-  std::unique_ptr<Card> firstCard = std::move(cards_.front());
+  std::shared_ptr<Card> firstCard = std::move(cards_.front());
   cards_.pop_front();
   return firstCard;
 }
 
-void Deck::addCardToBottom(std::unique_ptr<Card> card)
+void Deck::addCardToBottom(std::shared_ptr<Card> card)
 {
   if (card)
   {

@@ -10,7 +10,7 @@ Revive::Revive()
 
 Revive::~Revive() = default;
 
-void Revive::cast(Game &, Player &caster, Creature *)
+void Revive::cast(Game &, Player &caster, std::shared_ptr<Creature>)
 {
 //
 }

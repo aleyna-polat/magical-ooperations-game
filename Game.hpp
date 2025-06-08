@@ -55,7 +55,7 @@ public:
   void printFieldZone(Player *player);
   void printBattleZone(Player *player);
 
-  void resolveAttack(Creature *attacker, Creature *defender);
+  void resolveAttack(std::shared_ptr<Creature> attacker, std::shared_ptr<Creature> defender);
   void deadCreature(Player *player, int slot);
 
   void removeTemporaryCreatures(Player *player);
@@ -80,7 +80,7 @@ public:
   // use this instead of the faulty functrions which dont transfer uniq ptr
   // set health to 0 - call
   void getRidOfDeadCreatures();
-  void remCreature(Player *player, Creature *creature, int slot, bool isFieldZone);
+  void remCreature(Player *player, std::shared_ptr<Creature> creature, int slot, bool isFieldZone);
   void handleGameEnding();
 
 private:

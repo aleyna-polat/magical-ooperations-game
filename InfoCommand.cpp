@@ -31,7 +31,7 @@ bool InfoCommand::execute(Game &game, Player &player)
     c = toupper(c);
   }
 
-  std::unique_ptr<Card> card_ptr = CardMarket::makeCard(card_id);
+  auto card_ptr = CardMarket::makeCard(card_id);
 
   if (!card_ptr)
   {
@@ -41,7 +41,7 @@ bool InfoCommand::execute(Game &game, Player &player)
 
   game.printMessage("D_BORDER_INFO");
   std::string mana_cost_string;
-  if (card_ptr->hasVariablemanaCost())
+  if (card_ptr->getManaCost() == -1)
   {
     mana_cost_string = "XX";
   }

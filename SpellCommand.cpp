@@ -30,14 +30,14 @@ bool SpellCommand::execute(Game &game, Player &player)
                  [](unsigned char c) { return static_cast<char>(std::toupper(c)); });
   //int card_id = std::stoi(card_id_str);
 
-  std::unique_ptr<Card> test_card = CardMarket::makeCard(card_id_str);
+  auto test_card = CardMarket::makeCard(card_id_str);
   if(test_card == NULL)
   {
     game.printMessage("E_INVALID_CARD");
     return false; 
   }
 
-  Card* card_ptr = player.getHand().getCard(card_id_str);
+  auto card_ptr = player.getHand().getCard(card_id_str);
 
   if(card_ptr == NULL)
   {
@@ -51,7 +51,7 @@ bool SpellCommand::execute(Game &game, Player &player)
     return false;     
   }
 
-  Spell* spell = dynamic_cast<Spell*>(card_ptr);
+  auto spell = std::dynamic_pointer_cast<Spell>(card_ptr);
   if(spell == NULL)
   {
     game.printMessage("E_NOT_SPELL");
@@ -60,15 +60,15 @@ bool SpellCommand::execute(Game &game, Player &player)
 
   SpellType type;
 
-  if(dynamic_cast<TargetSpell*>(card_ptr) != NULL)
+  if (std::dynamic_pointer_cast<TargetSpell>(card_ptr) != nullptr)
   {
     type = SpellType::TARGET;
   }
-  else if(dynamic_cast<GeneralSpell*>(card_ptr) != NULL)
+  else if (std::dynamic_pointer_cast<GeneralSpell>(card_ptr) != nullptr)
   {
     type = SpellType::GENERAL;
   }
-  else if (dynamic_cast<GraveyardSpell*>(card_ptr) != NULL)
+  else if (std::dynamic_pointer_cast<GraveyardSpell>(card_ptr) != nullptr)
   {
     type = SpellType::GRAVEYARD;
   }
@@ -101,7 +101,7 @@ bool SpellCommand::execute(Game &game, Player &player)
       //todo E_TARGET_EMPTY check 
       //diff between own field/oponent etc this probably takes a few loc
       Player* target_site_player = &player;
-      Creature* target_creature;
+      std::shared_ptr<Creature> target_creature;
       bool hit_enemy_side = false;
       char field_to_hit = 'a';
       int slot = 0;
@@ -159,7 +159,7 @@ bool SpellCommand::execute(Game &game, Player &player)
         return false;
       }
 
-      TargetSpell* t_spell = static_cast<TargetSpell*>(spell);
+      auto t_spell = std::dynamic_pointer_cast<TargetSpell>(spell);
       //printf("\nwe are bfore cast\n");
       t_spell->cast(game, player, target_creature);
       //printf("\nwe are past cast\n");

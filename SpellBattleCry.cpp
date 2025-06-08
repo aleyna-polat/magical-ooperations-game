@@ -11,7 +11,7 @@ BattleCry::BattleCry()
 
 BattleCry::~BattleCry() = default;
 
-void BattleCry::cast(Game &game, Player &caster, Creature* /*silence wench*/)
+void BattleCry::cast(Game &game, Player &caster, std::shared_ptr<Creature> /*silence wench*/)
 {
   //todo but needs set attack in creature
 }

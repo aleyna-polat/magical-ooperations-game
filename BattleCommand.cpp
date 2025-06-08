@@ -55,7 +55,7 @@ bool BattleCommand::execute(Game &game, Player &player)
 
   std::string f_slot = field_str.substr(1);
   int slot = std::stoi(f_slot) - 1;
-  Creature* creature = player.getFieldCreature(slot);
+  auto creature = player.getFieldCreature(slot);
   if (!creature)
   {
     game.printMessage("E_FIELD_EMPTY");
