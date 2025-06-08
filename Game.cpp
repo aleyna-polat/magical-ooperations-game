@@ -4,6 +4,7 @@
 #include "CommandParser.hpp"
 #include "Config.hpp"
 #include "Player.hpp"
+#include <algorithm>
 #include <fstream>
 #include <iostream>
 #include <memory>
@@ -156,28 +157,9 @@ void Game::printBattleZone(Player *player)
   }
 }
 
-void Game::runGame()
+void Game::handleGameEnding()
 {
-  attacker_ = player1_.get();
-  defender_ = player2_.get();
-
-  for (int i = 0; i < 6; i++)
-  {
-    attacker_->drawCard();
-    defender_->drawCard();
-  }
-
-  while (!game_ending_)
-  {
-    nextRound();
-    if (quit_req_by_user_)
-    {
-      return;
-    }
-    game_ending_ = checkGameOver();
-  }
-
-  printf("\n");
+  std::cout << std::endl;
   printMessage("D_BORDER_GAME_END");
 
   Player *winner = nullptr;
@@ -261,6 +243,30 @@ void Game::runGame()
   }
 }
 
+void Game::runGame()
+{
+  constexpr int N_STARTING_CARDS = 6;
+  attacker_ = player1_.get();
+  defender_ = player2_.get();
+
+  for (int i = 0; i < N_STARTING_CARDS; i++)
+  {
+    attacker_->drawCard();
+    defender_->drawCard();
+  }
+
+  while (!game_ending_)
+  {
+    nextRound();
+    if (quit_req_by_user_)
+    {
+      return;
+    }
+    game_ending_ = checkGameOver();
+  }
+  handleGameEnding();
+}
+
 bool Game::checkGameOver()
 {
   if (game_ending_ == true) // this isnt a nice solution but game ending is used weirdly
@@ -297,12 +303,8 @@ void Game::nextRound()
 
   if (current_round_ % 2 != 0)
   {
-    // attacker_ = player1_.get();
-    // defender_ = player2_.get();
     player1_->increaseManaPool(1);
     player2_->increaseManaPool(1);
-    // player1_->refillMana(); allready done by increasemanapool
-    // player2_->refillMana();
   }
 
   if (current_round_ % 4 == 1 || current_round_ % 4 == 0)
@@ -367,14 +369,14 @@ void Game::switchRoles()
   std::swap(attacker_, defender_);
 }
 
-void Game::handleTurn(Player *currentPlayer)
+void Game::handleTurn(Player *current_player)
 {
   std::string input;
 
   while (!game_ending_)
   {
     std::cout << "\nP";
-    if (currentPlayer == player1_.get())
+    if (current_player == player1_.get())
     {
       std::cout << "1";
     }
