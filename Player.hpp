@@ -32,10 +32,10 @@ private:
 
   std::vector<Creature *> field_zone_;
   std::vector<Creature *> battle_zone_;
-  static const int ZONE_SIZE_ = 7;
   std::vector<std::unique_ptr<Card>> onboard_cards_;
 
 public:
+  static constexpr int ZONE_SIZE_ = 7;
   // Constructor with initialization list
   //
   // @param init_health - starting health
@@ -167,7 +167,7 @@ public:
 
   const Deck &getDeck() const;
   const Hand &getHand() const;
-  Hand &getHandNonConst(); //todo this is a quick but ugly fix
+  Hand &getHandNonConst(); // todo this is a quick but ugly fix
 
   const Graveyard &getGraveyard() const;
   int getPlayerID() const;
@@ -177,8 +177,7 @@ public:
 
   int getManaPoolSize() const;
 
-  std::vector<std::unique_ptr<Card>>& getCardsOnBoard();
-
+  std::vector<std::unique_ptr<Card>> &getCardsOnBoard();
 };
 
 #endif
