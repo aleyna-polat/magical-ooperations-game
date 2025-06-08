@@ -22,11 +22,11 @@ Creature *Graveyard::getCard(const std::string &cardID) const
   return nullptr;
 }
 
-bool Graveyard::removeCard(std::unique_ptr<Creature> card)
+bool Graveyard::removeCard(Creature *card)
 {
   for (auto i = cards_.begin(); i != cards_.end(); i++)
   {
-    if (*i == card)
+    if (i->get() == card)
     {
       cards_.erase(i);
       return true;

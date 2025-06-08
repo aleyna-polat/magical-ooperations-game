@@ -45,7 +45,7 @@ public:
   // @param card - pointer to the creature to be removed
   // @return true if the card is found and removed, false otherwise
   //
-  bool removeCard(std::unique_ptr<Creature> card);
+  bool removeCard(Creature *card);
 
   //------------------------------------------------------------------------------------------------------------------
   // This function prints all creature cards in the graveyard
