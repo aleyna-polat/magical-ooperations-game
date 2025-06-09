@@ -157,7 +157,7 @@ std::shared_ptr<Card> CardMarket::makeCard(const std::string &cardId)
   }
   else if (cardId == "METOR")
   {
-    return std::make_shared<Spell>("METOR", "Meteor", 4, SpellType::GENERAL);
+    return std::make_shared<MeteorSpell>();
   }
   else if (cardId == "FIRBL")
   {
