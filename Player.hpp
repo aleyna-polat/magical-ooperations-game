@@ -170,6 +170,7 @@ public:
   Hand &getHandNonConst(); // todo this is a quick but ugly fix
 
   const Graveyard &getGraveyard() const;
+  Graveyard &getGraveyardNonConst();
   int getPlayerID() const;
 
   std::vector<std::shared_ptr<Creature>> &getFieldZone();

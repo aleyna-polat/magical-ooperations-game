@@ -178,12 +178,31 @@ bool SpellCommand::execute(Game &game, Player &player)
 
     if (type == SpellType::GRAVEYARD)
     {
-      Creature *creature = player.getGraveyard().getCard(target_or_graveyard_str);
+      auto creature = player.getGraveyardNonConst().getCard(target_or_graveyard_str);
       if (creature == NULL)
       {
         game.printMessage("E_NOT_IN_GRAVEYARD");
         return false;
       }
+
+      int cost = card_ptr->getManaCost();  
+      if(cost == -1)
+      {
+        cost = ((creature->getManaCost() + 1)/ 2);
+      }
+
+      if (player.getMana() < cost)
+      {
+        game.printMessage("E_NOT_ENOUGH_MANA");
+        return false;
+      }
+      auto grave_spell = std::dynamic_pointer_cast<GraveyardSpell>(spell);
+
+      grave_spell->cast(game, player, creature);
+
+      player.getHandNonConst().removeCard(card_ptr);
+
+      player.reduceMana(cost);
     }
   }
 

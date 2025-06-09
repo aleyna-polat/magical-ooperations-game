@@ -339,6 +339,11 @@ const Graveyard &Player::getGraveyard() const
   return graveyard_;
 }
 
+Graveyard &Player::getGraveyardNonConst()
+{
+  return graveyard_;
+}
+
 std::vector<std::shared_ptr<Creature>> &Player::getFieldZone()
 {
   return field_zone_;

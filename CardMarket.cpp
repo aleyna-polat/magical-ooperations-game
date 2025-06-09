@@ -4,6 +4,7 @@
 #include "Spell.hpp"
 #include "TargetSpellsAll.hpp"
 #include "GeneralSpellsAll.hpp"
+#include "GraveyardSpellAll.hpp"
 
 // TODO
 // i know this isnt an unordered map or something nicer
@@ -209,7 +210,7 @@ std::shared_ptr<Card> CardMarket::makeCard(const std::string &cardId)
   }
   else if (cardId == "MEMRY")
   {
-    return std::make_shared<Spell>("MEMRY", "Heroic Memory", -1, SpellType::GRAVEYARD, true);
+    return std::make_shared<HeroicMemorySpell>();
   }
   else if (cardId == "REVIV")
   {
