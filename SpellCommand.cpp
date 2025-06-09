@@ -197,6 +197,7 @@ bool SpellCommand::execute(Game &game, Player &player)
     if (player.getMana() < card_ptr->getManaCost())
     {
       game.printMessage("E_NOT_ENOUGH_MANA");
+      return false;
     }
 
     auto g_spell = std::dynamic_pointer_cast<GeneralSpell>(spell);
