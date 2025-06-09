@@ -116,11 +116,11 @@ class FireballSpell : public GeneralSpell
         }
         if(f_creature)
         {
-          f_creature->takeDamage(3);
+          f_creature->takeDamage(2);
         }
         if(b_creature)
         {
-          b_creature->takeDamage(3);
+          b_creature->takeDamage(2);
         }
       }
     }
