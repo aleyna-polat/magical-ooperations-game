@@ -15,7 +15,7 @@ bool QuitCommand::execute(Game &game, Player &player)
   (void)player;
   if (!params_.empty())
   {
-    game.printMessage("E_UNKNOWN_COMMAND");
+    game.printMessage("E_INVALID_PARAM_COUNT");
     return false;
   }
   game.setGameEnding(true);

@@ -32,14 +32,13 @@ bool Player::drawCard()
   return false;
 }
 
-
 void Player::playCreature(std::shared_ptr<Card> card, int slot, const Game &game)
 {
   std::shared_ptr<Card> owned = hand_.removeCard(card);
-  auto creature= std::dynamic_pointer_cast<Creature>(owned);
+  auto creature = std::dynamic_pointer_cast<Creature>(owned);
 
   creature->setRoundPlayed(game.getCurrentRound());
-  
+
   field_zone_[slot] = creature;
   onboard_cards_.push_back(std::move(owned));
   reduceMana(creature->getManaCost());
@@ -51,13 +50,17 @@ void Player::playCreature(std::shared_ptr<Card> card, int slot, const Game &game
   reduceMana(card->getManaCost());*/
 }
 
-void Player::playSpell(std::shared_ptr<Card>card)
+void Player::playSpell(std::shared_ptr<Card> card)
 {
   if (card == nullptr || card->getManaCost() > current_mana_)
+  {
     return;
+  }
   auto spell = std::dynamic_pointer_cast<Spell>(card);
   if (spell == nullptr)
+  {
     return;
+  }
 
   hand_.removeCard(card);
   reduceMana(card->getManaCost());
@@ -67,7 +70,9 @@ void Player::takeDamage(int amount)
 {
   health_ -= amount;
   if (health_ < 0)
+  {
     health_ = 0;
+  }
 }
 
 void Player::heal(int amount)
@@ -84,7 +89,9 @@ void Player::reduceMana(int amount)
 {
   current_mana_ -= amount;
   if (current_mana_ < 0)
+  {
     current_mana_ = 0;
+  }
 }
 
 void Player::increaseMana(int amount)
@@ -92,7 +99,7 @@ void Player::increaseMana(int amount)
   current_mana_ += amount;
 }
 
-void Player::increaseManaPool(int amount) //note left incmana because we will probably need it down the line
+void Player::increaseManaPool(int amount) // note left incmana because we will probably need it down the line
 {
   mana_pool_size_ += amount;
   current_mana_ = mana_pool_size_;
@@ -116,22 +123,29 @@ void Player::addToGraveyard(std::shared_ptr<Creature> creature)
 void Player::placeCreatureToField(std::shared_ptr<Creature> creature, int field_slot)
 {
   if (field_slot < 0 || field_slot >= ZONE_SIZE_ || field_zone_[field_slot] != nullptr)
+  {
     return;
-
+  }
   field_zone_[field_slot] = creature;
 }
 
 void Player::moveCreatureToBattle(int field_slot, int battle_slot, Game &game)
 {
   if (field_slot < 0 || battle_slot < 0 || field_slot >= ZONE_SIZE_ || battle_slot >= ZONE_SIZE_)
+  {
     return;
+  }
   if (field_zone_[field_slot] == nullptr || battle_zone_[battle_slot] != nullptr)
+  {
     return;
+  }
 
   std::shared_ptr<Creature> creature = field_zone_[field_slot];
 
   if (!creature)
+  {
     return;
+  }
 
   if (creature->getRoundPlayed() == game.getRoundNumber() && !creature->hasTrait("C"))
   {
@@ -224,7 +238,8 @@ bool Player::executeRedraw()
 
 void Player::handleEndOfTurnTraits(Game &game)
 {
-  auto handleCreatureTraits = [&](std::shared_ptr<Creature> current_creature, std::vector<std::shared_ptr<Creature> > &current_zone, int current_slot)
+  auto handleCreatureTraits = [&](std::shared_ptr<Creature> current_creature,
+                                  std::vector<std::shared_ptr<Creature>> &current_zone, int current_slot)
   {
     // handle Regenerate
     bool current_round_odd = (game.getRoundNumber() % 2) != 0;
@@ -267,27 +282,35 @@ void Player::handleEndOfTurnTraits(Game &game)
 std::shared_ptr<Creature> Player::getFieldCreature(int slot)
 {
   if (slot >= 0 && slot < ZONE_SIZE_)
+  {
     return field_zone_[slot];
+  }
   return nullptr;
 }
 
 std::shared_ptr<Creature> Player::getBattleCreature(int slot)
 {
   if (slot >= 0 && slot < ZONE_SIZE_)
+  {
     return battle_zone_[slot];
+  }
   return nullptr;
 }
 
 void Player::removeFieldCreature(int slot)
 {
   if (slot >= 0 && slot < ZONE_SIZE_)
+  {
     field_zone_[slot] = nullptr;
+  }
 }
 
 void Player::removeBattleCreature(int slot)
 {
   if (slot >= 0 && slot < ZONE_SIZE_)
+  {
     battle_zone_[slot] = nullptr;
+  }
 }
 
 int Player::getHealth() const
@@ -316,11 +339,11 @@ const Graveyard &Player::getGraveyard() const
   return graveyard_;
 }
 
-std::vector<std::shared_ptr<Creature> > &Player::getFieldZone()
+std::vector<std::shared_ptr<Creature>> &Player::getFieldZone()
 {
   return field_zone_;
 }
-std::vector<std::shared_ptr<Creature> > &Player::getBattleZone()
+std::vector<std::shared_ptr<Creature>> &Player::getBattleZone()
 {
   return battle_zone_;
 }
@@ -335,7 +358,7 @@ int Player::getPlayerID() const
   return player_id_;
 }
 
-std::vector<std::shared_ptr<Card>>& Player::getCardsOnBoard()
+std::vector<std::shared_ptr<Card>> &Player::getCardsOnBoard()
 {
   return onboard_cards_;
 }

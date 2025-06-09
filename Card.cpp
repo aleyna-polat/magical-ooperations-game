@@ -43,7 +43,9 @@ void Card::printCardAtLine(int line) const
   {
     int cost = getManaCost();
     if (cost < 10)
+    {
       current_str += '0';
+    }
     current_str += std::to_string(cost);
   }
   array[0] = current_str;

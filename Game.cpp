@@ -214,6 +214,7 @@ void Game::handleGameEnding()
   {
     printMessage("D_TIE");
     result_line = "It's a tie...\n";
+    printMessage("D_BORDER_D");
   }
   else
   {
@@ -300,6 +301,10 @@ void Game::nextRound()
 {
   current_round_++;
   checkGameOver();
+  if (game_ending_)
+  {
+    return;
+  }
 
   if (current_round_ % 2 != 0)
   {
@@ -420,7 +425,9 @@ void Game::startBattlePhase()
 
     auto attackersCard = attacker_->getBattleCreature(slot);
     if (!attackersCard)
+    {
       continue;
+    }
 
     auto defendersCard = defender_->getBattleCreature(slot);
 
@@ -430,7 +437,9 @@ void Game::startBattlePhase()
       printMessage("I_DIRECT");
       defender_->takeDamage(attackersCard->getCurrentAttack());
       if (checkGameOver())
+      {
         return;
+      }
       continue;
     }
 
@@ -450,7 +459,9 @@ void Game::startBattlePhase()
       {
         deadCreature(attacker_, slot);
         if (checkGameOver())
+        {
           return;
+        }
         continue;
       }
       printMessage("D_ATTACK_2");
@@ -465,7 +476,9 @@ void Game::startBattlePhase()
       {
         deadCreature(defender_, slot);
         if (checkGameOver())
+        {
           return;
+        }
         continue;
       }
       printMessage("D_ATTACK_2");
@@ -490,7 +503,9 @@ void Game::startBattlePhase()
     }
 
     if (checkGameOver())
+    {
       return;
+    }
   }
 
   printMessage("D_BORDER_BATTLE_END");

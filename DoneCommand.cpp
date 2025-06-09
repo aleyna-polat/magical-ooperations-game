@@ -18,5 +18,6 @@ bool DoneCommand::execute(Game &game, Player &player)
   }
 
   player.handleEndOfTurnTraits(game);
+  player.setRedraw(true);
   return true;
 }

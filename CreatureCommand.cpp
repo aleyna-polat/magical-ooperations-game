@@ -79,5 +79,6 @@ bool CreatureCommand::execute(Game &game, Player &player)
   std::string card_message_key = "I_" + chosen_card->getCardID();
   game.printMessage(card_message_key);
   player.playCreature(chosen_card, slot, game);
+  player.setRedraw(true);
   return false;
 }
