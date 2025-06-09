@@ -152,8 +152,14 @@ bool SpellCommand::execute(Game &game, Player &player)
       }
 
       int mana = player.getMana();
+      int mana_cost = card_ptr->getManaCost();
 
-      if (mana < card_ptr->getManaCost())
+      if (mana_cost == -1)
+      {
+        auto t_spell = std::dynamic_pointer_cast<TargetSpell>(spell);
+        mana_cost = t_spell->getManaCostTarget(target_creature);
+      }
+      if (mana < mana_cost)
       {
         game.printMessage("E_NOT_ENOUGH_MANA");
         return false;
@@ -166,7 +172,7 @@ bool SpellCommand::execute(Game &game, Player &player)
 
       player.getHandNonConst().removeCard(card_ptr);
       // printf("\nwe are rem card\n");
-      player.reduceMana(card_ptr->getManaCost());
+      player.reduceMana(mana_cost);
       //      printf("\nwe are past red mana\n");
     }
 

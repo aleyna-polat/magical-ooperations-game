@@ -3,7 +3,7 @@
 
 #include "Spell.hpp"
 #include <memory>
-//maybe include E for no target? todo
+// maybe include E for no target? todo
 
 class TargetSpell : public Spell
 {
@@ -12,9 +12,9 @@ public:
 
   virtual ~TargetSpell() override;
 
-
   void cast(Game &game, Player &caster, std::shared_ptr<Creature> target) override = 0;
-};
 
+  virtual int getManaCostTarget(std::shared_ptr<Creature> target) const;
+};
 
 #endif
