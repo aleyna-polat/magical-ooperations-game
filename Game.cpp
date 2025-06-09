@@ -48,7 +48,6 @@ Game::Game(const Config &config)
   printMessage("D_WELCOME");
   printMessage("D_BORDER_D");
 
-  std::cout << std::endl;
 }
 
 void Game::printMessage(const std::string &key) const
@@ -323,6 +322,7 @@ void Game::nextRound()
     defender_ = player1_;
   }
 
+  std::cout << std::endl;
   printMessage("D_BORDER_D");
   std::cout << "                                         ROUND " << current_round_ << std::endl;
   printMessage("D_BORDER_D");
@@ -519,7 +519,6 @@ void Game::startBattlePhase()
   reviveUndying(attacker_);
   reviveUndying(defender_);
 
-  std::cout << std::endl;
 }
 
 void Game::resolveAttack(std::shared_ptr<Creature> attacker, std::shared_ptr<Creature> defender)
