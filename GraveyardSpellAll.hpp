@@ -46,6 +46,27 @@ public:
   
 };
 
+class ReviveSpell : public GraveyardSpell
+{
+public:
+  ReviveSpell()
+    : GraveyardSpell("REVIV", "Revive", 2, false)
+  {
+  }
+
+  ~ReviveSpell() override = default;
+
+  void cast(Game &game, Player &caster, std::shared_ptr<Creature> target) override
+  {
+    game.printMessage("I_REVIV");
+    caster.getGraveyardNonConst().removeCard(target.get()); //todo shared ptr
+    target->resetToBase();
+    caster.getHandNonConst().addCard(target);
+
+  }
+  
+};
+
 
 
 

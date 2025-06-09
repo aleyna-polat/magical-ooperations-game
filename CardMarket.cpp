@@ -214,7 +214,7 @@ std::shared_ptr<Card> CardMarket::makeCard(const std::string &cardId)
   }
   else if (cardId == "REVIV")
   {
-    return std::make_shared<Spell>("REVIV", "Revive", 2, SpellType::GRAVEYARD);
+    return std::make_shared<ReviveSpell>();
   }
 
   // ############# TODO some THROW ERR BUT NOT SURE IF POSSIBLE SINCE MAGIC NUMBER
