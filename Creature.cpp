@@ -174,3 +174,9 @@ int Creature::getRoundPlayed() const
 {
   return round_played_;
 }
+
+void Creature::increaseAttack(int amount)
+{
+  current_attack_ += amount;
+  //todo can a attack heal? if it goes negative? or just set 0?
+}
