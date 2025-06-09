@@ -161,7 +161,7 @@ std::shared_ptr<Card> CardMarket::makeCard(const std::string &cardId)
   }
   else if (cardId == "FIRBL")
   {
-    return std::make_shared<Spell>("FIRBL", "Fireball", 5, SpellType::GENERAL);
+    return std::make_shared<FireballSpell>();
   }
   else if (cardId == "CLONE")
   {

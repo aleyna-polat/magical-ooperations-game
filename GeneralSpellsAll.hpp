@@ -86,6 +86,46 @@ class MeteorSpell : public GeneralSpell
     }
 };
 
+class FireballSpell : public GeneralSpell
+{
+  public:
+    FireballSpell()
+      : GeneralSpell("FIRBL", "Fireball", 5)
+    {
+    }
+
+    ~FireballSpell() override = default;
+
+    void cast(Game &game, Player &caster, std::shared_ptr<Creature>) override
+    {
+      game.printMessage("I_FIRBL");
+      for(int i = 0; i < caster.ZONE_SIZE_; i++)
+      {
+        std::shared_ptr<Creature> f_creature;
+        std::shared_ptr<Creature> b_creature;
+
+        if(caster.getPlayerID() == 1)
+        {
+          f_creature = game.getPlayer2()->getFieldCreature(i);
+          b_creature = game.getPlayer2()->getBattleCreature(i);
+        }
+        else
+        {
+          f_creature = game.getPlayer1()->getFieldCreature(i);
+          b_creature = game.getPlayer1()->getBattleCreature(i);          
+        }
+        if(f_creature)
+        {
+          f_creature->takeDamage(3);
+        }
+        if(b_creature)
+        {
+          b_creature->takeDamage(3);
+        }
+      }
+    }
+};
+
 
 
 #endif
