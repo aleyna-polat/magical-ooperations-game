@@ -1,9 +1,9 @@
 #include "Creature.hpp"
 #include "Card.hpp"
+#include <array>
 #include <iostream>
 #include <set>
 #include <string>
-#include <array>  
 Creature::Creature(const std::string &card_ID, const std::string &card_name, int mana_cost, int base_attack,
                    int base_health, const std::set<std::string> &base_traits)
   : Card(card_ID, card_name, mana_cost)
@@ -173,4 +173,23 @@ void Creature::setRoundPlayed(int round)
 int Creature::getRoundPlayed() const
 {
   return round_played_;
+}
+
+void Creature::increaseAttack(int amount)
+{
+  current_attack_ += amount;
+}
+
+void Creature::setCurrentHealth(int value)
+{
+  current_health_ = value;
+  if (current_health_ < 0)
+  {
+    current_health_ = 0;
+  }
+}
+
+void Creature::setCurrentAttack(int value)
+{
+  current_attack_ = value;
 }

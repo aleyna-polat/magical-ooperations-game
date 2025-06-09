@@ -47,6 +47,10 @@ public:
 
   void setRoundPlayed(int round);
   int getRoundPlayed() const;
+
+  void increaseAttack(int amount);
+  void setCurrentHealth(int value);
+  void setCurrentAttack(int value);
 };
 
 #endif // !CREATURE_HPP
