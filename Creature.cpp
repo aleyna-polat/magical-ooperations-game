@@ -193,3 +193,6 @@ void Creature::setCurrentAttack(int value)
 {
   current_attack_ = value;
 }
+
+//todo can a attack heal? if it goes negative? or just set 0?
+

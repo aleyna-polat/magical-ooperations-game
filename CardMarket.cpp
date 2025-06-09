@@ -3,6 +3,7 @@
 #include "Creature.hpp"
 #include "Spell.hpp"
 #include "TargetSpellsAll.hpp"
+#include "GeneralSpellsAll.hpp"
 
 // TODO
 // i know this isnt an unordered map or something nicer
@@ -152,7 +153,7 @@ std::shared_ptr<Card> CardMarket::makeCard(const std::string &cardId)
   // ######################SPELLS #### WTF
   else if (cardId == "BTLCY")
   {
-    return std::make_shared<Spell>("BTLCY", "Battle Cry", 3, SpellType::GENERAL);
+    return std::make_shared<BattleCrySpell>();
   }
   else if (cardId == "METOR")
   {

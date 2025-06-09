@@ -194,6 +194,18 @@ bool SpellCommand::execute(Game &game, Player &player)
       game.printMessage("E_INVALID_PARAM_COUNT_SPELL");
       return false;
     }
+    if (player.getMana() < card_ptr->getManaCost())
+    {
+      game.printMessage("E_NOT_ENOUGH_MANA");
+    }
+
+    auto g_spell = std::dynamic_pointer_cast<GeneralSpell>(spell);
+
+    g_spell->cast(game, player, NULL);
+
+    player.getHandNonConst().removeCard(card_ptr);
+
+    player.reduceMana(card_ptr->getManaCost());
   }
 
   player.setRedraw(true);
