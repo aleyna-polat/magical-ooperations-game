@@ -30,15 +30,8 @@ bool BattleCommand::execute(Game &game, Player &player)
   std::transform(battle_str.begin(), battle_str.end(), battle_str.begin(),
                  [](unsigned char c) { return static_cast<char>(std::toupper(c)); });
 
-  const std::regex field("O?F[1-7]");
-  if (!std::regex_match(field_str, field))
-  {
-    game.printMessage("E_INVALID_SLOT");
-    return false;
-  }
-
-  const std::regex battle("O?B[1-7]");
-  if (!std::regex_match(battle_str, battle))
+  const std::regex slot_pattern("O?(F|B)[1-7]");
+  if (!std::regex_match(field_str, slot_pattern) || !std::regex_match(battle_str, slot_pattern))
   {
     game.printMessage("E_INVALID_SLOT");
     return false;
