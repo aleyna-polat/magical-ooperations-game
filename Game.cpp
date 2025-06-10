@@ -17,6 +17,8 @@ Game::Game(const Config &config)
   , config_(config)
   , game_ending_(false)
   , print_board_(true)
+  , quit_req_by_user_(false)
+  , empty_deck_by_(EmptyDeckBy::None)
 
 {
   int init_health = config_.getInitialHealth();
@@ -47,7 +49,6 @@ Game::Game(const Config &config)
   printMessage("D_BORDER_D");
   printMessage("D_WELCOME");
   printMessage("D_BORDER_D");
-
 }
 
 void Game::printMessage(const std::string &key) const
@@ -178,18 +179,17 @@ void Game::handleGameEnding()
     printMessage("D_END_PLAYER_DEFEATED");
     winner = attacker_.get();
   }
-  else if (attacker_->getDeck().isEmpty() || defender_->getDeck().isEmpty())
+  else if (empty_deck_by_ == EmptyDeckBy::Attacker)
   {
     printMessage("D_END_DRAW_CARD");
-    if (attacker_->getDeck().isEmpty())
-    {
-      winner = defender_.get();
-    }
-    else if (defender_->getDeck().isEmpty())
-    {
-      winner = attacker_.get();
-    }
+    winner = defender_.get();
   }
+  else if (empty_deck_by_ == EmptyDeckBy::Defender)
+  {
+    printMessage("D_END_DRAW_CARD");
+    winner = attacker_.get();
+  }
+
   else if (current_round_ > config_.getMaxRounds())
   {
     printMessage("D_END_MAX_ROUNDS");
@@ -334,11 +334,13 @@ void Game::nextRound()
 
   if (!attacker_->drawCard())
   {
+    empty_deck_by_ = EmptyDeckBy::Attacker;
     setGameEnding(true);
     return;
   }
   if (!defender_->drawCard())
   {
+    empty_deck_by_ = EmptyDeckBy::Defender;
     setGameEnding(true);
     return;
   }
@@ -518,7 +520,6 @@ void Game::startBattlePhase()
 
   reviveUndying(attacker_);
   reviveUndying(defender_);
-
 }
 
 void Game::resolveAttack(std::shared_ptr<Creature> attacker, std::shared_ptr<Creature> defender)
@@ -615,7 +616,6 @@ void Game::reviveUndying(std::shared_ptr<Player> player)
 
   for (std::shared_ptr<Creature> creature : toRevive)
   {
-    bool placed = false;
     for (int i = 0; i < Player::ZONE_SIZE_; ++i)
     {
       if (!field[i])
@@ -624,7 +624,7 @@ void Game::reviveUndying(std::shared_ptr<Player> player)
         creature->removeTrait("U");
         field[i] = creature;
         printMessage("I_UNDYING");
-        placed = true;
+        player->getGraveyardNonConst().removeCard(creature.get());
         break;
       }
     }
