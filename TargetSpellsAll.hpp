@@ -175,7 +175,7 @@ public:
     {
       auto first = traits.begin();
       target->removeTrait(*first);
-      game.printMessage("I_AMPUTATE");
+      game.printMessage("I_AMPUT");
     }
   }
 };
