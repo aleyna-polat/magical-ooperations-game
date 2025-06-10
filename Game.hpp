@@ -4,6 +4,13 @@
 #include "Config.hpp"
 #include "Player.hpp"
 #include <memory>
+
+enum class EmptyDeckBy {
+  None,
+  Attacker,
+  Defender
+};
+
 class Game
 {
 public:
@@ -93,7 +100,8 @@ private:
   const Config &config_;
   bool game_ending_;
   bool print_board_;
-  bool quit_req_by_user_ = false;
+  bool quit_req_by_user_;
+  EmptyDeckBy empty_deck_by_;
 };
 
 #endif // !GAME_HPP
