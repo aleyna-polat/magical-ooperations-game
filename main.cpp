@@ -11,7 +11,7 @@ int main(int argc, char *argv[])
 {
   if (argc != 3)
   {
-    std::cout << "[ERROR]\n";//Wrong number of parameters.
+    std::cout << "[ERROR] Wrong number of parameters.\n";
     return 2;
   }
 
@@ -34,7 +34,7 @@ int main(int argc, char *argv[])
   }
   catch (const std::bad_alloc &e)
   {
-    std::cout << "[ERROR]\n";// Not enough memory!
+    std::cout << "[ERROR] Not enough memory!\n";
     return 1;
   }
   return 0;
