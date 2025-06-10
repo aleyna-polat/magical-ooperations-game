@@ -257,8 +257,7 @@ void Player::handleEndOfTurnTraits(Game &game)
       game.printMessage("I_POISONED");
       if (current_creature->getCurrentHealth() <= 0)
       {
-        // TODO move to Graveyard
-        current_zone[current_slot] = nullptr;
+        game.getRidOfDeadCreatures();
       }
     }
   };
