@@ -147,17 +147,14 @@ void Player::moveCreatureToBattle(int field_slot, int battle_slot, Game &game)
     return;
   }
 
-  if (creature->getRoundPlayed() == game.getRoundNumber() && !creature->hasTrait("C"))
+  if (creature->getRoundPlayed() == game.getRoundNumber() && !creature->hasTrait("H"))
   {
-    if (creature->hasTrait("H"))
-    {
-      game.printMessage("I_HASTE");
-    }
-    else
-    {
-      game.printMessage("E_CREATURE_CANNOT_BATTLE");
-      return;
-    }
+    game.printMessage("E_CREATURE_CANNOT_BATTLE");
+    return;
+  }
+  if (creature->getRoundPlayed() == game.getRoundNumber() && creature->hasTrait("H"))
+  {
+    game.printMessage("I_HASTE");
   }
 
   battle_zone_[battle_slot] = field_zone_[field_slot];
@@ -194,14 +191,21 @@ void Player::returnCreaturesToField()
   {
     if (battle_zone_[i] != nullptr)
     {
+      bool moved = false;
       for (int j = 0; j < ZONE_SIZE_; ++j)
       {
         if (field_zone_[j] == nullptr)
         {
           field_zone_[j] = battle_zone_[i];
           battle_zone_[i] = nullptr;
+          moved = true;
           break;
         }
+      }
+      if (!moved)
+      {
+        graveyard_.addCard(battle_zone_[i]);
+        battle_zone_[i] = nullptr;
       }
     }
   }
