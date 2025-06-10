@@ -27,15 +27,15 @@ int main(int argc, char *argv[])
     Game game(app_config);
     game.runGame();
   }
-  catch (const OOPException &e)
-  {
-    std::cout << e.what();
-    return e.exit_code();
-  }
   catch (const std::bad_alloc &e)
   {
     std::cout << "[ERROR] Not enough memory!\n";
     return 1;
+  }
+    catch (const OOPException &e)
+  {
+    std::cout << e.what();
+    return e.exit_code();
   }
   return 0;
 }
