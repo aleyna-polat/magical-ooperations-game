@@ -11,7 +11,7 @@ int main(int argc, char *argv[])
 {
   if (argc != 3)
   {
-    std::cout << "[ERROR] Wrong number of parameters.\n";
+    std::cout << "[ERROR]\n";//Wrong number of parameters.
     return 2;
   }
 
@@ -27,15 +27,15 @@ int main(int argc, char *argv[])
     Game game(app_config);
     game.runGame();
   }
-  catch (const std::bad_alloc &e)
-  {
-    std::cout << "[ERROR] Not enough memory!\n";
-    return 1;
-  }
-    catch (const OOPException &e)
+  catch (const OOPException &e)
   {
     std::cout << e.what();
     return e.exit_code();
+  }
+  catch (const std::bad_alloc &e)
+  {
+    std::cout << "[ERROR]\n";// Not enough memory!
+    return 1;
   }
   return 0;
 }

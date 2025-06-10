@@ -16,6 +16,6 @@ int OOPException::exit_code() const noexcept
 }
 
 ConfigException::ConfigException(const std::string &file_path)
-    : OOPException("[ERROR] Invalid file_path (" + file_path + ").\n", 3)
+    : OOPException("[ERROR]\n" /*Invalid file_path (" + file_path + ").*/, 3)
 {
 }
