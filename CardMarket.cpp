@@ -14,6 +14,8 @@
 // NOTE THE IF STATMENTS FOR THE FIRST FEW CARDS WERE DONE BY HAND
 // THE REST WITH CHAT GPT!!!!!!!!!
 
+//this function has over 80loc yes, we could refractor it but in this case it would make it less readable
+
 std::shared_ptr<Card> CardMarket::makeCard(const std::string &cardId)
 {
 

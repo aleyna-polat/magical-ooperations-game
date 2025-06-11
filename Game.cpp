@@ -161,7 +161,6 @@ void Game::handleGameEnding()
 {
   std::cout << std::endl;
   printMessage("D_BORDER_GAME_END");
-
   Player *winner = nullptr;
 
   if (attacker_->getHealth() <= 0 && defender_->getHealth() <= 0)
@@ -189,7 +188,6 @@ void Game::handleGameEnding()
     printMessage("D_END_DRAW_CARD");
     winner = attacker_.get();
   }
-
   else if (current_round_ > config_.getMaxRounds())
   {
     printMessage("D_END_MAX_ROUNDS");
@@ -207,7 +205,6 @@ void Game::handleGameEnding()
       winner = nullptr;
     }
   }
-
   std::string result_line;
   if (winner == nullptr)
   {
@@ -229,9 +226,7 @@ void Game::handleGameEnding()
     }
     printMessage("D_BORDER_D");
   }
-
   std::fstream file(config_.getGameConfigFilePath(), std::ios::in | std::ios::out | std::ios::app);
-
   if (!file.is_open())
   {
     printMessage("I_FILE_WRITE_FAILED");
@@ -416,23 +411,21 @@ void Game::handleTurn(std::shared_ptr<Player> current_player)
     }
   }
 }
+
 void Game::startBattlePhase()
 {
   std::cout << std::endl;
   printMessage("D_BORDER_BATTLE_PHASE");
   for (int slot = 0; slot < 7; ++slot)
   {
-    std::cout << "---------------------------------------- SLOT " << slot + 1 << " "
-              << "-----------------------------------------\n";
+    std::cout << "---------------------------------------- SLOT " << slot + 1 << " " << "-----------------------------------------\n";
 
     auto attackersCard = attacker_->getBattleCreature(slot);
     if (!attackersCard)
     {
       continue;
     }
-
     auto defendersCard = defender_->getBattleCreature(slot);
-
     // if there is no defender at the same slot
     if (!defendersCard)
     {
@@ -444,14 +437,11 @@ void Game::startBattlePhase()
       }
       continue;
     }
-
     // Fight between two creatures
     printMessage("I_FIGHT");
-
     // first strike trait control
     bool attackerFS = attackersCard->hasTrait("F");
     bool defenderFS = defendersCard->hasTrait("F");
-
     if (defenderFS && !attackerFS)
     {
       printMessage("D_ATTACK_1");
@@ -493,7 +483,6 @@ void Game::startBattlePhase()
       printMessage("D_ATTACK_2");
       resolveAttack(defendersCard, attackersCard);
     }
-
     // cleanup
     if (attackersCard->getCurrentHealth() <= 0)
     {
@@ -503,21 +492,16 @@ void Game::startBattlePhase()
     {
       deadCreature(defender_, slot);
     }
-
     if (checkGameOver())
     {
       return;
     }
   }
-
   printMessage("D_BORDER_BATTLE_END");
-
   removeTemporaryCreatures(attacker_);
   removeTemporaryCreatures(defender_);
-
   attacker_->returnCreaturesToField();
   defender_->returnCreaturesToField();
-
   reviveUndying(attacker_);
   reviveUndying(defender_);
 }

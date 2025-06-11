@@ -11,6 +11,7 @@ class SpellCommand : public Command
 public:
   SpellCommand(const std::vector<std::string> &params);
   bool execute(Game &game, Player &player);
+  SpellType getSpellType(const std::shared_ptr<Card> &card);
 };
 
 #endif // !SPELL_COMMAND_HPP

@@ -58,25 +58,9 @@ bool SpellCommand::execute(Game &game, Player &player)
     return false;
   }
 
-  SpellType type;
+  SpellType type = getSpellType(card_ptr);
 
-  if (std::dynamic_pointer_cast<TargetSpell>(card_ptr) != nullptr)
-  {
-    type = SpellType::TARGET;
-  }
-  else if (std::dynamic_pointer_cast<GeneralSpell>(card_ptr) != nullptr)
-  {
-    type = SpellType::GENERAL;
-  }
-  else if (std::dynamic_pointer_cast<GraveyardSpell>(card_ptr) != nullptr)
-  {
-    type = SpellType::GRAVEYARD;
-  }
-  else
-  {
-    game.printMessage("E_NOT_SPELL"); // maybe? not sure how strong this implementation is for now tbh todo
-    return false;
-  }
+
 
   if (type == SpellType::TARGET || type == SpellType::GRAVEYARD)
   {
@@ -173,7 +157,7 @@ bool SpellCommand::execute(Game &game, Player &player)
       player.getHandNonConst().removeCard(card_ptr);
       // printf("\nwe are rem card\n");
       player.reduceMana(mana_cost);
-      //      printf("\nwe are past red mana\n");
+      player.setRedraw(true);
     }
 
     if (type == SpellType::GRAVEYARD)
@@ -203,6 +187,7 @@ bool SpellCommand::execute(Game &game, Player &player)
       player.getHandNonConst().removeCard(card_ptr);
 
       player.reduceMana(cost);
+      player.setRedraw(true);
     }
   }
 
@@ -226,8 +211,29 @@ bool SpellCommand::execute(Game &game, Player &player)
     player.getHandNonConst().removeCard(card_ptr);
 
     player.reduceMana(card_ptr->getManaCost());
+    player.setRedraw(true);
   }
 
-  player.setRedraw(true);
   return false;
+}
+
+SpellType SpellCommand::getSpellType(const std::shared_ptr<Card> &card)
+{
+  SpellType type;
+
+  if (std::dynamic_pointer_cast<TargetSpell>(card) != nullptr)
+  {
+    type = SpellType::TARGET;
+    return type;
+  }
+  else if (std::dynamic_pointer_cast<GeneralSpell>(card) != nullptr)
+  {
+    type = SpellType::GENERAL;
+    return type;
+  }
+  else
+  {
+    type = SpellType::GRAVEYARD;
+    return type;
+  }
 }
