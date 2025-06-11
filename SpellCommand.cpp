@@ -75,143 +75,18 @@ bool SpellCommand::execute(Game &game, Player &player)
 
     if (type == SpellType::TARGET)
     {
-      const std::regex field("O?(F|B)[1-7]");
-      if (!std::regex_match(target_or_graveyard_str, field))
-      {
-        game.printMessage("E_INVALID_SLOT");
-        return false;
-      }
-
-      // todo E_TARGET_EMPTY check
-      // diff between own field/oponent etc this probably takes a few loc
-      Player *target_site_player = &player;
-      std::shared_ptr<Creature> target_creature;
-      bool hit_enemy_side = false;
-      char field_to_hit = 'a';
-      int slot = 0;
-
-      if (target_or_graveyard_str[0] == 'O')
-      {
-        hit_enemy_side = true;
-        field_to_hit = target_or_graveyard_str[1];
-        char slot_c = target_or_graveyard_str[2];
-        std::string slot_s(1, slot_c);
-        slot = std::stoi(slot_s);
-        slot -= 1;
-      }
-      else
-      {
-        hit_enemy_side = false;
-        field_to_hit = target_or_graveyard_str[0];
-        char slot_c = target_or_graveyard_str[1];
-        std::string slot_s(1, slot_c);
-        slot = std::stoi(slot_s);
-        slot -= 1;
-      }
-
-      if (hit_enemy_side)
-      {
-        if (&player == game.getPlayer1().get())
-        {
-          target_site_player = game.getPlayer2().get();
-        }
-        else
-        {
-          target_site_player = game.getPlayer1().get();
-        }
-      }
-
-      if (field_to_hit == 'B')
-      {
-        target_creature = target_site_player->getBattleCreature(slot);
-      }
-      if (field_to_hit == 'F')
-      {
-        target_creature = target_site_player->getFieldCreature(slot);
-      }
-      if (target_creature == NULL)
-      {
-        game.printMessage("E_TARGET_EMPTY");
-        return false;
-      }
-
-      int mana = player.getMana();
-      int mana_cost = card_ptr->getManaCost();
-
-      if (mana_cost == -1)
-      {
-        auto t_spell = std::dynamic_pointer_cast<TargetSpell>(spell);
-        mana_cost = t_spell->getManaCostTarget(target_creature);
-      }
-      if (mana < mana_cost)
-      {
-        game.printMessage("E_NOT_ENOUGH_MANA");
-        return false;
-      }
-
-      auto t_spell = std::dynamic_pointer_cast<TargetSpell>(spell);
-      // printf("\nwe are bfore cast\n");
-      t_spell->cast(game, player, target_creature);
-      // printf("\nwe are past cast\n");
-
-      player.getHandNonConst().removeCard(card_ptr);
-      // printf("\nwe are rem card\n");
-      player.reduceMana(mana_cost);
-      player.setRedraw(true);
+      return handleTargetSpell(player, card_ptr, spell, game, target_or_graveyard_str);
     }
 
     if (type == SpellType::GRAVEYARD)
     {
-      auto creature = player.getGraveyardNonConst().getCard(target_or_graveyard_str);
-      if (creature == NULL)
-      {
-        game.printMessage("E_NOT_IN_GRAVEYARD");
-        return false;
-      }
-
-      int cost = card_ptr->getManaCost();  
-      if(cost == -1)
-      {
-        cost = ((creature->getManaCost() + 1)/ 2);
-      }
-
-      if (player.getMana() < cost)
-      {
-        game.printMessage("E_NOT_ENOUGH_MANA");
-        return false;
-      }
-      auto grave_spell = std::dynamic_pointer_cast<GraveyardSpell>(spell);
-
-      grave_spell->cast(game, player, creature);
-
-      player.getHandNonConst().removeCard(card_ptr);
-
-      player.reduceMana(cost);
-      player.setRedraw(true);
+      return handleGraveyardSpell(player, card_ptr, spell, game, target_or_graveyard_str);
     }
   }
 
   if (type == SpellType::GENERAL)
   {
-    if (params_.size() != 1)
-    {
-      game.printMessage("E_INVALID_PARAM_COUNT_SPELL");
-      return false;
-    }
-    if (player.getMana() < card_ptr->getManaCost())
-    {
-      game.printMessage("E_NOT_ENOUGH_MANA");
-      return false;
-    }
-
-    auto g_spell = std::dynamic_pointer_cast<GeneralSpell>(spell);
-
-    g_spell->cast(game, player, NULL);
-
-    player.getHandNonConst().removeCard(card_ptr);
-
-    player.reduceMana(card_ptr->getManaCost());
-    player.setRedraw(true);
+    return handleGeneralSpell(player, card_ptr, spell, game);
   }
 
   return false;
@@ -236,4 +111,140 @@ SpellType SpellCommand::getSpellType(const std::shared_ptr<Card> &card)
     type = SpellType::GRAVEYARD;
     return type;
   }
+}
+
+bool SpellCommand::handleTargetSpell(Player& player, std::shared_ptr<Card> card, std::shared_ptr<Spell> spell, Game& game, std::string target_str)
+{
+    const std::regex field("O?(F|B)[1-7]");
+    if (!std::regex_match(target_str, field))
+    {
+      game.printMessage("E_INVALID_SLOT");
+      return false;
+    }
+
+    Player *target_site_player = &player;
+    std::shared_ptr<Creature> target_creature;
+    bool hit_enemy_side = false;
+    char field_to_hit = 'a';
+    int slot = 0;
+
+    if (target_str[0] == 'O')
+    {
+      hit_enemy_side = true;
+      field_to_hit = target_str[1];
+      char slot_c = target_str[2];
+      std::string slot_s(1, slot_c);
+      slot = std::stoi(slot_s);
+      slot -= 1;
+    }
+    else
+    {
+      hit_enemy_side = false;
+      field_to_hit = target_str[0];
+      char slot_c = target_str[1];
+      std::string slot_s(1, slot_c);
+      slot = std::stoi(slot_s);
+      slot -= 1;
+    }
+    if (hit_enemy_side)
+    {
+      if (&player == game.getPlayer1().get())
+      {
+        target_site_player = game.getPlayer2().get();
+      }
+      else
+      {
+        target_site_player = game.getPlayer1().get();
+      }
+    }
+
+    if (field_to_hit == 'B')
+    {
+      target_creature = target_site_player->getBattleCreature(slot);
+    }
+    if (field_to_hit == 'F')
+    {
+      target_creature = target_site_player->getFieldCreature(slot);
+    }
+    if (target_creature == NULL)
+    {
+      game.printMessage("E_TARGET_EMPTY");
+      return false;
+    }
+
+    int mana = player.getMana();
+    int mana_cost = card->getManaCost();
+
+    if (mana_cost == -1)
+    {
+      auto t_spell = std::dynamic_pointer_cast<TargetSpell>(spell);
+      mana_cost = t_spell->getManaCostTarget(target_creature);
+    }
+    if (mana < mana_cost)
+    {
+      game.printMessage("E_NOT_ENOUGH_MANA");
+      return false;
+    }
+
+    auto t_spell = std::dynamic_pointer_cast<TargetSpell>(spell);
+    t_spell->cast(game, player, target_creature);
+    player.getHandNonConst().removeCard(card);
+    player.reduceMana(mana_cost);
+    player.setRedraw(true);
+    return false;
+}
+
+bool SpellCommand::handleGraveyardSpell(Player& player, std::shared_ptr<Card> card, std::shared_ptr<Spell> spell, Game& game, std::string gravy_groovey_str)
+{
+  auto creature = player.getGraveyardNonConst().getCard(gravy_groovey_str);
+  if (creature == NULL)
+  {
+    game.printMessage("E_NOT_IN_GRAVEYARD");
+    return false;
+  }
+
+  int cost = card->getManaCost();  
+  if(cost == -1)
+  {
+    cost = ((creature->getManaCost() + 1)/ 2);
+  }
+
+  if (player.getMana() < cost)
+  {
+    game.printMessage("E_NOT_ENOUGH_MANA");
+    return false;
+  }
+  auto grave_spell = std::dynamic_pointer_cast<GraveyardSpell>(spell);
+
+  grave_spell->cast(game, player, creature);
+
+  player.getHandNonConst().removeCard(card);
+
+  player.reduceMana(cost);
+  player.setRedraw(true);
+  return false;
+}
+
+bool SpellCommand::handleGeneralSpell(Player& player, std::shared_ptr<Card> card, std::shared_ptr<Spell> spell, Game& game)
+{
+    if (params_.size() != 1)
+    {
+      game.printMessage("E_INVALID_PARAM_COUNT_SPELL");
+      return false;
+    }
+    if (player.getMana() < card->getManaCost())
+    {
+      game.printMessage("E_NOT_ENOUGH_MANA");
+      return false;
+    }
+
+    auto g_spell = std::dynamic_pointer_cast<GeneralSpell>(spell);
+
+    g_spell->cast(game, player, NULL);
+
+    player.getHandNonConst().removeCard(card);
+
+    player.reduceMana(card->getManaCost());
+    player.setRedraw(true);
+    return false;
 }
