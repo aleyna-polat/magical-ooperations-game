@@ -1,10 +1,10 @@
 
 #include "CardMarket.hpp"
 #include "Creature.hpp"
-#include "Spell.hpp"
-#include "TargetSpellsAll.hpp"
 #include "GeneralSpellsAll.hpp"
 #include "GraveyardSpellAll.hpp"
+#include "Spell.hpp"
+#include "TargetSpellsAll.hpp"
 
 // TODO
 // i know this isnt an unordered map or something nicer
@@ -14,7 +14,7 @@
 // NOTE THE IF STATMENTS FOR THE FIRST FEW CARDS WERE DONE BY HAND
 // THE REST WITH CHAT GPT!!!!!!!!!
 
-//this function has over 80loc yes, we could refractor it but in this case it would make it less readable
+// this function has over 80loc yes, we could refractor it but in this case it would make it less readable
 
 std::shared_ptr<Card> CardMarket::makeCard(const std::string &cardId)
 {

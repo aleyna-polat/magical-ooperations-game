@@ -20,7 +20,7 @@ std::shared_ptr<Card> Hand::removeCard(std::shared_ptr<Card> card)
     {
       std::shared_ptr<Card> owned = std::move(*i);
       cards_.erase(i);
-      return owned; 
+      return owned;
     }
   }
   return nullptr;

@@ -35,7 +35,7 @@ public:
   void takeDamage(int damage_tagen);
   void heal(int amount);
   void attack(Creature &target);
-  
+
   void printCardAtLine(int line) const;
   bool isCreature() const override;
 
@@ -51,7 +51,6 @@ public:
   void increaseAttack(int amount);
   void setCurrentHealth(int value);
   void setCurrentAttack(int value);
-
 };
 
 #endif // !CREATURE_HPP

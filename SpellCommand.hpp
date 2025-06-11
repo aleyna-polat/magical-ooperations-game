@@ -12,14 +12,13 @@ public:
   SpellCommand(const std::vector<std::string> &params);
   bool execute(Game &game, Player &player);
 
-
 private:
   SpellType getSpellType(const std::shared_ptr<Card> &card);
-  bool handleTargetSpell(Player& player, std::shared_ptr<Card> card, std::shared_ptr<Spell> spell, Game& game,
+  bool handleTargetSpell(Player &player, std::shared_ptr<Card> card, std::shared_ptr<Spell> spell, Game &game,
                          std::string target_str);
-  bool handleGraveyardSpell(Player& player, std::shared_ptr<Card> card, std::shared_ptr<Spell> spell, Game& game,
+  bool handleGraveyardSpell(Player &player, std::shared_ptr<Card> card, std::shared_ptr<Spell> spell, Game &game,
                             std::string gravy_groovey_str);
-  bool handleGeneralSpell(Player& player, std::shared_ptr<Card> card, std::shared_ptr<Spell> spell, Game& game);
+  bool handleGeneralSpell(Player &player, std::shared_ptr<Card> card, std::shared_ptr<Spell> spell, Game &game);
 };
 
 #endif // !SPELL_COMMAND_HPP

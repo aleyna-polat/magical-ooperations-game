@@ -1,4 +1,5 @@
 #include "CommandParser.hpp"
+#include "BattleCommand.hpp"
 #include "BoardCommand.hpp"
 #include "Command.hpp"
 #include "CreatureCommand.hpp"
@@ -9,9 +10,8 @@
 #include "InfoCommand.hpp"
 #include "QuitCommand.hpp"
 #include "RedrawCommand.hpp"
-#include "StatusCommand.hpp"
-#include "BattleCommand.hpp"
 #include "SpellCommand.hpp"
+#include "StatusCommand.hpp"
 #include <algorithm>
 #include <iostream>
 #include <memory>
