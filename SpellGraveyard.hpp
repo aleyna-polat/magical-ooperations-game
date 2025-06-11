@@ -7,7 +7,7 @@
 class GraveyardSpell : public Spell
 {
 public:
-  GraveyardSpell(const std::string &card_ID, const std::string &card_name, int mana_cost, bool variableCost = false);
+  GraveyardSpell(const std::string &card_ID, const std::string &card_name, int mana_cost, bool variableCost);
 
   virtual ~GraveyardSpell() override;
 

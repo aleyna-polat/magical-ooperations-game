@@ -7,7 +7,7 @@ TargetSpell::TargetSpell(const std::string &card_ID, const std::string &card_nam
 
 TargetSpell::~TargetSpell() = default;
 
-int TargetSpell::getManaCostTarget(std::shared_ptr<Creature> target) const
+int TargetSpell::getManaCostTarget(std::shared_ptr<Creature>) const
 {
   return getManaCost();
 }

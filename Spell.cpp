@@ -1,7 +1,7 @@
 #include "Spell.hpp"
 #include <string>
 
-Spell::Spell(const std::string &card_ID, const std::string &card_name, int mana_cost, SpellType type, bool variableCost)
+Spell::Spell(const std::string &card_ID, const std::string &card_name, int mana_cost, SpellType type, bool)
   : Card(card_ID, card_name, mana_cost)
   , type_(type)
 {

@@ -7,7 +7,7 @@
 class GeneralSpell : public Spell
 {
 public:
-  GeneralSpell(const std::string &card_ID, const std::string &card_name, int mana_cost, bool variableCost = false);
+  GeneralSpell(const std::string &card_ID, const std::string &card_name, int mana_cost, bool variableCost);
 
   virtual ~GeneralSpell() override;
 

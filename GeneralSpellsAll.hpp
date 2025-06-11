@@ -11,7 +11,7 @@ class BattleCrySpell : public GeneralSpell
 {
   public:
     BattleCrySpell()
-      : GeneralSpell("BTLCY", "Battle Cry", 3)
+      : GeneralSpell("BTLCY", "Battle Cry", 3, false)
     {
     }
 
@@ -50,7 +50,7 @@ class MeteorSpell : public GeneralSpell
 {
   public:
     MeteorSpell()
-      : GeneralSpell("METOR", "Meteor", 4)
+      : GeneralSpell("METOR", "Meteor", 4, false)
     {
     }
 
@@ -90,7 +90,7 @@ class FireballSpell : public GeneralSpell
 {
   public:
     FireballSpell()
-      : GeneralSpell("FIRBL", "Fireball", 5)
+      : GeneralSpell("FIRBL", "Fireball", 5, false)
     {
     }
 

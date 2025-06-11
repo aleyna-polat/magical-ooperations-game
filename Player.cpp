@@ -264,6 +264,8 @@ void Player::handleEndOfTurnTraits(Game &game)
         game.getRidOfDeadCreatures();
       }
     }
+    (void)current_zone;
+    (void)current_slot;
   };
 
   for (int i = 0; i < ZONE_SIZE_; ++i)

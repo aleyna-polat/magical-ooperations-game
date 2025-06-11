@@ -23,7 +23,7 @@ private:
 
 public:
   Spell(const std::string &card_ID, const std::string &card_name, int mana_cost, SpellType type,
-        bool variableCost = false); // todo varcost this is to get rid of err
+        bool); // todo varcost this is to get rid of err
 
   virtual ~Spell() override;
 
