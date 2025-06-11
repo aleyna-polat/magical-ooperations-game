@@ -1,7 +1,8 @@
 #include "OOPException.hpp"
 
 OOPException::OOPException(std::string message, int exit_code)
-    : error_message_(std::move(message)), exit_code_(exit_code)
+  : error_message_(std::move(message))
+  , exit_code_(exit_code)
 {
 }
 
@@ -16,6 +17,6 @@ int OOPException::exit_code() const noexcept
 }
 
 ConfigException::ConfigException(const std::string &file_path)
-    : OOPException("[ERROR] Invalid file (" + file_path + ").\n", 3)
+  : OOPException("[ERROR] Invalid file (" + file_path + ").\n", 3)
 {
 }

@@ -15,7 +15,8 @@ public:
   virtual ~Command() = default;
   virtual bool execute(Game &game, Player &player) = 0;
 
-  explicit Command(const std::vector<std::string> &params) : params_(params)
+  explicit Command(const std::vector<std::string> &params)
+    : params_(params)
   {
   }
 

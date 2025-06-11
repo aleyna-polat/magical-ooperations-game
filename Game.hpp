@@ -5,7 +5,8 @@
 #include "Player.hpp"
 #include <memory>
 
-enum class EmptyDeckBy {
+enum class EmptyDeckBy
+{
   None,
   Attacker,
   Defender

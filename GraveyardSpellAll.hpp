@@ -30,20 +30,19 @@ public:
     }
     game.printMessage("I_MEMRY");
 
-    if(slot == -1)
+    if (slot == -1)
     {
       return;
     }
 
-    caster.getGraveyardNonConst().removeCard(target.get()); //todo shared ptr
-    field_zone[slot] = target;    
+    caster.getGraveyardNonConst().removeCard(target.get()); // todo shared ptr
+    field_zone[slot] = target;
 
     target->resetToBase();
     target->addTrait("H");
     target->addTrait("T");
     target->setRoundPlayed(game.getCurrentRound());
   }
-  
 };
 
 class ReviveSpell : public GraveyardSpell
@@ -59,16 +58,10 @@ public:
   void cast(Game &game, Player &caster, std::shared_ptr<Creature> target) override
   {
     game.printMessage("I_REVIV");
-    caster.getGraveyardNonConst().removeCard(target.get()); //todo shared ptr
+    caster.getGraveyardNonConst().removeCard(target.get()); // todo shared ptr
     target->resetToBase();
     caster.getHandNonConst().addCard(target);
-
   }
-  
 };
-
-
-
-
 
 #endif

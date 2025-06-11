@@ -14,4 +14,4 @@ public:
   void cast(Game &game, Player &caster, std::shared_ptr<Creature> target) override = 0;
 };
 
-#endif 
+#endif

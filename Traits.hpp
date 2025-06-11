@@ -3,7 +3,6 @@
 #define TRAIT_HPP
 #include <string>
 
-
 enum class Trait
 {
   Brutal,
@@ -19,4 +18,3 @@ enum class Trait
 };
 
 #endif
-

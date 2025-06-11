@@ -30,10 +30,9 @@ public:
   std::string getStatString() const override;
   SpellType getType() const;
 
-  virtual void cast(Game&, Player&, std::shared_ptr<Creature>)
+  virtual void cast(Game &, Player &, std::shared_ptr<Creature>)
   {
   }
-
 };
 
 #endif
