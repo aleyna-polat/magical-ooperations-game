@@ -18,8 +18,6 @@
 
 std::shared_ptr<Card> CardMarket::makeCard(const std::string &cardId)
 {
-
-  // #############CREATURES ... WTF why so many?
   if (cardId == "AGRAT")
   {
     return std::make_shared<Creature>("AGRAT", "Angry Rat", 1, 1, 1, std::set<std::string>{"H"});
@@ -219,7 +217,6 @@ std::shared_ptr<Card> CardMarket::makeCard(const std::string &cardId)
     return std::make_shared<ReviveSpell>();
   }
 
-  // ############# TODO some THROW ERR BUT NOT SURE IF POSSIBLE SINCE MAGIC NUMBER
   else
   {
     return nullptr;

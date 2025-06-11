@@ -18,13 +18,12 @@ std::shared_ptr<Card> Hand::removeCard(std::shared_ptr<Card> card)
   {
     if (*i == card)
     {
-      //i->release(); //temp rem later check for err
       std::shared_ptr<Card> owned = std::move(*i);
       cards_.erase(i);
       return owned; 
     }
   }
-  return NULL;
+  return nullptr;
 }
 
 std::shared_ptr<Card> Hand::getCard(const std::string &cardID) const

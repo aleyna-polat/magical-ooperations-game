@@ -3,7 +3,6 @@
 
 #include "Spell.hpp"
 #include <memory>
-// maybe include E for no target? todo
 
 class TargetSpell : public Spell
 {

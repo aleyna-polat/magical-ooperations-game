@@ -3,13 +3,13 @@
 #define CARDMARKET_HPP
 
 #include "Card.hpp"
-#include <memory> //uniq ptr
+#include <memory>
 #include <string>
 
 class CardMarket
 {
 public:
-  static std::shared_ptr<Card> makeCard(const std::string &cardId); // anything else ? todo??
+  static std::shared_ptr<Card> makeCard(const std::string &cardId);
 };
 
 #endif

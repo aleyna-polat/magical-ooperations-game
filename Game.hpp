@@ -79,14 +79,11 @@ public:
   const std::shared_ptr<Player> getAttacker() const;
   const std::shared_ptr<Player> getDefender() const;
 
-  // todo do the above ones need to be const or maybe can spell be done without const?
   std::shared_ptr<Player> getPlayer1();
   std::shared_ptr<Player> getPlayer2();
   std::shared_ptr<Player> getAttacker();
   std::shared_ptr<Player> getDefender();
 
-  // use this instead of the faulty functrions which dont transfer uniq ptr
-  // set health to 0 - call
   void getRidOfDeadCreatures();
   void remCreature(std::shared_ptr<Player> player, std::shared_ptr<Creature> creature, int slot, bool isFieldZone);
   void handleGameEnding();

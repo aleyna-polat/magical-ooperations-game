@@ -42,12 +42,6 @@ void Player::playCreature(std::shared_ptr<Card> card, int slot, const Game &game
   field_zone_[slot] = creature;
   onboard_cards_.push_back(std::move(owned));
   reduceMana(creature->getManaCost());
-  /*
-  std::shared_ptr<Creature> creature = dynamic_cast<std::shared_ptr<Creature> >(card);
-  creature->setRoundPlayed(game.getCurrentRound());
-  hand_.removeCard(card);
-  field_zone_[slot] = creature;
-  reduceMana(card->getManaCost());*/
 }
 
 void Player::playSpell(std::shared_ptr<Card> card)
@@ -99,7 +93,7 @@ void Player::increaseMana(int amount)
   current_mana_ += amount;
 }
 
-void Player::increaseManaPool(int amount) // note left incmana because we will probably need it down the line
+void Player::increaseManaPool(int amount)
 {
   mana_pool_size_ += amount;
   current_mana_ = mana_pool_size_;

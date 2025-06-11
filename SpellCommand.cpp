@@ -31,7 +31,7 @@ bool SpellCommand::execute(Game &game, Player &player)
   // int card_id = std::stoi(card_id_str);
 
   auto test_card = CardMarket::makeCard(card_id_str);
-  if (test_card == NULL)
+  if (test_card == nullptr)
   {
     game.printMessage("E_INVALID_CARD");
     return false;
@@ -39,7 +39,7 @@ bool SpellCommand::execute(Game &game, Player &player)
 
   auto card_ptr = player.getHand().getCard(card_id_str);
 
-  if (card_ptr == NULL)
+  if (card_ptr == nullptr)
   {
     game.printMessage("E_NOT_IN_HAND");
     return false;
@@ -52,7 +52,7 @@ bool SpellCommand::execute(Game &game, Player &player)
   }
 
   auto spell = std::dynamic_pointer_cast<Spell>(card_ptr);
-  if (spell == NULL)
+  if (spell == nullptr)
   {
     game.printMessage("E_NOT_SPELL");
     return false;
@@ -113,7 +113,8 @@ SpellType SpellCommand::getSpellType(const std::shared_ptr<Card> &card)
   }
 }
 
-bool SpellCommand::handleTargetSpell(Player& player, std::shared_ptr<Card> card, std::shared_ptr<Spell> spell, Game& game, std::string target_str)
+bool SpellCommand::handleTargetSpell(Player& player, std::shared_ptr<Card> card, std::shared_ptr<Spell> spell,
+                                     Game& game, std::string target_str)
 {
     const std::regex field("O?(F|B)[1-7]");
     if (!std::regex_match(target_str, field))
@@ -166,7 +167,7 @@ bool SpellCommand::handleTargetSpell(Player& player, std::shared_ptr<Card> card,
     {
       target_creature = target_site_player->getFieldCreature(slot);
     }
-    if (target_creature == NULL)
+    if (target_creature == nullptr)
     {
       game.printMessage("E_TARGET_EMPTY");
       return false;
@@ -194,10 +195,11 @@ bool SpellCommand::handleTargetSpell(Player& player, std::shared_ptr<Card> card,
     return false;
 }
 
-bool SpellCommand::handleGraveyardSpell(Player& player, std::shared_ptr<Card> card, std::shared_ptr<Spell> spell, Game& game, std::string gravy_groovey_str)
+bool SpellCommand::handleGraveyardSpell(Player& player, std::shared_ptr<Card> card, std::shared_ptr<Spell> spell,
+                                        Game& game, std::string gravy_groovey_str)
 {
   auto creature = player.getGraveyardNonConst().getCard(gravy_groovey_str);
-  if (creature == NULL)
+  if (creature == nullptr)
   {
     game.printMessage("E_NOT_IN_GRAVEYARD");
     return false;
@@ -225,7 +227,8 @@ bool SpellCommand::handleGraveyardSpell(Player& player, std::shared_ptr<Card> ca
   return false;
 }
 
-bool SpellCommand::handleGeneralSpell(Player& player, std::shared_ptr<Card> card, std::shared_ptr<Spell> spell, Game& game)
+bool SpellCommand::handleGeneralSpell(Player& player, std::shared_ptr<Card> card, std::shared_ptr<Spell> spell,
+                                      Game& game)
 {
     if (params_.size() != 1)
     {
@@ -240,7 +243,7 @@ bool SpellCommand::handleGeneralSpell(Player& player, std::shared_ptr<Card> card
 
     auto g_spell = std::dynamic_pointer_cast<GeneralSpell>(spell);
 
-    g_spell->cast(game, player, NULL);
+    g_spell->cast(game, player, nullptr);
 
     player.getHandNonConst().removeCard(card);
 

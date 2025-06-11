@@ -94,9 +94,7 @@ public:
   void cast(Game &game, Player &, std::shared_ptr<Creature> target) override
   {
     game.printMessage("I_SHOCK");
-    //      printf("\nwe are after print\n");
     target->takeDamage(1);
-    //      printf("\nwe are after take damage\n");
   }
 };
 

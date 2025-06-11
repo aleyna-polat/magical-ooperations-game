@@ -32,10 +32,10 @@ public:
   void addTrait(const std::string &trait);
   bool removeTrait(const std::string &trait);
 
-  void takeDamage(int damage_tagen); // maybe leave out see if using setcurrhealth is better?
+  void takeDamage(int damage_tagen);
   void heal(int amount);
-  void attack(Creature &target); // same also getcurrattack or this, depends on game implementation
-
+  void attack(Creature &target);
+  
   void printCardAtLine(int line) const;
   bool isCreature() const override;
 

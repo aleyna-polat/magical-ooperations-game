@@ -23,8 +23,6 @@ Game::Game(const Config &config)
 {
   int init_health = config_.getInitialHealth();
   int init_mana = config_.getInitialMana();
-  // int max_rounds = config_.getMaxRounds();
-  // int deck_size = config_.getDeckSize();
 
   Deck deck1, deck2;
 
@@ -264,7 +262,7 @@ void Game::runGame()
 
 bool Game::checkGameOver()
 {
-  if (game_ending_ == true) // this isnt a nice solution but game ending is used weirdly
+  if (game_ending_ == true)
   {
     return true;
   }
@@ -283,11 +281,6 @@ bool Game::checkGameOver()
     setGameEnding(true);
     return true;
   }
-  // if (attacker_->getDeck().isEmpty() || defender_->getDeck().isEmpty())
-  //{
-  //   setGameEnding(true);
-  //   return true;
-  // }
   return false;
 }
 
@@ -418,7 +411,8 @@ void Game::startBattlePhase()
   printMessage("D_BORDER_BATTLE_PHASE");
   for (int slot = 0; slot < 7; ++slot)
   {
-    std::cout << "---------------------------------------- SLOT " << slot + 1 << " " << "-----------------------------------------\n";
+    std::cout << "---------------------------------------- SLOT " << slot + 1 << " "
+              << "-----------------------------------------\n";
 
     auto attackersCard = attacker_->getBattleCreature(slot);
     if (!attackersCard)
