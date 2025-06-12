@@ -6,10 +6,19 @@
 #include "Player.hpp"
 #include <string>
 #include <vector>
+
+/// @brief helper class for the Done command
 class DoneCommand : public Command
 {
 public:
+  /// @brief constructor for the DoneCommand class
+  /// @param params the user input parameters
   explicit DoneCommand(const std::vector<std::string> &params);
+  
+  /// @brief executes the Done Command, which tells the game that the user wants the round to end
+  /// @param game the current game
+  /// @param player the Player executing the command
+  /// @return true, if the parametes are correct
   bool execute(Game &game, Player &player) override;
 };
 

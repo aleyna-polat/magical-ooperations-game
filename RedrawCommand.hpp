@@ -6,10 +6,19 @@
 #include "Player.hpp"
 #include <string>
 #include <vector>
+
+/// @brief helper class for the Redraw command
 class RedrawCommand : public Command
 {
 public:
+  /// @brief constructor for the RedrawCommand class
+  /// @param params user input parameters 
   RedrawCommand(const std::vector<std::string> &params);
+
+  /// @brief executes the Redraw command, which puts the players hand cards at the bottom of the deck and draws one less again
+  /// @param game the current game
+  /// @param player the Player issuing the command
+  /// @return false, since the round should not end
   bool execute(Game &game, Player &player);
 };
 

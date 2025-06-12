@@ -6,10 +6,19 @@
 #include "Player.hpp"
 #include <string>
 #include <vector>
+
+/// @brief helper class for the Help command
 class HelpCommand : public Command
 {
 public:
+  /// @brief constructor for the HelpCommand class 
+  /// @param params the user input parameters
   explicit HelpCommand(const std::vector<std::string> &params);
+  
+  /// @brief excectues the Help command, which prints a helpful message for the player 
+  /// @param game the current game
+  /// @param player the Player issuing the command
+  /// @return false, since the round should not end
   bool execute(Game &game, Player &player) override;
 };
 

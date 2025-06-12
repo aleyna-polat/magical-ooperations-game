@@ -1,5 +1,4 @@
 #include "CreatureCommand.hpp"
-#include "Card.hpp"
 #include "CardMarket.hpp"
 #include "Command.hpp"
 #include "Game.hpp"

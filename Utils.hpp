@@ -5,6 +5,9 @@
 
 namespace Utils
 {
+/// @brief converts a letter to the corresponding trait as a string
+/// @param letter the letter that should be a trait string
+/// @return the trait as a string
 std::string getFullTraitName(std::string letter);
 } // namespace Utils
 
