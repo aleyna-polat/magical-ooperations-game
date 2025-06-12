@@ -19,46 +19,63 @@ private:
   std::deque<std::shared_ptr<Card>> cards_;
 
 public:
-  //------------------------------------------------------------------------------------------------------------------
-  // Default Constructor, Constructor with initialization list and default Destuctor.
-  //
+  ///------------------------------------------------------------------------------------------------------------------
+  /// @brief Default constructor for Deck.
+  ///
   Deck();
+
+  ///------------------------------------------------------------------------------------------------------------------
+  /// @brief The constructor initializes the members with the parameters' values.
+  /// @param c A deque of shared pointers to cards to initialize the deck
+  ///
   Deck(std::deque<std::shared_ptr<Card>> &&c);
+
+  ///------------------------------------------------------------------------------------------------------------------
+  /// @brief Default destructor for Deck.
+  ///
   ~Deck() = default;
 
-  //------------------------------------------------------------------------------------------------------------------
-  // The copy constructor is deleted explicitly.
-  //
+  ///------------------------------------------------------------------------------------------------------------------
+  /// @brief The copy constructor is deleted explicitly to prevent copying
+  ///
   Deck(const Deck &) = delete;
+
+  //------------------------------------------------------------------------------------------------------------------
+  /// @brief Move constructor for Deck.
+  //
   Deck(Deck &&) = default;
+
+  //------------------------------------------------------------------------------------------------------------------
+  /// @brief Move assignment operator for Deck.
+  //
   Deck &operator=(Deck &&) = default;
 
-  //------------------------------------------------------------------------------------------------------------------
-  // This function draws the top card from the deck, returns nullptr if the deck is empty.
-  //
-  // @return the drawn card if exists, otherwise nullptr
-  //
+  ///------------------------------------------------------------------------------------------------------------------
+  /// @brief This function draws the top card from the deck, returns nullptr if the deck is empty.
+  ///
+  /// @return the drawn card if exists, otherwise nullptr
+  ///
   std::shared_ptr<Card> draw();
 
-  //------------------------------------------------------------------------------------------------------------------
-  // This function adds a card to the back of the deck.
-  //
-  // @param card - pointer to the card to be added
-  //
+  ///------------------------------------------------------------------------------------------------------------------
+  /// @brief This function adds a card to the back of the deck.
+  ///
+  /// @param card - pointer to the card to be added
+  ///
   void addCardToBottom(std::shared_ptr<Card> card);
 
-  //------------------------------------------------------------------------------------------------------------------
-  // This function controls whether deck is empty or not.
-  //
-  // @return true if the deck is empty, false otherwise
-  //
+  ///------------------------------------------------------------------------------------------------------------------
+  /// @brief This function controls whether deck is empty or not.
+  ///
+  /// @return true if the deck is empty, false otherwise
+  ///
   bool isEmpty() const;
 
-  //------------------------------------------------------------------------------------------------------------------
-  // This function returns the number of cards in the deck.
-  //
-  // @return number of cards in the deck
-  //
+  ///------------------------------------------------------------------------------------------------------------------
+  /// @brief This function returns the number of cards in the deck.
+  ///
+  /// @return number of cards in the deck
+  ///
   int getDeckSize() const;
 };
 
