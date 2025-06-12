@@ -12,11 +12,11 @@ void Graveyard::addCard(std::shared_ptr<Creature> card)
 
 std::shared_ptr<Creature> Graveyard::getCard(const std::string &cardID)
 {
-  for (const auto &card : cards_)
+  for (auto it = cards_.rbegin(); it != cards_.rend(); ++it)
   {
-    if (card->getCardID() == cardID)
+    if ((*it)->getCardID() == cardID)
     {
-      return card;
+      return *it;
     }
   }
   return nullptr;
