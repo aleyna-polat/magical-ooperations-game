@@ -28,7 +28,6 @@ bool SpellCommand::execute(Game &game, Player &player)
   std::string card_id_str = params_[0];
   std::transform(card_id_str.begin(), card_id_str.end(), card_id_str.begin(),
                  [](unsigned char c) { return static_cast<char>(std::toupper(c)); });
-  // int card_id = std::stoi(card_id_str);
 
   auto test_card = CardMarket::makeCard(card_id_str);
   if (test_card == nullptr)
