@@ -1,6 +1,6 @@
 //---------------------------------------------------------------------------------------------------------------------
 //
-// header and implementation of all graveyard spels
+// header and implementation of all graveyard spells
 // as they are relatively short and quick implenetations they were done like this
 // also keeps clutter down and looks nicer
 //
@@ -21,7 +21,7 @@
 class HeroicMemorySpell : public GraveyardSpell
 {
 public:
-  /// @brief construtor for heroic mem spell
+  /// @brief constructor for heroic mem spell
   HeroicMemorySpell()
     : GraveyardSpell("MEMRY", "Heroic Memory", -1, true)
   {
