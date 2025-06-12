@@ -14,7 +14,6 @@ BattleCommand::BattleCommand(const std::vector<std::string> &params)
 
 bool BattleCommand::execute(Game &game, Player &player)
 {
-
   if (params_.size() != 2)
   {
     game.printMessage("E_INVALID_PARAM_COUNT");
