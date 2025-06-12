@@ -141,12 +141,12 @@ void Player::moveCreatureToBattle(int field_slot, int battle_slot, Game &game)
     return;
   }
 
-  if (creature->getRoundPlayed() == game.getRoundNumber() && !creature->hasTrait("H"))
+  if (creature->getRoundPlayed() == game.getCurrentRound() && !creature->hasTrait("H"))
   {
     game.printMessage("E_CREATURE_CANNOT_BATTLE");
     return;
   }
-  if (creature->getRoundPlayed() == game.getRoundNumber() && creature->hasTrait("H"))
+  if (creature->getRoundPlayed() == game.getCurrentRound() && creature->hasTrait("H"))
   {
     game.printMessage("I_HASTE");
   }
@@ -240,7 +240,7 @@ void Player::handleEndOfTurnTraits(Game &game)
                                   std::vector<std::shared_ptr<Creature>> &current_zone, int current_slot)
   {
     // handle Regenerate
-    bool current_round_odd = (game.getRoundNumber() % 2) != 0;
+    bool current_round_odd = (game.getCurrentRound() % 2) != 0;
     if (current_round_odd && current_creature->hasTrait("R") &&
         current_creature->getCurrentHealth() < current_creature->getBaseHealth())
     {

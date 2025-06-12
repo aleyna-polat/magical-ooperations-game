@@ -53,7 +53,7 @@ bool BattleCommand::execute(Game &game, Player &player)
     return false;
   }
 
-  if (creature->getRoundPlayed() == game.getRoundNumber() &&
+  if (creature->getRoundPlayed() == game.getCurrentRound() &&
       !(creature->hasTrait("H"))) // i think haste is the only one? todo
   {
     game.printMessage("E_CREATURE_CANNOT_BATTLE");
