@@ -20,12 +20,12 @@
 class SpellCommand : public Command
 {
 public:
-//---------------------------------------------------------------------------------------------------------------------
+  ///-------------------------------------------------------------------------------------------------------------------
   /// @brief constructor for spellcommand class
   /// @param params vector of strings containing information which spell should be cast and sometimes the target
   SpellCommand(const std::vector<std::string> &params);
 
-//---------------------------------------------------------------------------------------------------------------------
+  ///-------------------------------------------------------------------------------------------------------------------
   /// @brief checks player input against requirements and if fitting will call cast on the spell specified
   ///        checks for: missing card/zero params, correct card id string, card not in hand, cards isnt a spell
   ///                    then again checks param count against the spell subtype
@@ -35,13 +35,13 @@ public:
   bool execute(Game &game, Player &player);
 
 private:
-//---------------------------------------------------------------------------------------------------------------------
+  ///-------------------------------------------------------------------------------------------------------------------
   /// @brief checks and returns card type by trying to use a cast
   /// @param card shared pointer to card in hand
   /// @return type of spell player is trying to cast
   SpellType getSpellType(const std::shared_ptr<Card> &card);
 
-//---------------------------------------------------------------------------------------------------------------------
+  ///-------------------------------------------------------------------------------------------------------------------
   /// @brief function to futher check the requirements of target spell
   ///        if it can be played it calls cast removes card from hand and reduces mana accordingly
   /// @param player ref to player casting spell
@@ -53,7 +53,7 @@ private:
   bool handleTargetSpell(Player &player, std::shared_ptr<Card> card, std::shared_ptr<Spell> spell, Game &game,
                          std::string target_str);
 
-//---------------------------------------------------------------------------------------------------------------------
+  ///-------------------------------------------------------------------------------------------------------------------
   /// @brief further checks requirements specific to a graveyard spell subytpe
   ///        casts if applicable and again removes card from hand and ruduces mana
   /// @param player ref to player
@@ -65,7 +65,7 @@ private:
   bool handleGraveyardSpell(Player &player, std::shared_ptr<Card> card, std::shared_ptr<Spell> spell, Game &game,
                             std::string gravy_groovey_str);
 
-
+  ///-------------------------------------------------------------------------------------------------------------------
   /// @brief further checks requirements specific to general spell subytpe
   ///        casts if applicable and again removes card from hand and ruduces mana
   /// @param player ref to player
