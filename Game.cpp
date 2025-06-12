@@ -636,19 +636,6 @@ int Game::getCurrentRound() const
   return current_round_;
 }
 
-/*
-DONE B   Brutal        Battle
-DONE F   First Strike  Battle
-DONE L   Life Steal    Battle
-DONE V   Venomous      Battle
-R   Regenerate    End of Turn
-P   Poisoned      End of Turn
-DONE U   Undying       End of Battle Phase
-DONE T   Temporary     End of Battle Phase
-DONE C   Challenger    Moved into Battle Zone
-DONE H   Haste         Moved into Battle Zone
-*/
-
 bool Game::getPrintBoardActive() const
 {
   return print_board_;
@@ -657,11 +644,6 @@ bool Game::getPrintBoardActive() const
 const Config &Game::getConfig() const
 {
   return config_;
-}
-
-int Game::getRoundNumber() const
-{
-  return current_round_;
 }
 
 const std::shared_ptr<Player> Game::getPlayer1() const
