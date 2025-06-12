@@ -1,6 +1,16 @@
 #ifndef COMMAND_PARSER_HPP
 #define COMMAND_PARSER_HPP
 
+//---------------------------------------------------------------------------------------------------------------------
+//
+// header of the command parser. this class is responsible for parsing the user input and creating the correct command
+// object
+//
+// Tutor: Michael Guttmann
+//
+// Authors: Aleyna, Bernhard, Thomas
+//---------------------------------------------------------------------------------------------------------------------
+
 #include "Command.hpp"
 #include <string>
 

@@ -1,6 +1,16 @@
 #ifndef HAND_COMMAND_HPP
 #define HAND_COMMAND_HPP
 
+//---------------------------------------------------------------------------------------------------------------------
+//
+// this header file is for the HandCommand class.
+// this class executes the Hand command, which prints the hand of the current player
+//
+// Tutor: Michael Guttmann
+//
+// Authors: Aleyna, Bernhard, Thomas
+//---------------------------------------------------------------------------------------------------------------------
+
 #include "Command.hpp"
 #include "Player.hpp"
 #include <string>
@@ -11,7 +21,7 @@ class HandCommand : public Command
 {
 public:
   /// @brief constructor for thee HandCommand
-  /// @param params the user input parameters
+  /// @param params should be empty
   explicit HandCommand(const std::vector<std::string> &params);
 
   /// @brief executes the Hand command, which prints the hand cards of the current player

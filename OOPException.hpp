@@ -1,6 +1,16 @@
 #ifndef OOP_EXCEPTION_HPP
 #define OOP_EXCEPTION_HPP
 
+//---------------------------------------------------------------------------------------------------------------------
+//
+// here the custom exception are defined. they are used to handle unwanted situations in the code, like the file not
+// opening
+//
+// Tutor: Michael Guttmann
+//
+// Authors: Aleyna, Bernhard, Thomas
+//---------------------------------------------------------------------------------------------------------------------
+
 #include <exception>
 #include <string>
 

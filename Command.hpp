@@ -1,6 +1,15 @@
 #ifndef COMMAND_HPP
 #define COMMAND_HPP
 
+//---------------------------------------------------------------------------------------------------------------------
+//
+// header of the Command class. its the base class all other commands inherit from
+//
+// Tutor: Michael Guttmann
+//
+// Authors: Aleyna, Bernhard, Thomas
+//---------------------------------------------------------------------------------------------------------------------
+
 #include "Player.hpp"
 #include <memory>
 #include <string>
